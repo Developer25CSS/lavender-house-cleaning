@@ -1262,6 +1262,15 @@ html { overflow-x: clip; }
   .drawer-cta, .drawer-close, .nav-backdrop { display: none !important; }
 }
 
+/* Keep the open drawer on top of everything.
+   The sticky header is its own stacking layer (z-index 50), which trapped the
+   drawer underneath the backdrop (98), the bottom bar (90) and the chat bubble
+   (9999) — so taps hit the backdrop and closed the menu. Lift the header above
+   all of them while the menu is open. */
+.nav-backdrop { z-index: 10000; }
+body.nav-open .site-header { z-index: 10001; }
+body.nav-open .mobile-bar { visibility: hidden; }
+
 /* prevent background scroll while the drawer is open */
 body.nav-open { overflow: hidden; }
 
