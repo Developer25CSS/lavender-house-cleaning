@@ -915,6 +915,16 @@
 
       <div class="center" style="margin-top:24px;">
         <button class="btn btn-gold btn-lg" type="submit">Send My Application</button>
+        <div id="applySent" role="status" aria-live="polite" style="display:none;margin-top:16px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:left;">
+          <p style="margin:0 0 10px;font-weight:700;color:var(--lav-800);">Your email app should open with your details filled in &mdash; just press Send.</p>
+          <p style="margin:0 0 12px;">Didn't open? No problem &mdash; pick another way:</p>
+          <div class="btn-row" style="gap:10px;">
+            <a class="btn btn-primary" href="apply.html">Take the Application Quiz</a>
+            <a class="btn btn-ghost" id="applySms" href="sms:14425880028">Text My Details</a>
+            <button type="button" class="btn btn-ghost" id="applyCopy">Copy My Details</button>
+          </div>
+          <p class="note" id="applyCopied" style="display:none;margin-top:8px;">Copied. Paste it into an email to info@lavenderhousecleaning.company.</p>
+        </div>
         <p class="note">Prefer to apply by phone? Call or text <a href="tel:14425880028" style="color:var(--lav-600);font-weight:700;">442.588.0028</a> and ask about cleaner positions.</p><p class="note consent-note" style="margin-top:14px;">By submitting you agree we may contact you by phone, text or email about this request. Message and data rates may apply. Reply STOP to opt out. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
       </div>
     </form>
@@ -1042,6 +1052,14 @@ document.getElementById('applyForm').addEventListener('submit', function (e) {
     'Reliable Transportation: ' + f.transport.value + '\n' +
     'Can Start: ' + f.start.value + '\n' +
     'Notes: ' + (f.notes.value || 'None');
+  var box = document.getElementById('applySent');
+  box.style.display = 'block';
+  document.getElementById('applySms').href = 'sms:14425880028?&body=' + encodeURIComponent(subject + '\n' + body);
+  document.getElementById('applyCopy').onclick = function () {
+    var done = function () { document.getElementById('applyCopied').style.display = 'block'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(subject + '\n\n' + body).then(done, function () { window.prompt('Copy your details:', body); });
+    else window.prompt('Copy your details:', body);
+  };
   window.location.href = 'mailto:info@lavenderhousecleaning.company?subject=' +
     encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 });

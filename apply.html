@@ -21,7 +21,21 @@
   .qz-choice { display:block; padding:10px 14px; margin-bottom:8px; border:1px solid var(--cream-line, #cbb8e0); border-radius:10px; cursor:pointer; }
   .qz-choice:hover { border-color:var(--lav-600); }
   .qz-choice input { margin-right:10px; }
-  .qz-progress { font-size:.9rem; color:var(--body); margin-bottom:8px; }
+  .qz-progress { font-size:.95rem; color:var(--body); margin-bottom:8px; font-weight:600; }
+  .qz-q { border:0; margin:0; min-width:0; }
+  .qz-q legend { font-weight:700; margin-bottom:12px; padding:0; line-height:1.45; }
+  .qz-choice { display:flex; align-items:flex-start; gap:10px; min-height:48px; line-height:1.4; }
+  .qz-choice input { margin:3px 0 0; width:20px; height:20px; flex:0 0 20px; accent-color:var(--lav-600); }
+  .qz-choice:has(input:checked) { border-color:var(--lav-600); background:var(--lav-50, #f7f2fc); }
+  .qz-choice:focus-within { outline:3px solid var(--lav-400, #b48fdb); outline-offset:2px; }
+  .qz-q.qz-missing { background:#fff4f2; border-radius:12px; padding:20px 14px; box-shadow:inset 4px 0 0 #b3261e; }
+  .qz-q.qz-missing legend::after { content:" \2014  please answer"; color:#b3261e; font-weight:600; }
+  .qz-alert { display:none; margin:0 0 16px; padding:14px 16px; border-radius:12px; background:#fff4f2; color:#8c1d18; border:1px solid #f1c4bf; font-weight:600; text-align:left; }
+  .qz-alert.on { display:block; }
+  .qz-alert a { color:#8c1d18; text-decoration:underline; }
+  .qz-sticky { position:sticky; top:72px; z-index:5; background:#fff; padding:10px 0; }
+  button[disabled] { opacity:.6; cursor:wait; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -55,54 +69,56 @@
       <p class="lede">30 questions on cleaning know-how and real-world judgment calls. Passing is required to be considered &mdash; take your time and answer honestly.</p>
 
       <form class="form-card" id="applicantForm" style="text-align:left;margin-top:24px;">
-        <p class="note" id="formError" style="display:none;color:#b3261e;"></p>
+        <div class="qz-alert" id="formError" role="alert" tabindex="-1"></div>
         <div class="field">
           <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" required>
+          <input type="text" id="name" name="name" autocomplete="name" required>
         </div>
         <div class="field">
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
         </div>
         <div class="field">
           <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" required>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
         </div>
-        <div class="field">
-          <label>Pay Track</label>
-          <label class="qz-choice"><input type="radio" name="payTrack" value="OWN_SUPPLIES" required> <strong>$30/hr</strong> &mdash; I'll buy my own supplies from the approved list</label>
-          <label class="qz-choice"><input type="radio" name="payTrack" value="COMPANY_SUPPLIES"> <strong>$25/hr</strong> &mdash; Provide my supplies for me</label>
-        </div>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>Pay Track</legend>
+          <label class="qz-choice"><input type="radio" name="payTrack" value="OWN_SUPPLIES" required> <span><strong>$30/hr</strong> &mdash; I'll buy my own supplies from the approved list</span></label>
+          <label class="qz-choice"><input type="radio" name="payTrack" value="COMPANY_SUPPLIES"> <span><strong>$25/hr</strong> &mdash; Provide my supplies for me</span></label>
+        </fieldset>
         <!-- honeypot, left blank by real applicants -->
-        <div style="position:absolute;left:-9999px;">
-          <label for="website">Leave blank</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+          <label for="lh_hp_x">Leave blank</label>
+          <input type="text" id="lh_hp_x" name="lh_hp_x" tabindex="-1" autocomplete="new-password">
         </div>
         <div class="center" style="margin-top:24px;">
-          <button class="btn btn-primary btn-lg" type="submit">Start the Quiz</button>
+          <button class="btn btn-primary btn-lg" type="submit" id="startBtn">Start the Quiz</button>
         </div>
       </form>
     </div>
 
     <div id="quizStep" style="display:none;">
       <span class="eyebrow">Question by Question</span>
-      <h1>Cleaning Knowledge Quiz</h1>
-      <p class="qz-progress" id="qzProgress"></p>
-      <form class="form-card" id="quizForm" style="text-align:left;"></form>
+      <h1 id="quizHeading" tabindex="-1">Cleaning Knowledge Quiz</h1>
+      <div class="qz-sticky"><p class="qz-progress" id="qzProgress" aria-live="polite"></p></div>
+      <form class="form-card" id="quizForm" style="text-align:left;" novalidate></form>
+      <div class="qz-alert" id="quizError" role="alert" tabindex="-1" style="margin-top:16px;"></div>
       <div class="center" style="margin-top:16px;">
         <button class="btn btn-primary btn-lg" id="submitQuizBtn" type="button">Submit My Answers</button>
+        <p class="note" style="margin-top:12px;">Your answers are saved on this device as you go, so you won't lose them if the page reloads.</p>
       </div>
     </div>
 
     <div id="resultStep" style="display:none;text-align:center;">
       <div id="passResult" style="display:none;">
         <span class="eyebrow">Nice Work</span>
-        <h1>You Passed!</h1>
+        <h1 tabindex="-1">You Passed!</h1>
         <p class="lede">We'll be in touch shortly to schedule a quick call. Thanks for taking the time.</p>
       </div>
       <div id="failResult" style="display:none;">
         <span class="eyebrow">Thanks for Applying</span>
-        <h1>Not This Time</h1>
+        <h1 tabindex="-1">Not This Time</h1>
         <p class="lede">Your answers didn't clear our bar for this round. If you'd like to talk it over, call or text 442.588.0028.</p>
       </div>
     </div>
@@ -115,79 +131,151 @@
 <script src="assets/chat-widget.js"></script>
 <script src="assets/api.js"></script>
 <script>
-var applicantInfo = null;
-var questions = [];
-var answers = [];
+(function () {
+  var STORE = 'lhc_apply_v1';
+  var CONTACT = ' Call or text <a href="tel:14425880028">442.588.0028</a> and we\'ll help.';
+  var applicantInfo = null, questions = [], answers = [], busy = false;
 
-document.getElementById('applicantForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var errEl = document.getElementById('formError');
-  errEl.style.display = 'none';
+  var introStep = document.getElementById('introStep');
+  var quizStep = document.getElementById('quizStep');
+  var resultStep = document.getElementById('resultStep');
+  var form = document.getElementById('applicantForm');
+  var formErr = document.getElementById('formError');
+  var quizErr = document.getElementById('quizError');
+  var startBtn = document.getElementById('startBtn');
+  var submitBtn = document.getElementById('submitQuizBtn');
+  var quizForm = document.getElementById('quizForm');
 
-  var payTrack = f.payTrack.value;
-  if (!payTrack) {
-    errEl.textContent = 'Please choose a pay track.';
-    errEl.style.display = 'block';
-    return;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function showErr(el, html) { el.innerHTML = html; el.classList.add('on'); el.focus(); }
+  function clearErr(el) { el.innerHTML = ''; el.classList.remove('on'); }
+  function save() { try { sessionStorage.setItem(STORE, JSON.stringify({ info: applicantInfo, answers: answers })); } catch (e) {} }
+  function load() { try { return JSON.parse(sessionStorage.getItem(STORE) || 'null'); } catch (e) { return null; } }
+  function forget() { try { sessionStorage.removeItem(STORE); } catch (e) {} }
+  function setBusy(btn, on, label) {
+    busy = on; btn.disabled = on;
+    if (on) { btn.dataset.label = btn.textContent; btn.textContent = label; btn.setAttribute('aria-busy', 'true'); }
+    else { btn.textContent = btn.dataset.label || btn.textContent; btn.removeAttribute('aria-busy'); }
   }
-  applicantInfo = { name: f.name.value, email: f.email.value, phone: f.phone.value, payTrack: payTrack, website: f.website.value };
-
-  apiFetch('/api/quiz').then(function (qs) {
-    questions = qs;
-    answers = new Array(qs.length).fill(null);
-    renderQuiz();
-    document.getElementById('introStep').style.display = 'none';
-    document.getElementById('quizStep').style.display = '';
-  }).catch(function (err) {
-    errEl.textContent = 'Could not load the quiz: ' + err.message;
-    errEl.style.display = 'block';
-  });
-});
-
-function renderQuiz() {
-  document.getElementById('qzProgress').textContent = questions.length + ' questions';
-  var form = document.getElementById('quizForm');
-  form.innerHTML = '';
-  questions.forEach(function (q, i) {
-    var block = document.createElement('div');
-    block.className = 'qz-q';
-    var choicesHtml = q.choices.map(function (c, ci) {
-      return '<label class="qz-choice"><input type="radio" name="q' + i + '" value="' + ci + '"> ' + c + '</label>';
-    }).join('');
-    block.innerHTML = '<p class="qz-text">' + (i + 1) + '. ' + q.text + '</p>' + choicesHtml;
-    form.appendChild(block);
-  });
-  form.addEventListener('change', function (e) {
-    var match = e.target.name && e.target.name.match(/^q(\d+)$/);
-    if (match) answers[+match[1]] = +e.target.value;
-  });
-}
-
-document.getElementById('submitQuizBtn').addEventListener('click', function () {
-  if (answers.some(function (a) { return a === null; })) {
-    alert('Please answer every question before submitting.');
-    return;
+  function friendly(err, fallback) {
+    var m = (err && err.message) || '';
+    if (/already exists/i.test(m)) return 'We already have an application from this email address, so it can\'t be submitted twice. If you need to update it, or you\'re testing, use a different email.' + CONTACT;
+    if (/too many/i.test(m)) return 'Too many attempts from this connection in the last 15 minutes. Please wait 15 minutes and press Submit again &mdash; your answers are saved.' + CONTACT;
+    if (/failed to fetch|network|load failed/i.test(m) || err instanceof TypeError) return 'We couldn\'t reach our server. Check your internet connection and try again &mdash; your answers are saved.' + CONTACT;
+    return fallback + (m ? ' (' + esc(m) + ')' : '') + CONTACT;
   }
 
-  apiFetch('/api/apply', {
-    method: 'POST',
-    body: JSON.stringify({
-      name: applicantInfo.name,
-      email: applicantInfo.email,
-      phone: applicantInfo.phone,
-      payTrack: applicantInfo.payTrack,
-      website: applicantInfo.website,
-      answers: answers,
-    }),
-  }).then(function (result) {
-    document.getElementById('quizStep').style.display = 'none';
-    document.getElementById('resultStep').style.display = '';
-    document.getElementById(result.passed ? 'passResult' : 'failResult').style.display = '';
-  }).catch(function (err) {
-    alert('Could not submit your application: ' + err.message);
+  function updateProgress() {
+    var done = answers.filter(function (a) { return a !== null; }).length;
+    document.getElementById('qzProgress').textContent = done + ' of ' + questions.length + ' answered';
+  }
+
+  function renderQuiz() {
+    quizForm.innerHTML = '';
+    questions.forEach(function (q, i) {
+      var fs = document.createElement('fieldset');
+      fs.className = 'qz-q'; fs.id = 'qq' + i;
+      var html = '<legend>' + (i + 1) + '. ' + esc(q.text) + '</legend>';
+      q.choices.forEach(function (c, ci) {
+        html += '<label class="qz-choice"><input type="radio" name="q' + i + '" value="' + ci + '"' +
+          (answers[i] === ci ? ' checked' : '') + '> <span>' + esc(c) + '</span></label>';
+      });
+      fs.innerHTML = html;
+      quizForm.appendChild(fs);
+    });
+    updateProgress();
+  }
+
+  quizForm.addEventListener('change', function (e) {
+    var m = e.target.name && e.target.name.match(/^q(\d+)$/);
+    if (!m) return;
+    answers[+m[1]] = +e.target.value;
+    var fs = document.getElementById('qq' + m[1]); if (fs) fs.classList.remove('qz-missing');
+    updateProgress(); save();
   });
-});
+
+  function showQuiz() {
+    introStep.style.display = 'none';
+    quizStep.style.display = '';
+    window.scrollTo(0, 0);
+    document.getElementById('quizHeading').focus();
+  }
+
+  function fetchQuiz() {
+    return apiFetch('/api/quiz').then(function (qs) {
+      if (!Array.isArray(qs) || !qs.length) throw new Error('The quiz is empty');
+      return qs;
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    clearErr(formErr);
+    var name = form.name.value.trim(), email = form.email.value.trim(), phone = form.phone.value.trim();
+    var pt = form.querySelector('input[name="payTrack"]:checked');
+    var problems = [];
+    if (!name) problems.push('your full name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid email address');
+    if (phone.replace(/\D/g, '').length < 10) problems.push('a 10-digit phone number');
+    if (!pt) problems.push('a pay track');
+    if (problems.length) { showErr(formErr, 'Please enter ' + problems.join(', ') + '.'); return; }
+
+    applicantInfo = { name: name, email: email, phone: phone, payTrack: pt.value, website: form.lh_hp_x.value };
+    setBusy(startBtn, true, 'Loading quiz…');
+    fetchQuiz().then(function (qs) {
+      var prev = load();
+      var keep = prev && prev.answers && prev.answers.length === qs.length && prev.info && prev.info.email === email;
+      questions = qs;
+      answers = keep ? prev.answers : qs.map(function () { return null; });
+      save(); renderQuiz(); showQuiz();
+    }).catch(function (err) {
+      showErr(formErr, friendly(err, 'We couldn\'t load the quiz.'));
+    }).then(function () { setBusy(startBtn, false); });
+  });
+
+  submitBtn.addEventListener('click', function () {
+    if (busy) return;
+    clearErr(quizErr);
+    var missing = [];
+    answers.forEach(function (a, i) {
+      var fs = document.getElementById('qq' + i);
+      if (a === null) { missing.push(i + 1); if (fs) fs.classList.add('qz-missing'); }
+    });
+    if (missing.length) {
+      showErr(quizErr, 'Please answer ' + (missing.length === 1 ? 'question ' : 'questions ') + missing.join(', ') + ' (highlighted in red).');
+      var first = document.getElementById('qq' + (missing[0] - 1));
+      if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var r = first.querySelector('input'); if (r) setTimeout(function () { r.focus({ preventScroll: true }); }, 350); }
+      return;
+    }
+    setBusy(submitBtn, true, 'Submitting…');
+    apiFetch('/api/apply', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: applicantInfo.name, email: applicantInfo.email, phone: applicantInfo.phone,
+        payTrack: applicantInfo.payTrack, website: applicantInfo.website, answers: answers
+      })
+    }).then(function (result) {
+      forget();
+      quizStep.style.display = 'none';
+      resultStep.style.display = '';
+      var box = document.getElementById(result.passed ? 'passResult' : 'failResult');
+      box.style.display = '';
+      window.scrollTo(0, 0);
+      var h = box.querySelector('h1'); if (h) h.focus();
+    }).catch(function (err) {
+      setBusy(submitBtn, false);
+      showErr(quizErr, friendly(err, 'We couldn\'t submit your application.'));
+    });
+  });
+
+  // Restore name/email/phone if the page was reloaded mid-application
+  var prev = load();
+  if (prev && prev.info) {
+    form.name.value = prev.info.name || ''; form.email.value = prev.info.email || ''; form.phone.value = prev.info.phone || '';
+    var r = form.querySelector('input[name="payTrack"][value="' + prev.info.payTrack + '"]'); if (r) r.checked = true;
+  }
+})();
 </script>
 </body>
 </html>
