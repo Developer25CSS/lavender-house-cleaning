@@ -568,9 +568,7 @@
 
     <p class="note">Prices cover average-condition homes. If your home needs more time we confirm the new price with you <strong>before</strong> starting &mdash; never after. 5+ bedroom homes and offices are custom quoted, so those go to a quick call.</p>
 
-    <div class="setup-note" data-reveal>
-      <b>&#9881;&#65039; Owner setup (delete this box before publishing):</b> The pay buttons work right now &mdash; until you add Stripe they hand the customer to a pre-filled text with their exact total, so you can still collect. To turn on card checkout, create free Payment Links at stripe.com under <b>Payments &rarr; Payment Links</b>, then paste the URLs into the <code>STRIPE</code> block at the bottom of <code>payment.html</code>. The buttons switch to real checkout automatically once the links are filled in.
-    </div>
+    <!-- Owner setup: create Stripe Payment Links (stripe.com > Payments > Payment Links) and paste the URLs into the STRIPE block at the bottom of this file. The pay buttons switch to card checkout automatically. Until then they offer text/call. -->
   </div>
 </section>
 
@@ -583,7 +581,7 @@
       <p class="lede">Flat rates by home size &mdash; the price we quote is the price you pay.</p>
     </div>
 
-    <div class="table-wrap" data-reveal="scale">
+    <div class="table-wrap" data-reveal="scale" tabindex="0" role="region" aria-label="Price table">
       <table class="pricing">
         <thead>
           <tr>
@@ -603,7 +601,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">Add-ons (oven, bathroom deep scrub, fridge, windows, laundry) are listed on the <a href="services.html" style="color:var(--lav-600);font-weight:700;">Services &amp; Pricing</a> page.</p>
+    <p class="note">Add-ons (oven, bathroom deep scrub, fridge, windows, laundry) are listed on the <a href="services.html" style="color:var(--lav-700);font-weight:700;">Services &amp; Pricing</a> page.</p>
   </div>
 </section>
 
@@ -712,7 +710,7 @@
 
 <script src="site.js"></script>
 <script src="assets/chat-widget.js"></script>
-<script src="assets/api.js"></script>
+<script src="assets/api.js?v=20261205"></script>
 <script>
 /* ============================================================
    PAYMENT ENGINE

@@ -2,7 +2,7 @@
    Shared API helper. Points at the Cloudflare Worker backend
    (see lavender-house-cleaning-api README).
    ============================================================ */
-var API_BASE = "https://lavender-house-cleaning-api.developer-980.workers.dev";
+var API_BASE = "https://api.lavenderhousecleaning.company";
 
 function apiFetch(path, options) {
   options = options || {};

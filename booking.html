@@ -757,7 +757,7 @@
 
       <div class="center" style="margin-top:24px;">
         <button class="btn btn-primary btn-lg" type="submit">Send My Request</button>
-        <p class="note">Prefer to skip the form? Call or text <a href="tel:14425880028" style="color:var(--lav-600);font-weight:700;">442.588.0028</a> for an instant answer.</p><p class="note consent-note" style="margin-top:14px;">By submitting you agree we may contact you by phone, text or email about this request. Message and data rates may apply. Reply STOP to opt out. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
+        <p class="note">Prefer to skip the form? Call or text <a href="tel:14425880028" style="color:var(--lav-700);font-weight:700;">442.588.0028</a> for an instant answer.</p><p class="note consent-note" style="margin-top:14px;">By submitting you agree we may contact you by phone, text or email about this request. Message and data rates may apply. Reply STOP to opt out. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
       </div>
     </form>
   </div>
@@ -874,16 +874,18 @@
 
 <script src="site.js"></script>
 <script src="assets/chat-widget.js"></script>
-<script src="assets/api.js"></script>
+<script src="assets/api.js?v=20261205"></script>
 <script>
-document.getElementById('quoteForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
+(function () {
+  var f = document.getElementById('quoteForm');
+  var btn = f.querySelector('button[type=submit]');
+  var status = document.createElement('div');
+  status.setAttribute('role', 'alert'); status.tabIndex = -1;
+  status.style.cssText = 'display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:#fff4f2;color:#8c1d18;border:1px solid #f1c4bf;font-weight:600;text-align:left;';
+  btn.parentNode.insertBefore(status, btn.nextSibling);
 
-  function fallbackToEmail() {
-    var subject = 'Cleaning Request - ' + f.name.value + ' (' + f.size.value + ')';
-    var body =
-      'Name: ' + f.name.value + '\n' +
+  function details() {
+    return 'Name: ' + f.name.value + '\n' +
       'Phone: ' + f.phone.value + '\n' +
       'Email: ' + f.email.value + '\n' +
       'Home Size: ' + f.size.value + '\n' +
@@ -892,31 +894,62 @@ document.getElementById('quoteForm').addEventListener('submit', function (e) {
       'Preferred Date: ' + (f.date.value || 'Flexible') + '\n' +
       'Add-Ons: ' + (f.addons.value || 'None') + '\n' +
       'Notes: ' + (f.notes.value || 'None');
-    window.location.href = 'mailto:info@lavenderhousecleaning.company?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  // If our server can't be reached, never leave the customer stuck: offer
+  // text (pre-filled) and call, which always reach the business.
+  function showFallback() {
+    var body = 'Hi! I\'d like to book a cleaning.\n' + details();
+    status.innerHTML = 'We couldn\'t send your request online just now. Please send it another way &mdash; it only takes a second:' +
+      '<div class="btn-row" style="gap:10px;margin-top:12px;">' +
+      '<a class="btn btn-gold" href="sms:14425880028?&body=' + encodeURIComponent(body) + '">&#128172; Text My Request</a>' +
+      '<a class="btn btn-primary" href="tel:14425880028">&#128241; Call 442.588.0028</a></div>';
+    status.style.display = 'block'; status.focus();
   }
 
-  if (typeof API_BASE === 'undefined' || !API_BASE) {
-    fallbackToEmail();
-    return;
+  function showSuccess(loggedIn) {
+    var first = esc((f.name.value || '').trim().split(/\s+/)[0] || 'there');
+    var box = document.createElement('div');
+    box.className = 'form-card'; box.setAttribute('role', 'status'); box.tabIndex = -1;
+    box.style.textAlign = 'center';
+    box.innerHTML = '<div style="font-size:2.4rem;line-height:1;">&#10024;</div>' +
+      '<h2 style="margin:12px 0 8px;">Request received, ' + first + '!</h2>' +
+      '<p>Thank you for choosing Lavender House. We\'ll call or text you at <strong>' + esc(f.phone.value) + '</strong> shortly to confirm your date, time and flat-rate price.</p>' +
+      '<p class="note">Need it sooner? Call or text <a href="tel:14425880028" style="color:var(--lav-700);font-weight:700;">442.588.0028</a>.</p>' +
+      '<div class="btn-row" style="justify-content:center;gap:10px;margin-top:14px;">' +
+      (loggedIn ? '<a class="btn btn-primary" href="account.html">View My Bookings</a>' : '<a class="btn btn-primary" href="payment.html">See Pay Options</a>') +
+      '<a class="btn btn-ghost" href="index.html">Back to Home</a></div>';
+    f.parentNode.replaceChild(box, f);
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.focus({ preventScroll: true });
   }
 
-  apiFetch('/api/bookings', {
-    method: 'POST',
-    body: JSON.stringify({
-      name: f.name.value,
-      phone: f.phone.value,
-      email: f.email.value,
-      homeSize: f.size.value,
-      service: f.service.value,
-      area: f.area.value,
-      addons: f.addons.value,
-      notes: (f.notes.value || '') + (f.date.value ? '\nPreferred date: ' + f.date.value : '')
-    })
-  }).then(function () {
-    window.location.href = 'account.html';
-  }).catch(fallbackToEmail);
-});
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    status.style.display = 'none';
+    if (typeof API_BASE === 'undefined' || !API_BASE) { showFallback(); return; }
+    btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending…';
+    apiFetch('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: f.name.value,
+        phone: f.phone.value,
+        email: f.email.value,
+        homeSize: f.size.value,
+        service: f.service.value,
+        area: f.area.value,
+        addons: f.addons.value,
+        notes: (f.notes.value || '') + (f.date.value ? '\nPreferred date: ' + f.date.value : '')
+      })
+    }).then(function (booking) {
+      showSuccess(!!(booking && booking.userId));
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = label;
+      showFallback();
+    });
+  });
+})();
 </script>
 </body>
 </html>
