@@ -209,10 +209,11 @@ function renderApplicantRow(a) {
       '<button class="btn btn-ghost reject-btn" data-id="' + a.id + '">Reject</button>'
     : a.status;
 
+  var h = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); };
   tr.innerHTML =
     '<td>' + new Date(a.createdAt).toLocaleDateString() + '</td>' +
-    '<td>' + a.name + '</td>' +
-    '<td>' + a.phone + '<br>' + a.email + '</td>' +
+    '<td>' + h(a.name) + '</td>' +
+    '<td>' + h(a.phone) + '<br>' + h(a.email) + '</td>' +
     '<td>' + track + '</td>' +
     '<td>' + quiz + ' (' + a.quizScore + '/30)</td>' +
     '<td>' + a.status + '</td>' +
@@ -223,8 +224,12 @@ function renderApplicantRow(a) {
     hireBtn.addEventListener('click', function () {
       apiFetch('/api/staff/applicants/' + a.id, { method: 'PATCH', body: JSON.stringify({ status: 'HIRED' }) })
         .then(function (result) {
-          alert('Hired! Give this one-time setup link to ' + a.name + ' so they can set their password:\n\n' +
-            window.location.origin + '/set-password.html?token=' + result.inviteToken);
+          var link = window.location.origin + '/set-password.html?token=' + result.inviteToken;
+          if (result.welcomeEmailSent) {
+            alert('Hired! A welcome email with their account setup link was sent to ' + a.email + ' from newhire@lavenderhousecleaning.company.\n\nBackup link (only if they say it never arrived):\n' + link);
+          } else {
+            alert('Hired! The welcome email could NOT be sent automatically (email not set up yet). Text or email this one-time setup link to ' + a.name + ':\n\n' + link);
+          }
           loadApplicants();
           loadCleaners();
         })
