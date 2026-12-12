@@ -25,6 +25,7 @@
 <meta name="theme-color" content="#995ec9">
 <link rel="canonical" href="https://lavenderhousecleaning.company/">
 <link rel="stylesheet" href="style.css?v=20261204">
+<link rel="stylesheet" href="assets/features.css?v=20261212">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -453,6 +454,7 @@
       <button class="drawer-close" aria-label="Close menu">✕</button>
       <a href="index.html" class="active">Home</a>
       <a href="services.html">Services &amp; Pricing</a>
+      <a href="#estimate">Instant Estimate</a>
       <a href="service-areas.html">Service Areas</a>
       <a href="booking.html">Book Now</a>
       <a href="payment.html">Pay Online</a>
@@ -487,7 +489,8 @@
         <span class="pill">✓ Supplies Included</span>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="payment.html">Book &amp; Pay Online</a>
+        <a class="btn btn-primary btn-lg" href="#estimate">Get My Instant Estimate</a>
+        <a class="btn btn-ghost btn-lg" href="payment.html">Book &amp; Pay Online</a>
         <a class="btn btn-ghost btn-lg" href="tel:14425880028"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg> Call 442.588.0028</a>
       </div>
       <div class="hero-proof">
@@ -681,6 +684,250 @@
   </div>
 </section>
 
+<!-- ================= INSTANT ESTIMATE ================= -->
+<section class="bg-soft" id="estimate">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow" data-reveal>Instant Estimate</span>
+      <h2 data-reveal data-delay="80">Know Your Price in About 2 Minutes</h2>
+      <p class="lede" data-reveal data-delay="140">Answer a few quick questions and watch your estimate build as you go. Download it, or send it to us and we'll lock in your flat rate.</p>
+    </div>
+
+    <div class="est-layout">
+      <form class="est-card" id="estForm" novalidate>
+        <h3>Get Your Instant Estimate</h3>
+        <p class="sub">Answer a few quick questions and see your price in about 2 minutes.</p>
+        <div class="est-progress" aria-hidden="true"><span id="estBar"></span></div>
+        <p class="est-stepnum" id="estStepNum" aria-live="polite">Step 1 of 8</p>
+
+        <!-- 1 ZIP -->
+        <div class="est-step on" data-step="1">
+          <h4>Where do you need cleaning?</h4>
+          <p class="hint">Enter your ZIP code so we can make sure we serve your area.</p>
+          <div class="field" style="margin-bottom:0;">
+            <label for="estZip">ZIP code</label>
+            <input id="estZip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 81003">
+          </div>
+          <p class="zip-msg" id="estZipMsg" aria-live="polite"></p>
+        </div>
+
+        <!-- 2 Service -->
+        <div class="est-step" data-step="2">
+          <h4>What type of cleaning?</h4>
+          <p class="hint">Not sure? Pick the closest one &mdash; we'll confirm before we start.</p>
+          <div class="opts" data-group="service">
+            <button type="button" class="opt" data-val="basic"><b>Basic Cleaning</b><small>Quick refresh of kitchen, baths, floors and surfaces</small></button>
+            <button type="button" class="opt" data-val="standard"><span class="tag">Popular</span><b>Detailed Standard</b><small>Our full room-by-room checklist</small></button>
+            <button type="button" class="opt" data-val="deep"><b>Deep Cleaning</b><small>Baseboards, buildup, grout, behind &amp; under</small></button>
+            <button type="button" class="opt" data-val="move"><b>Move In / Move Out</b><small>Empty home, inside cabinets &amp; appliances</small></button>
+            <button type="button" class="opt" data-val="airbnb"><b>AirBnB Turnover</b><small>Linens changed, reset &amp; guest-ready</small></button>
+            <button type="button" class="opt" data-val="office"><b>Office &amp; Commercial</b><small>Custom quote for your space</small></button>
+          </div>
+        </div>
+
+        <!-- 3 Size -->
+        <div class="est-step" data-step="3">
+          <h4>How big is the space?</h4>
+          <p class="hint">This sets your base flat rate.</p>
+          <span class="est-label">Bedrooms</span>
+          <div class="chips" data-group="beds">
+            <button type="button" class="chip" data-val="0">Studio</button>
+            <button type="button" class="chip" data-val="1">1</button>
+            <button type="button" class="chip" data-val="2">2</button>
+            <button type="button" class="chip" data-val="3">3</button>
+            <button type="button" class="chip" data-val="4">4</button>
+            <button type="button" class="chip" data-val="5">5+</button>
+          </div>
+          <span class="est-label">Bathrooms</span>
+          <div class="chips" data-group="baths">
+            <button type="button" class="chip" data-val="1">1</button>
+            <button type="button" class="chip" data-val="1.5">1.5</button>
+            <button type="button" class="chip" data-val="2">2</button>
+            <button type="button" class="chip" data-val="2.5">2.5</button>
+            <button type="button" class="chip" data-val="3">3</button>
+            <button type="button" class="chip" data-val="4">4+</button>
+          </div>
+          <span class="est-label">Square footage</span>
+          <div class="chips" data-group="sqft">
+            <button type="button" class="chip" data-val="1">Under 1,000</button>
+            <button type="button" class="chip" data-val="2">1,000 &ndash; 2,000</button>
+            <button type="button" class="chip" data-val="3">2,000 &ndash; 3,000</button>
+            <button type="button" class="chip" data-val="4">3,000 &ndash; 4,000</button>
+            <button type="button" class="chip" data-val="5">4,000+</button>
+            <button type="button" class="chip" data-val="0">Not sure</button>
+          </div>
+        </div>
+
+        <!-- 4 Condition -->
+        <div class="est-step" data-step="4">
+          <h4>How does it look right now?</h4>
+          <p class="hint">Be honest &mdash; it helps us send the right size crew.</p>
+          <div class="opts" data-group="condition">
+            <button type="button" class="opt" data-val="tidy"><b>Pretty tidy</b><small>Cleaned in the last few weeks</small></button>
+            <button type="button" class="opt" data-val="lived"><b>Lived-in</b><small>Normal dust, dishes and clutter</small></button>
+            <button type="button" class="opt" data-val="love"><b>Needs some love</b><small>Buildup in the kitchen and baths</small></button>
+            <button type="button" class="opt" data-val="while"><b>It's been a while</b><small>Months since a real clean</small></button>
+          </div>
+          <span class="est-label">Any pets?</span>
+          <div class="chips" data-group="pets">
+            <button type="button" class="chip" data-val="no">No pets</button>
+            <button type="button" class="chip" data-val="yes">Yes, pets</button>
+          </div>
+        </div>
+
+        <!-- 5 Frequency -->
+        <div class="est-step" data-step="5">
+          <h4>How often would you like us?</h4>
+          <p class="hint">Recurring clients save on every visit and keep the same cleaner.</p>
+          <div class="opts" data-group="freq">
+            <button type="button" class="opt" data-val="once"><b>One time</b><small>A single clean</small></button>
+            <button type="button" class="opt" data-val="weekly"><span class="tag" data-disc="weekly"></span><b>Every week</b><small>Best value</small></button>
+            <button type="button" class="opt" data-val="biweekly"><span class="tag" data-disc="biweekly"></span><b>Every 2 weeks</b><small>Most popular schedule</small></button>
+            <button type="button" class="opt" data-val="monthly"><span class="tag" data-disc="monthly"></span><b>Every 4 weeks</b><small>Monthly reset</small></button>
+          </div>
+        </div>
+
+        <!-- 6 Add-ons -->
+        <div class="est-step" data-step="6">
+          <h4>Any extras?</h4>
+          <p class="hint">Optional &mdash; tap as many as you like.</p>
+          <div class="opts multi" data-group="addons" data-multi id="estAddons"></div>
+        </div>
+
+        <!-- 7 Photos -->
+        <div class="est-step" data-step="7">
+          <h4>Add photos of your space <span style="font-weight:400;font-size:.95rem;">(optional)</span></h4>
+          <div class="photo-tip"><svg class="i" aria-hidden="true"><use href="#i-heart"></use></svg> Uploading photos gets you a more accurate quote.</div>
+          <label class="drop" id="estDrop">
+            <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            <b>Tap to add photos</b>
+            <small>Or drag them here. Kitchens, bathrooms and problem spots help most. Up to 6 photos.</small>
+            <input type="file" id="estFiles" accept="image/*" multiple>
+          </label>
+          <div class="thumbs" id="estThumbs"></div>
+        </div>
+
+        <!-- 8 Contact -->
+        <div class="est-step" data-step="8">
+          <h4>Where should we send your quote?</h4>
+          <p class="hint">We'll text or call to confirm your flat rate &mdash; no obligation.</p>
+          <div class="form-row">
+            <div class="field"><label for="estName">Your name</label><input id="estName" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="estPhone">Phone</label><input id="estPhone" name="phone" type="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label for="estEmail">Email</label><input id="estEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-row">
+            <div class="field"><label for="estDate">Preferred date</label><input id="estDate" name="date" type="date"></div>
+            <div class="field"><label for="estNotes">Anything we should know?</label><input id="estNotes" name="notes" placeholder="Gate code, problem areas…"></div>
+          </div>
+          <label class="consent"><input type="checkbox" id="estConsent"> <span>Text me about this quote and open slots. By checking this box you agree to receive text messages from Lavender House Cleaning. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</span></label>
+        </div>
+
+        <p class="est-err" id="estErr" role="alert"></p>
+        <div class="est-nav">
+          <button type="button" class="est-back" id="estBack" hidden>&larr; Back</button>
+          <button type="button" class="btn btn-primary" id="estNext">Next &rarr;</button>
+        </div>
+      </form>
+
+      <aside class="est-panel" aria-label="Your estimate">
+        <div class="est-card">
+          <h3>Your Estimate</h3>
+          <div class="est-price">
+            <div class="k" id="estPriceK">Estimated price per visit</div>
+            <div class="v" id="estPrice">&mdash;</div>
+            <div class="s" id="estPriceS">Start answering to see your price.</div>
+          </div>
+          <div class="est-break">
+            <h5>Price breakdown</h5>
+            <ul id="estBreak"><li class="empty">Your line items will appear here.</li></ul>
+          </div>
+          <div class="field">
+            <label for="estLabel">Name on your estimate <span style="font-weight:400;">(optional)</span></label>
+            <input id="estLabel" placeholder="e.g. Jordan Smith">
+          </div>
+          <button type="button" class="btn btn-primary" id="estPdf">Download My Estimate (PDF) &darr;</button>
+          <a class="btn btn-ghost" href="#openings" id="estToSlots">See Open Slots &rarr;</a>
+          <p class="est-dl-msg" id="estDlMsg" aria-live="polite"></p>
+          <p class="est-fine">This is a preliminary range based on your answers. Your final flat rate is confirmed with you before we start &mdash; never a surprise at the end.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="est-mini" id="estMini" aria-hidden="true"><span>Your estimate&nbsp; <b id="estMiniVal">&mdash;</b></span><a href="#estBreak">Details</a></div>
+  </div>
+</section>
+
+<!-- ================= OPEN SLOTS ================= -->
+<section id="openings">
+  <div class="wrap">
+    <div class="slots-head">
+      <div>
+        <span class="eyebrow" data-reveal>Openings</span>
+        <h2 data-reveal data-delay="80">Grab an Open Slot, Skip the Wait</h2>
+        <p class="lede" data-reveal data-delay="140">Cancellations and open spots go fast. Slots marked <strong>Crew nearby</strong> are discounted because a team is already working in that area.</p>
+      </div>
+      <span class="count" id="slotCount"></span>
+    </div>
+
+    <div class="area-filter" id="areaFilter" role="group" aria-label="Filter by area"></div>
+    <div class="feat-slots" id="featSlots"></div>
+
+    <div class="cal">
+      <div class="cal-top">
+        <div><h4 id="calTitle">Next 7 days</h4><small id="calRange"></small></div>
+        <div class="legend"><span class="lo">Open</span><span class="ld">Crew nearby &middot; discounted</span><span class="lb">Booked</span></div>
+        <div class="cal-nav">
+          <button type="button" id="calPrev" aria-label="Previous week">&lsaquo;</button>
+          <button type="button" id="calNext" aria-label="Next week">&rsaquo;</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="waitlist">
+      <div>
+        <h4>Don't see a time that works?</h4>
+        <p>Join the waitlist and we'll text you the moment a slot opens near you.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="joinWaitlist">Join the Waitlist</button>
+    </div>
+  </div>
+</section>
+
+<div class="lh-modal" id="slotModal" hidden role="dialog" aria-modal="true" aria-labelledby="slotModalTitle">
+  <div class="box">
+    <button type="button" class="x" id="slotClose" aria-label="Close">&#10005;</button>
+    <form id="slotForm" novalidate>
+      <span class="k" id="slotModalK">Request this slot</span>
+      <h3 id="slotModalTitle"></h3>
+      <p class="m" id="slotModalM"></p>
+      <div class="form-row">
+        <div class="field"><label for="slName">Your name</label><input id="slName" autocomplete="name" required></div>
+        <div class="field"><label for="slPhone">Phone</label><input id="slPhone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="slEmail">Email</label><input id="slEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="slAddr">Street address</label><input id="slAddr" autocomplete="street-address" required></div>
+      <div class="form-row">
+        <div class="field"><label for="slService">Service</label>
+          <select id="slService" required>
+            <option value="">Choose a service</option>
+            <option>Basic Cleaning</option><option>Detailed Standard Cleaning</option><option>Deep Cleaning</option>
+            <option>Move In / Move Out</option><option>AirBnB Turnover</option><option>Office / Commercial</option>
+          </select></div>
+        <div class="field"><label for="slSize">Home size</label>
+          <select id="slSize" required>
+            <option value="">Select one</option>
+            <option>Studio / 1 Bed, 1 Bath</option><option>2 Bed, 1–2 Bath</option><option>3 Bed, 2 Bath</option>
+            <option>4 Bed, 2–3 Bath</option><option>5+ Bed / Large Home</option><option>Office / Commercial</option>
+          </select></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="slConsent"> <span>Text me about future openings. By checking this box you agree to receive text messages from Lavender House Cleaning. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+      <p class="est-err" id="slErr" role="alert"></p>
+      <button type="submit" class="btn btn-primary" id="slSubmit">Request This Slot &rarr;</button>
+    </form>
+  </div>
+</div>
+
 <!-- ================= GALLERY RAIL ================= -->
 <section class="bg-soft">
   <div class="wrap">
@@ -861,5 +1108,7 @@
 <script src="site.js"></script>
 <script src="assets/chat-widget.js"></script>
 <script src="assets/api.js?v=20261205"></script>
+<script src="assets/features-config.js?v=20261212"></script>
+<script src="assets/features.js?v=20261212"></script>
 </body>
 </html>
