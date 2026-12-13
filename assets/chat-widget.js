@@ -17,8 +17,8 @@
     },
     {
       label: "Service areas",
-      keywords: ["area", "location", "city", "town", "limon", "durango", "telluride", "montrose", "woodland park", "do you serve", "cover", "zip"],
-      reply: "We clean in Limon, Durango, Telluride, Montrose and Woodland Park, Colorado. See our <a href=\"service-areas.html\">Service Areas</a> page for details.",
+      keywords: ["area", "location", "city", "town", "pueblo", "briargate", "broadmoor", "black forest", "peyton", "woodland park", "limon", "durango", "colorado springs", "castle rock", "do you serve", "cover", "zip"],
+      reply: "We clean in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, plus nearby communities like Colorado Springs and Castle Rock. Not sure about your address? Just ask! See our <a href=\"service-areas.html\">Service Areas</a> page for details.",
     },
     {
       label: "Minimum / hours",
@@ -28,7 +28,7 @@
     {
       label: "Careers / pay",
       keywords: ["job", "hire", "hiring", "apply", "career", "work for", "pay rate"],
-      reply: "We're hiring in Limon, Durango, Telluride, Montrose and Woodland Park at $25-$30/hr, your choice. Check out <a href=\"hiring.html\">Careers</a> and take the quick application quiz.",
+      reply: "We're hiring in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango at $25-$30/hr, your choice. Check out <a href=\"hiring.html\">Careers</a> and take the quick application quiz.",
     },
     {
       label: "Payment",

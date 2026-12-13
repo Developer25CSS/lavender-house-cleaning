@@ -289,3 +289,5 @@ body.lh-modal-open .cw-bubble, body.lh-modal-open .cw-panel { display: none !imp
 .sc-offer { max-width: 760px; margin: 0 auto 28px; text-align: center; background: var(--cream); border: 1.5px dashed var(--cream-line); border-radius: var(--r-lg); padding: 18px 22px; }
 .sc-offer p { margin-top: 8px; color: var(--ink); }
 @media (max-width: 820px) { .sc-calc { grid-template-columns: minmax(0,1fr); } .sc-calc-in, .sc-calc-out { padding: 24px 20px; } }
+
+.zip-msg.soon { color: var(--lav-700); }

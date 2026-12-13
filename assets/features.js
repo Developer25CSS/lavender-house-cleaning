@@ -68,9 +68,10 @@
       S.zip = zipIn.value;
       zipMsg.className = "zip-msg"; zipMsg.textContent = "";
       if (S.zip.length === 5) {
-        var z = +S.zip, ok = C.zipRanges.some(function (r) { return z >= r[0] && z <= r[1]; });
-        zipMsg.className = "zip-msg " + (ok ? "ok" : "no");
-        zipMsg.textContent = ok ? "Great news, we serve " + S.zip + "!" : C.outOfAreaMessage;
+        var z = +S.zip, inR = function (list) { return (list || []).some(function (r) { return z >= r[0] && z <= r[1]; }); };
+        var ok = inR(C.zipRanges), near = !ok && inR(C.nearbyRanges);
+        zipMsg.className = "zip-msg " + (ok || near ? "ok" : "soon");
+        zipMsg.textContent = ok ? "Great news, we serve " + S.zip + "!" : near ? C.nearbyMessage : C.outOfAreaMessage;
       }
     });
     zipIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); next(); } });
@@ -242,6 +243,10 @@
     e.preventDefault(); document.querySelector(".est-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  function zipTag() {
+    var z = +S.zip, inR = function (list) { return (list || []).some(function (r) { return z >= r[0] && z <= r[1]; }); };
+    return inR(C.zipRanges) ? "" : inR(C.nearbyRanges) ? " (nearby area)" : " (coming-soon area)";
+  }
   function summaryText() {
     var o = lastCalc || {}, out = [];
     out.push("Estimate " + estId);
@@ -270,7 +275,7 @@
     var o = lastCalc || {};
     post({
       name: $("estName").value.trim(), phone: $("estPhone").value.trim(), email: $("estEmail").value.trim(),
-      homeSize: homeSizeOption(), service: C.serviceNames[S.service], area: "ZIP " + S.zip,
+      homeSize: homeSizeOption(), service: C.serviceNames[S.service], area: "ZIP " + S.zip + zipTag(),
       addons: C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name; }).join(", "),
       notes: notes, totalPrice: o.ready ? o.mid : null
     }).then(function () { done(true); }).catch(function () { done(false, notes); });
