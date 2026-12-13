@@ -31,6 +31,8 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Deposit is 50% of the estimate; the rest is due after the cleaning. Customers pay through a Stripe Payment Link where they enter the amount.
 - Prices: `services.html` table; the rates in `features-config.js` must match it.
 - Cleaners are 1099 contractors ($25/hr with company supplies, $30/hr with their own).
+- Nothing is free: no free plans, "free to join", $0 tiers or free trials. All services and partner plans are paid.
+- Positive language only: never tell visitors what they can't or won't do (e.g. no "contracts you can't get alone").
 - Partner page (`subcontract.html`): 1099 subcontracting only, 50/50 split. No merging, acquisitions, selling client lists or running locations.
 - Open-slot schedule in `features-config.js` is still a starter schedule until the owner sends the real one.
 - Phone 442.588.0028 is a VoIP number being replaced. When the new number arrives, swap it everywhere (tel:, sms:, display text, chat widget, structured data, API email templates).
