@@ -304,7 +304,8 @@
         <li>Detail-oriented, takes pride in a finished room</li>
         <li>Trustworthy and professional in clients' homes</li>
         <li>Own reliable transportation</li>
-        <li>Able to pass a background check</li>
+        <li>Happy to complete a background check (we cover the cost)</li>
+        <li>Your own liability insurance, or ready to arrange it before your first job</li>
         <li>Prior cleaning experience is a plus, not a must</li>
       </ul>
       <div class="btn-row" style="margin-top:28px;">
@@ -336,7 +337,7 @@
       </div>
       <div class="info-box">
         <h3><svg class="i" aria-hidden="true"><use href="#i-spray"></use></svg> We Provide Supplies &mdash; $25/hr</h3>
-        <p>Show up and clean &mdash; products, vacuums, cloths and equipment are all provided. Nothing out of pocket, ever.</p>
+        <p>Show up and clean &mdash; products, vacuums, cloths and equipment are all provided.</p>
         <ul style="margin-top:10px;">
           <li><strong>$800</strong> gross per week</li>
           <li><strong>$3,467</strong> gross per month</li>
@@ -345,11 +346,6 @@
       </div>
     </div>
     <p class="note">Based on 32 guaranteed billable hours a week plus paid drive time. Part-time schedules scale down proportionally &mdash; the hourly rate is the same either way. This choice is made once when you're hired.</p>
-
-    <div class="info-box" style="margin-top:24px;background:#fdf6e3;border:1px dashed var(--gold-600, #b8860b);">
-      <h3>⚙️ Owner setup: approved supply list</h3>
-      <p>Replace this box with the actual Sam's Club / Costco product list (names, sizes, approx. cost) before publishing, so cleaners on the $30/hr track know exactly what to buy. Delete this note once it's filled in.</p>
-    </div>
 
     <div class="grid g2" data-stagger style="margin-top:46px;">
       <div class="info-box">
@@ -360,7 +356,7 @@
           <li>Client cancels same-day? You're still paid for the slot</li>
           <li>Weekly pay, every Friday, no exceptions</li>
           <li>Consistent routes so you're not crossing the metro twice a day</li>
-          <li>All supplies and equipment provided</li>
+          <li>Supplies and equipment provided on the $25/hr track</li>
         </ul>
       </div>
       <div class="info-box">
@@ -370,7 +366,7 @@
           <li>Never sent alone to a first-time job you're unsure about</li>
           <li>Check-in and check-out with dispatch on every visit</li>
           <li>You can decline any home that feels unsafe, no penalty, no questions</li>
-          <li>Liability insurance covers you on the job, not just the company</li>
+          <li>Cleaners carry their own liability insurance and send us a certificate naming Lavender House Cleaning as additional insured. Don't have it yet? You can arrange it before your first job.</li>
           <li>Gloves, masks and eye protection stocked for every crew</li>
         </ul>
       </div>
@@ -522,7 +518,7 @@
     <div class="faq" data-reveal>
       <details open>
         <summary>Do I need my own cleaning supplies?</summary>
-        <div class="ans">No. We provide all products, vacuums and equipment. You just need reliable transportation to get to jobs.</div>
+        <div class="ans">Your choice. On the $25/hr track we provide all products, vacuums and equipment. On the $30/hr track you buy your own supplies from our approved list. Either way, you just need reliable transportation to get to jobs.</div>
       </details>
       <details>
         <summary>How many hours can I get?</summary>
@@ -539,6 +535,10 @@
       <details>
         <summary>Is there a background check?</summary>
         <div class="ans">Yes. Our clients trust us in their homes, so every cleaner is vetted. It's quick and we cover the cost.</div>
+      </details>
+      <details>
+        <summary>Do I need my own liability insurance?</summary>
+        <div class="ans">Yes. As an independent 1099 contractor you carry your own liability insurance and send us a certificate naming Lavender House Cleaning as additional insured. If you don't have it yet, you're welcome to arrange it before your first job.</div>
       </details>
     </div>
   </div>
@@ -622,6 +622,10 @@
 <script src="site.js?v=20261213b"></script>
 <script src="assets/chat-widget.js?v=20261213k"></script>
 <script src="assets/api.js?v=20261205"></script>
+<script>
+// Remember which job ad brought the visitor here (?src=...), so /apply can record it.
+try { var q = new URLSearchParams(window.location.search).get('src'); q = String(q || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); if (q) sessionStorage.setItem('lhc_src', q); } catch (e) {}
+</script>
 <script>
 document.getElementById('applyForm').addEventListener('submit', function (e) {
   e.preventDefault();
