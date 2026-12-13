@@ -14,14 +14,11 @@ var LH_PARTNERS = {
     ["Military base or multi-building contract (monthly)", 60000]
   ],
   /* Launch promo shown above the plans. Set to "" to hide it. */
-  foundingOffer: "The first 10 businesses we approve get Priority Partner free for their first 3 months. Same 50 / 50 split, no card needed to apply.",
+  foundingOffer: "",
   plans: [
-    { name: "Overflow Partner", price: 0, tag: "Free",
-      blurb: "Get job offers whenever we have more work than our crews can cover.",
-      perks: ["Home, rental and office jobs", "Accept only what you want", "Earn 50% of every job"] },
     { name: "Priority Partner", price: 99, tag: "Most popular", featured: true,
       blurb: "For businesses that want a steady flow of work every week.",
-      perks: ["Everything in Overflow", "First pick of new jobs in your town", "Recurring weekly and biweekly routes", "Featured Partner badge"] },
+      perks: ["Home, rental and office jobs", "Accept only what you want", "First pick of new jobs in your town", "Recurring weekly and biweekly routes", "Featured Partner badge"] },
     { name: "Government-Ready Partner", price: 199, tag: "Contracts",
       blurb: "For crews ready to take on commercial and government contracts.",
       perks: ["Everything in Priority", "First call on government and commercial contracts", "Help registering on SAM.gov and preparing compliance documents", "Named as a team member on our contract bids"] }
@@ -43,21 +40,19 @@ var LH_PARTNERS = {
   // plans
   $("planGrid").innerHTML = P.plans.map(function (p) {
     return '<div class="sc-plan' + (p.featured ? " featured" : "") + '"><span class="sc-tag">' + p.tag + '</span><h3>' + p.name + '</h3>' +
-      '<div class="sc-price">' + (p.price ? money(p.price) + "<small>/month</small>" : "$0<small>/month</small>") + '</div>' +
+      '<div class="sc-price">' + money(p.price) + "<small>/month</small>" + '</div>' +
       '<div class="sc-cut">+ 50% of each job we send you</div><p>' + p.blurb + '</p><ul class="check-list">' +
       p.perks.map(function (k) { return "<li>" + k + "</li>"; }).join("") + '</ul>' +
       '<a class="btn ' + (p.featured ? "btn-primary" : "btn-ghost") + '" href="#apply" data-plan="' + p.name + '">Choose ' + p.name.replace(" Partner", "") + '</a></div>';
   }).join("");
   $("sPlan").innerHTML = '<option value="">Not sure yet</option>' + P.plans.map(function (p) {
-    return "<option>" + p.name + " (" + (p.price ? money(p.price) + "/mo" : "free") + ")</option>";
+    return "<option>" + p.name + " (" + money(p.price) + "/mo)</option>";
   }).join("");
 
-  // founding offer
-  var off = document.querySelector(".sc-offer");
-  if (P.foundingOffer) $("offerText").textContent = P.foundingOffer; else if (off) off.remove();
+  // founding offer (removed from page)
 
   // earnings calculator
-  $("cPlan").innerHTML = P.plans.map(function (p, i) { return '<option value="' + i + '"' + (p.featured ? " selected" : "") + ">" + p.name + " (" + (p.price ? money(p.price) + "/mo" : "free") + ")</option>"; }).join("");
+  $("cPlan").innerHTML = P.plans.map(function (p, i) { return '<option value="' + i + '"' + (p.featured ? " selected" : "") + ">" + p.name + " (" + money(p.price) + "/mo)</option>"; }).join("");
   function calc() {
     var jobs = +$("cJobs").value, avg = +$("cAvg").value, fee = P.plans[+$("cPlan").value].price;
     var con = +$("cCon").value, cval = +$("cCval").value;
