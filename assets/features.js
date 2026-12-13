@@ -222,8 +222,25 @@
       list.innerHTML = o.lines.map(line).join("") + (o.partial ? "" : '<li class="total"><span>Expected price</span><b>' + money(o.mid) + "</b></li>");
     }
     $("estMiniVal").textContent = price.textContent;
+    updateMini();
     function line(l) { return '<li' + (l.minus ? ' class="minus"' : "") + '><span>' + esc(l.t) + "</span><b>" + esc(l.v) + "</b></li>"; }
   }
+
+  /* phone-only floating price: visible only while the quiz is on screen, a price exists, and the full panel is not */
+  var quizSeen = false, panelSeen = false;
+  function updateMini() {
+    var m = $("estMini"); if (!m) return;
+    var has = lastCalc && lastCalc.lines && lastCalc.lines.length;
+    m.classList.toggle("show", !!(has && quizSeen && !panelSeen && window.innerWidth <= 1000));
+  }
+  if (form && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { quizSeen = es[0].isIntersecting; updateMini(); }, { rootMargin: "-90px 0px -40% 0px" }).observe(form);
+    new IntersectionObserver(function (es) { panelSeen = es[0].isIntersecting; updateMini(); }).observe(document.querySelector(".est-panel"));
+    window.addEventListener("resize", updateMini);
+  }
+  $("estMini") && $("estMini").querySelector("a").addEventListener("click", function (e) {
+    e.preventDefault(); document.querySelector(".est-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 
   function summaryText() {
     var o = lastCalc || {}, out = [];

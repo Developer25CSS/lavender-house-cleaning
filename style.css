@@ -51,6 +51,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+html, body { max-width: 100%; overflow-x: clip; }  /* stop the off-screen phone menu from making pages slide sideways */
 
 body {
   font-family: var(--font-body);
