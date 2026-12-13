@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Moderation | Lavender House Cleaning</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="style.css?v=20261213s">
+<script>document.documentElement.className+=" js";</script>
+<style>
+  .mod-wrap { max-width: 860px; }
+  .mod-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 8px; }
+  .mod-tab { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--lav-300); background: none; cursor: pointer; font-weight: 700; font-family: inherit; color: var(--lav-700); }
+  .mod-tab[aria-selected="true"] { background: var(--lav-600); color: #fff; border-color: var(--lav-600); }
+  .mod-tab:focus-visible, .mod-card button:focus-visible { outline: 3px solid var(--lav-600); outline-offset: 2px; }
+  .mod-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; margin-top: 16px; box-shadow: var(--sh); }
+  .mod-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .mod-head b { color: var(--ink); font-size: 1.02rem; }
+  .mod-stars { color: var(--lav-600); letter-spacing: 2px; }
+  .mod-stars .off { color: var(--lav-200); }
+  .mod-meta { font-size: .84rem; color: var(--body); margin-top: 4px; overflow-wrap: anywhere; }
+  .mod-text { margin: 14px 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+  .mod-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+  .mod-reject-box { display: none; width: 100%; margin-top: 10px; }
+  .mod-reject-box.open { display: block; }
+  .mod-reject-box textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; }
+  .mod-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; background: var(--lav-100); color: var(--lav-800); }
+  .mod-note { font-size: .85rem; color: var(--body); margin-top: 6px; }
+  .mod-err { color: #8c1d18; font-weight: 600; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<main id="main">
+<section style="padding:56px 0;">
+  <div class="wrap mod-wrap">
+    <span class="eyebrow">Team only</span>
+    <h1>Review Moderation</h1>
+    <p class="lede">Nothing appears on the website until you approve it. Review text stays exactly as the reviewer wrote it.</p>
+
+    <form class="form-card" id="tokenForm" style="margin:24px 0 0;max-width:520px;">
+      <div class="field" style="margin-bottom:12px;">
+        <label for="adminToken">Admin token</label>
+        <input id="adminToken" type="password" autocomplete="off" required aria-describedby="tokenHint">
+        <small id="tokenHint" class="mod-note">Entered here each visit and kept only while this page is open.</small>
+      </div>
+      <p class="mod-err" id="tokenErr" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Open Reviews</button>
+    </form>
+
+    <div id="modApp" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;">
+        <div class="mod-tabs" role="tablist" aria-label="Review status" style="margin:0;">
+          <button class="mod-tab" role="tab" data-status="pending" aria-selected="true">Waiting for approval</button>
+          <button class="mod-tab" role="tab" data-status="approved" aria-selected="false">Published</button>
+          <button class="mod-tab" role="tab" data-status="rejected" aria-selected="false">Not published</button>
+        </div>
+        <button class="btn btn-ghost" id="modLock" type="button">Lock</button>
+      </div>
+      <p class="mod-err" id="modErr" role="alert"></p>
+      <div id="modList" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/admin-reviews.js?v=20261213s"></script>
+</body>
+</html>
