@@ -24,8 +24,9 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#995ec9">
 <link rel="canonical" href="https://lavenderhousecleaning.company/">
-<link rel="stylesheet" href="style.css?v=20261213b">
-<link rel="stylesheet" href="assets/features.css?v=20261213f">
+<link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261213r1">
+<link rel="stylesheet" href="assets/features.css?v=20261213r1">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -192,6 +193,7 @@
       <a href="services.html">Services &amp; Pricing</a>
       <a href="#estimate">Instant Estimate</a>
       <a href="service-areas.html">Service Areas</a>
+      <a href="government.html">Government</a>
       <a href="booking.html">Book Now</a>
       <a href="payment.html">Pay Online</a>
       <a href="login.html" id="navAccountLink">Login</a>
@@ -212,83 +214,171 @@
 
 <main id="main">
 <!-- ================= HERO ================= -->
-<section class="hero" data-petals="14" data-petal-style="lavender">
+<section class="hero hero-x" data-petals="18" data-petal-style="lavender" aria-labelledby="heroTitle">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow" data-reveal>Pueblo &middot; Colorado Springs Area &middot; Woodland Park &middot; Limon &middot; Durango</span>
-      <h1>A Spotless Home,<br>Without Lifting a Finger</h1>
-      <p class="lede">Professional maids for homes and offices &mdash; deep cleaning, move-outs, AirBnB turnovers and weekly housekeeping. Flat, affordable pricing with no hidden fees.</p>
-      <div class="hero-badges">
-        <span class="pill">✓ Bonded &amp; Insured</span>
-        <span class="pill">✓ Same-Day Available</span>
-        <span class="pill">✓ Open 7 Days</span>
-        <span class="pill">✓ Flat-Rate Pricing</span>
-        <span class="pill">✓ Supplies Included</span>
-      </div>
+      <span class="hero-kicker" data-reveal><b>Bonded &amp; insured</b> Homes &middot; Offices &middot; Government</span>
+      <h1 id="heroTitle">We hold a <span class="grad-text">high standard.</span></h1>
+      <p class="lede">We are innovators in cleaning both commercially and in your home.</p>
+      <p class="lede">With organic cleaning services, we leave your home safe for pets, family and offices.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="#estimate">Get My Instant Estimate</a>
-        <a class="btn btn-ghost btn-lg" href="payment.html">Book &amp; Pay Online</a>
-        <a class="btn btn-ghost btn-lg" href="tel:14425880028"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg> Call 442.588.0028</a>
+        <a class="btn btn-gold btn-lg" href="payment.html">Book &amp; Pay Online</a>
+        <a class="btn btn-ghost btn-lg" href="government.html">Government Contracting</a>
       </div>
-      <div class="hero-proof">
-        <span class="stars">★★★★★</span>
-        <span class="txt"><strong>Loved by local families</strong> &mdash; in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, Colorado.</span>
+      <div class="hero-assure">
+        <span>Same-day availability</span>
+        <span>Open 7 days</span>
+        <span>Photo-verified visits</span>
+        <span>Supplies included</span>
       </div>
     </div>
 
     <div class="hero-media" data-reveal="scale" data-delay="120">
-      <div class="photo">
-        <img src="photos/hero.jpg" alt="Beautifully cleaned high-end living room with panoramic views" loading="eager">
-      </div>
-      <div class="float-card tl">
-        <div>
-          <div class="big">$150</div>
-          <div class="lbl">Cleanings from</div>
+      <div class="console" data-tabs data-parallax="-0.04">
+        <div class="console-photo">
+          <img src="photos/hero.jpg" alt="Bright, freshly cleaned living room with panoramic views" width="640" height="336" fetchpriority="high">
+          <span class="tag">Every visit photo-verified</span>
         </div>
-      </div>
-      <div class="float-card br">
-        <div>
-          <div class="big">7 Days</div>
-          <div class="lbl">A week, incl. same-day</div>
+        <div class="console-tabs" role="tablist" aria-label="Plan your clean">
+          <button type="button" role="tab" id="tabPrice" aria-controls="panelPrice" aria-selected="true">Instant price</button>
+          <button type="button" role="tab" id="tabZip" aria-controls="panelZip" aria-selected="false" tabindex="-1">Check my ZIP</button>
+        </div>
+
+        <div role="tabpanel" id="panelPrice" aria-labelledby="tabPrice">
+          <form id="qeForm" novalidate>
+            <div class="row1">
+              <label for="qeService">Service</label>
+              <select id="qeService">
+                <option value="basic">Basic Cleaning</option>
+                <option value="standard" selected>Detailed Standard Cleaning</option>
+                <option value="deep">Deep Cleaning</option>
+                <option value="move">Move In / Move Out</option>
+                <option value="airbnb">AirBnB Turnover</option>
+              </select>
+            </div>
+            <div class="row2">
+              <div>
+                <label for="qeSize">Home size</label>
+                <select id="qeSize">
+                  <option value="0">Studio / 1 bed</option>
+                  <option value="1">2 bedrooms</option>
+                  <option value="2" selected>3 bedrooms</option>
+                  <option value="3">4 bedrooms</option>
+                </select>
+              </div>
+              <div>
+                <label for="qeFreq">How often</label>
+                <select id="qeFreq">
+                  <option value="once">One time</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="biweekly" selected>Every 2 weeks</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+            </div>
+            <div class="qe-out" aria-live="polite">
+              <div>
+                <div class="lbl">Estimated flat rate</div>
+                <div class="amt" id="qeAmt">$257</div>
+                <div class="note2" id="qeNote"></div>
+              </div>
+              <a href="#estimate">Full estimate &rarr;</a>
+            </div>
+            <p class="qe-fine">Planning estimate from our published rates. Your final flat rate is confirmed with your full estimate (condition and add-ons). Office, commercial and government work is quoted to your site.</p>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="panelZip" aria-labelledby="tabZip" hidden>
+          <form id="zipForm" class="zip-form" novalidate>
+            <label for="zipInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">ZIP code</label>
+            <input id="zipInput" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code, e.g. 81003" aria-describedby="zipResult">
+            <button class="btn btn-primary" type="submit">Check</button>
+          </form>
+          <div class="zip-result" id="zipResult" role="status" aria-live="polite">Enter your ZIP to see your service options.</div>
+          <div class="zip-chips" aria-label="Core service areas">
+            <span>Pueblo</span><span>Briargate</span><span>The Broadmoor</span><span>Black Forest</span><span>Peyton</span><span>Woodland Park</span><span>Limon</span><span>Durango</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= TRUST STRIP ================= -->
-<div class="trust-strip">
+<!-- ================= PROOF BAR ================= -->
+<div class="proof-bar">
   <div class="wrap">
-    <div class="item"><span><svg class="i" aria-hidden="true"><use href="#i-spray"></use></svg></span>Supplies &amp; Equipment Included</div>
-    <div class="item"><span><svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg></span>Bonded, Insured &amp; Background-Checked</div>
-    <div class="item"><span><svg class="i" aria-hidden="true"><use href="#i-dollar"></use></svg></span>Flat Pricing &mdash; No Hidden Fees</div>
-    <div class="item"><span><svg class="i" aria-hidden="true"><use href="#i-heart"></use></svg></span>100% Satisfaction Guarantee</div>
+    <div class="pi"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-shield"></use></svg></span><div><b>Bonded &amp; insured</b><small>Protection on every visit</small></div></div>
+    <div class="pi"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-spray"></use></svg></span><div><b>Organic &amp; low-toxicity</b><small>Safe for pets, family and offices</small></div></div>
+    <div class="pi"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-calendar"></use></svg></span><div><b>Photo-verified checklists</b><small>Room by room, every time</small></div></div>
+    <div class="pi"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-heart"></use></svg></span><div><b>Same-day visit reports</b><small>Misses made right within 24 hours</small></div></div>
   </div>
 </div>
 
-<!-- ================= HOW IT WORKS ================= -->
+<!-- ================= ARENAS ================= -->
 <section>
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow" data-reveal>How It Works</span>
-      <h2>Simple. Fast. Reliable.</h2>
-      <p class="lede">Three easy steps between you and a spotless home.</p>
+      <span class="eyebrow" data-reveal>Homes &middot; Business &middot; Government</span>
+      <h2 data-reveal data-delay="80">We are innovators in cleaning, both commercially and in your home.</h2>
+      <p class="lede" data-reveal data-delay="140">One standard of excellence, tailored to the space. Choose where you'd like to start.</p>
     </div>
-    <div class="steps" data-stagger>
-      <div class="step">
-        <div class="num">1</div>
-        <h3>Book in Minutes</h3>
-        <p>Pick your home size and service, or just call and text 442.588.0028. You get a flat price on the spot &mdash; no in-home estimate, no waiting a day for a quote.</p>
+    <div class="arenas" data-stagger>
+      <a class="arena" href="services.html">
+        <img src="photos/living-rooms.jpg" alt="" loading="lazy">
+        <div class="in">
+          <span class="k">Residential</span>
+          <h3>Your home, beautifully reset</h3>
+          <p>Basic, detailed, deep and move-out cleaning with flat, upfront pricing from $150.</p>
+          <span class="go">Explore home cleaning</span>
+        </div>
+      </a>
+      <a class="arena" href="services.html#office">
+        <img src="photos/kitchens.jpg" alt="" loading="lazy">
+        <div class="in">
+          <span class="k">Commercial</span>
+          <h3>Offices that impress</h3>
+          <p>Offices, suites and short-term rentals cleaned to checklist, with photo proof after every visit.</p>
+          <span class="go">Explore commercial</span>
+        </div>
+      </a>
+      <a class="arena gov" href="government.html">
+        <span class="seal" aria-hidden="true">NAICS<br>561720</span>
+        <div class="in">
+          <span class="k">Government &amp; institutional</span>
+          <h3>Built for government contracts</h3>
+          <p>Green janitorial services, vacant-unit turnovers and a documented quality control plan.</p>
+          <span class="go">View capabilities</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT WALKTHROUGH ================= -->
+<section class="bg-soft" id="how-it-works">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow" data-reveal>How Every Visit Runs</span>
+      <h2 data-reveal data-delay="80">Relax. Every step is on the record.</h2>
+      <p class="lede" data-reveal data-delay="140">From arrival to your same-day report, here's the standard your home or business receives.</p>
+    </div>
+    <div class="walk" data-walk>
+      <div>
+        <div class="walk-steps" role="tablist" aria-label="Visit steps" aria-orientation="vertical">
+          <button type="button" class="walk-step" role="tab" aria-selected="true" aria-controls="walkStage"><span class="n" aria-hidden="true">1</span><b>Check in</b><span class="d">Your team arrives in the window you chose and checks in, so you know the visit has started.</span><span class="bar" aria-hidden="true"></span></button>
+          <button type="button" class="walk-step" role="tab" aria-selected="false" aria-controls="walkStage" tabindex="-1"><span class="n" aria-hidden="true">2</span><b>Clean to checklist</b><span class="d">Room by room with our detailed checklist and organic, low-toxicity products.</span><span class="bar" aria-hidden="true"></span></button>
+          <button type="button" class="walk-step" role="tab" aria-selected="false" aria-controls="walkStage" tabindex="-1"><span class="n" aria-hidden="true">3</span><b>Photograph</b><span class="d">Finished rooms are photographed, so the quality is documented, not just promised.</span><span class="bar" aria-hidden="true"></span></button>
+          <button type="button" class="walk-step" role="tab" aria-selected="false" aria-controls="walkStage" tabindex="-1"><span class="n" aria-hidden="true">4</span><b>Report same day</b><span class="d">You receive your visit report with photos the same day. Anything missed is made right within 24 hours.</span><span class="bar" aria-hidden="true"></span></button>
+        </div>
+        <div class="walk-ctrl"><button type="button" data-walk-toggle aria-pressed="false">Pause tour</button><span>Tap a step to explore it.</span></div>
       </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>We Clean</h3>
-        <p>Our team arrives on time with all supplies and cleans top to bottom, room by room, using our detailed checklist.</p>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <h3>You Relax</h3>
-        <p>Come home to a fresh, spotless space. If anything's missed, we come back free &mdash; that's our guarantee.</p>
+      <div class="walk-stage" id="walkStage" role="tabpanel" aria-label="Visit step preview">
+        <div class="walk-hud" aria-hidden="true"><span class="rec">Sample visit</span><span>Lavender House Cleaning</span></div>
+        <figure class="on"><img src="photos/living-rooms.jpg" alt="Living room ready for cleaning" loading="lazy"><figcaption><span class="dot" aria-hidden="true">&#10003;</span><div>Team checked in<small>Arrival time logged for your visit</small></div></figcaption></figure>
+        <figure><img src="photos/islands-and-counters.jpg" alt="Kitchen island and counters being cleaned" loading="lazy"><figcaption><span class="dot" aria-hidden="true">&#10003;</span><div>Kitchen checklist complete<small>Counters, fixtures, appliances, floors</small></div></figcaption></figure>
+        <figure><img src="photos/detail-fixtures-and-faucets.jpg" alt="Close-up photo of polished fixtures and faucet" loading="lazy"><figcaption><span class="dot" aria-hidden="true">&#10003;</span><div>Photos captured<small>Finished rooms documented as proof</small></div></figcaption></figure>
+        <figure><img src="photos/master-baths.jpg" alt="Spotless primary bathroom after cleaning" loading="lazy"><figcaption><span class="dot" aria-hidden="true">&#10003;</span><div>Visit report sent<small>Same day, with photos attached</small></div></figcaption></figure>
       </div>
     </div>
   </div>
@@ -337,7 +427,7 @@
         <li>All supplies, vacuums and eco-friendly products included</li>
         <li>Open 7 days a week with fast same-day availability</li>
         <li>Homes, apartments, offices and AirBnB turnovers</li>
-        <li>We don't leave until it's right &mdash; free re-clean if we miss something</li>
+        <li>We stay until it's right &mdash; anything missed is made right within 24 hours</li>
       </ul>
       <div class="btn-row" style="margin-top:28px;">
         <a class="btn btn-primary" href="services.html">See Pricing</a>
@@ -418,6 +508,60 @@
 
     <div class="center" style="margin-top:40px;">
       <a class="btn btn-primary btn-lg" href="services.html">See All Services &amp; Pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GREEN CLEANING ================= -->
+<section class="band-green">
+  <div class="wrap green-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Organic Cleaning</span>
+      <p class="quote-line" data-reveal data-delay="60">With organic cleaning services, we leave your home safe for pets, family and offices.</p>
+      <ul class="leaf-list">
+        <li>Certified low-toxicity products<small>We choose products certified under programs like EPA Safer Choice and Green Seal.</small></li>
+        <li>Microfiber and HEPA filtration<small>Dust is captured, not spread around the room.</small></li>
+        <li>Unscented option on request<small>Ideal for allergies, nurseries and shared workspaces.</small></li>
+      </ul>
+      <div class="btn-row" style="margin-top:26px;">
+        <a class="btn btn-primary" href="green.html">Explore Green Cleaning</a>
+      </div>
+    </div>
+    <div class="safe-tiles" data-stagger>
+      <div class="safe-tile"><div class="ico" aria-hidden="true"><svg class="i"><use href="#i-heart"></use></svg></div><div class="big">Pet-safe</div><p>Floors and surfaces your pets can enjoy right after we leave.</p></div>
+      <div class="safe-tile"><div class="ico" aria-hidden="true"><svg class="i"><use href="#i-shield"></use></svg></div><div class="big">Family-safe</div><p>Gentle on nurseries, kids' rooms and play spaces.</p></div>
+      <div class="safe-tile"><div class="ico" aria-hidden="true"><svg class="i"><use href="#i-spray"></use></svg></div><div class="big">Office-ready</div><p>Low-odour cleaning that suits occupied workspaces.</p></div>
+      <div class="safe-tile"><div class="ico" aria-hidden="true"><svg class="i"><use href="#i-trend"></use></svg></div><div class="big">Air-friendly</div><p>HEPA vacuums help keep indoor air fresh and clean.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GOVERNMENT ================= -->
+<section class="band-gov">
+  <div class="wrap gov-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Government &amp; Institutional</span>
+      <h2 data-reveal data-delay="60">Built for government contracts with the highest standard of excellence.</h2>
+      <p class="lede">Documented processes, photo-verified checklists and a clear quality control plan for agencies, housing authorities and facility managers.</p>
+      <div class="gov-codes">
+        <div class="gov-code"><small>NAICS</small><b>561720</b></div>
+        <div class="gov-code"><small>UEI</small><b><span class="needs-info">[NEEDS INFO]</span></b></div>
+        <div class="gov-code"><small>CAGE</small><b><span class="needs-info">[NEEDS INFO]</span></b></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="government.html">View Capabilities</a>
+        <a class="btn btn-ghost" href="assets/docs/lavender-house-cleaning-capability-statement.pdf" download>Capability Statement (PDF)</a>
+      </div>
+    </div>
+    <div class="gov-card">
+      <h3>Core capabilities</h3>
+      <ul>
+        <li>Occupied-space green janitorial cleaning</li>
+        <li>Vacant-unit and move-out turnovers</li>
+        <li>Photo-verified checklists on every visit</li>
+        <li>Written quality control plan</li>
+        <li>Misses corrected within 24 hours</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -768,10 +912,11 @@
 </section>
 
 <!-- ================= CTA ================= -->
-<section class="cta-band">
+<section class="cta-band" data-petals="8" data-petal-style="lavender">
   <div class="wrap">
-    <h2>Our Goal Is to Wow You With Every Clean</h2>
-    <p>Book online in under a minute, or call and we'll get you on today's schedule.</p>
+    <span class="eyebrow" style="color:var(--gold-300);">We hold a high standard</span>
+    <h2>We are LAVENDER HOUSE CLEANING!</h2>
+    <p>Homes, offices and government facilities, cleaned with care and documented with pride. Book online in under a minute, or call and we'll get you on today's schedule.</p>
     <div class="btn-row center" style="justify-content:center;">
       <a class="btn btn-gold btn-lg" href="payment.html">Book &amp; Pay Online</a>
       <a class="btn btn-ghost btn-lg" href="tel:14425880028"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg> Call 442.588.0028</a>
@@ -808,6 +953,8 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="services.html">Pricing</a></li>
           <li><a href="service-areas.html">Service Areas</a></li>
+          <li><a href="green.html">Green Cleaning</a></li>
+          <li><a href="government.html">Government Contracting</a></li>
           <li><a href="booking.html">Book Now</a></li>
           <li><a href="payment.html">Pay Online</a></li>
           <li><a href="hiring.html">Careers &mdash; We're Hiring</a></li>
@@ -850,5 +997,6 @@
 <script src="assets/api.js?v=20261205"></script>
 <script src="assets/features-config.js?v=20261213g"></script>
 <script src="assets/features.js?v=20261213g"></script>
+<script src="assets/experience.js?v=20261213r1"></script>
 </body>
 </html>
