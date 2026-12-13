@@ -86,27 +86,3 @@ and it will point at the line. Fix, commit, and the photos come back.
 
 Nothing is ever lost. GitHub keeps every version — click **History** on the file
 to restore an earlier one.
-
----
-
-## "Coming soon: our first transformations" sliders (homepage)
-
-These two sliders (High-End Home Deep Clean and Office Deep Clean) are written
-directly in `index.html`, under the comment `COMING SOON: TRANSFORMATIONS`.
-They are separate from the `photos.json` sliders above.
-
-To put in real photos:
-
-1. Upload the before and after photos into this `photos/` folder.
-2. In `index.html`, find the slider and replace its two placeholder panels
-   (`<div class="tf-ph tf-before" ...>` and `<div class="tf-ph tf-after after-layer" ...>`)
-   with:
-
-   ```html
-   <img src="photos/NAME-before.jpg" alt="High-end home kitchen before deep cleaning">
-   <img class="after-layer" src="photos/NAME-after.jpg" alt="High-end home kitchen after deep cleaning">
-   ```
-
-3. Update the caption and the "Coming soon" hint under that slider.
-
-Only use real Lavender House Cleaning job photos, shared with the client's permission.
