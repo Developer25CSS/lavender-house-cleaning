@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book &amp; Pay Online | Lavender House Cleaning</title>
-<meta name="description" content="Book your cleaning and pay securely online by card. No deposit needed &mdash; pay in full in seconds. Serving Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon &amp; Durango &amp; Nearby Colorado Communities.">
+<meta name="description" content="Book your cleaning and pay securely online by card. Hold your spot with a 50% deposit or pay in full. Serving Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon &amp; Durango &amp; Nearby Colorado Communities.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lavenderhousecleaning.company/payment.html">
 <meta property="og:site_name" content="Lavender House Cleaning">
@@ -214,7 +214,7 @@
   <div class="wrap center">
     <span class="eyebrow" data-reveal>Fast Checkout</span>
     <h1>Book &amp; Pay in Under a Minute</h1>
-    <p class="lede">Lock in your cleaning with a secure card payment. Build your exact price below, then pay in full and be completely done. No deposit needed.</p>
+    <p class="lede">Lock in your cleaning with a secure card payment. Build your exact price below, then pay a 50% deposit to hold your spot or pay in full and be completely done.</p>
     <div class="btn-row" style="margin-top:26px;">
       <a class="btn btn-primary btn-lg" href="#pay">Get My Price</a>
       <a class="btn btn-ghost btn-lg" href="services.html">See Pricing First</a>
@@ -226,7 +226,7 @@
   <div class="wrap">
     <div class="item"><span>🔒</span>Encrypted &amp; PCI Compliant</div>
     <div class="item"><span><svg class="i" aria-hidden="true"><use href="#i-card"></use></svg></span>All Major Cards Accepted</div>
-    <div class="item"><span>✅</span>No Deposit Required</div>
+    <div class="item"><span>↩️</span>50% Deposit Holds Your Spot</div>
     <div class="item"><span>📧</span>Instant Emailed Receipt</div>
   </div>
 </div>
@@ -287,7 +287,8 @@
         </div>
         <div class="qb-actions">
           <button class="btn btn-gold btn-lg" id="qbPayFull">Pay In Full</button>
-          <button class="btn btn-ghost btn-lg" id="qbOther">Pay a Bill or Balance</button>
+          <button class="btn btn-ghost btn-lg" id="qbDeposit">Pay 50% Deposit</button>
+          <button class="btn btn-ghost" id="qbOther" style="font-size:.9rem;">Pay a Bill or Balance</button>
         </div>
       </div>
     </div>
@@ -354,7 +355,11 @@
       </details>
       <details>
         <summary>What if I need to reschedule or cancel?</summary>
-        <div class="ans">Just call or text 442.588.0028 &mdash; we're happy to move your date at no charge. If you've already paid, see our <a href="refund-policy.html" style="color:var(--lav-700);font-weight:700;">Refund Policy</a>.</div>
+        <div class="ans">Just call or text 442.588.0028 &mdash; we're happy to move your date at no charge. Cancel at least 24 hours ahead and your deposit is fully refunded. See our <a href="refund-policy.html" style="color:var(--lav-700);font-weight:700;">Refund Policy</a>.</div>
+      </details>
+      <details>
+        <summary>How much is the deposit?</summary>
+        <div class="ans">Half of your estimated price, and it comes straight off your final bill. If your 3-bedroom detailed standard clean is $285, you pay a $142.50 deposit now and $142.50 after the cleaning.</div>
       </details>
       <details>
         <summary>Do you accept cash or Venmo?</summary>
@@ -444,7 +449,7 @@
 </div>
 
 <script src="site.js"></script>
-<script src="assets/chat-widget.js?v=20261213j"></script>
+<script src="assets/chat-widget.js?v=20261213k"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script>
 /* ============================================================
@@ -454,6 +459,7 @@
    pre-filled text message so you can still take the booking.
    ============================================================ */
 var STRIPE = {
+  deposit_rate: 0.5,   // deposit = 50% of the estimate
   full:    "https://buy.stripe.com/7sY9AM36s1qW5754YIaZi00",   // Stripe Payment Link — customer enters the amount
   invoice: "https://buy.stripe.com/7sY9AM36s1qW5754YIaZi00"
 };
@@ -477,6 +483,9 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
   var breakEl = document.getElementById('qbBreak');
   var payFull = document.getElementById('qbPayFull');
   var payOther = document.getElementById('qbOther');
+  var payDep = document.getElementById('qbDeposit');
+  function depAmt(t) { return Math.round(t * STRIPE.deposit_rate * 100) / 100; }
+  function fmt(n) { return n % 1 ? n.toFixed(2) : String(n); }
 
   function state() {
     var size = +document.querySelector('input[name=size]:checked').value;
@@ -497,12 +506,15 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
       sumEl.textContent = 'Custom';
       breakEl.textContent = SVC_LABEL[s.svc] + ' — we\'ll quote this by phone';
       payFull.textContent = 'Get My Quote';
+      payDep.style.display = 'none';
     } else {
       sumEl.textContent = '$' + s.total;
       var t = SIZE_LABEL[s.size] + ' · ' + SVC_LABEL[s.svc];
       if (s.extra) t += ' · $' + s.base + ' + $' + s.extra + ' add-ons';
       breakEl.textContent = t;
       payFull.textContent = 'Pay $' + s.total + ' In Full';
+      payDep.style.display = '';
+      payDep.textContent = 'Pay $' + fmt(depAmt(s.total)) + ' Deposit (50%)';
     }
   }
 
@@ -527,20 +539,21 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
       'Home: ' + SIZE_LABEL[s.size], 'Service: ' + SVC_LABEL[s.svc]];
     if (s.addons.length) lines.push('Add-ons: ' + s.addons.join(', '));
     if (s.total !== null) lines.push('Quoted total: $' + s.total);
-    lines.push('I want to pay $' + amount + ' now.');
+    lines.push(kind === 'deposit' ? 'I want to pay the 50% deposit ($' + amount + ') to hold my spot.' : 'I want to pay $' + amount + ' now.');
     return lines.join('\n');
   }
 
   function openPay(kind) {
     var s = state();
-    var amount = s.total;
+    var amount = s.total === null ? null : (kind === 'deposit' ? fmt(depAmt(s.total)) : s.total);
     var link = kind === 'other' ? STRIPE.invoice : STRIPE.full;
 
     if (link && kind === 'other') { window.location.href = link; return; }
     if (link && s.total !== null) {
       sheet.innerHTML = '<h3>Secure Checkout</h3>' +
         '<div class="big-total">$' + amount + '</div>' +
-        '<p style="margin-top:6px;">' + SIZE_LABEL[s.size] + ' · ' + SVC_LABEL[s.svc] + '</p>' +
+        '<p style="margin-top:6px;">' + SIZE_LABEL[s.size] + ' · ' + SVC_LABEL[s.svc] +
+        (kind === 'deposit' ? '<br><small>50% deposit &mdash; the remaining $' + fmt(s.total - depAmt(s.total)) + ' is due after your cleaning</small>' : '') + '</p>' +
         '<p>On the next page, enter <strong>$' + amount + '</strong> as the amount, then pay with card, Apple Pay, Google Pay or Link. Payments are processed securely by Stripe.</p>' +
         '<div class="modal-actions">' +
           '<a class="btn btn-primary btn-lg" href="' + link + '">Continue to Secure Checkout &rarr;</a>' +
@@ -577,6 +590,7 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
 
   payFull.addEventListener('click', function () { openPay('full'); });
   payOther.addEventListener('click', function () { openPay('other'); });
+  payDep.addEventListener('click', function () { openPay('deposit'); });
 
   /* ---- thank-you after Stripe checkout ---- */
   if (/[?&]paid=1/.test(location.search)) {
