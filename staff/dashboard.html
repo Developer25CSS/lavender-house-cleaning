@@ -21,6 +21,7 @@
   .status-ACTIVE { background:#dff5e3; color:#1e6b39; }
   .status-WARNED { background:#fdf1d6; color:#8a6415; }
   .status-TERMINATED { background:#fbdede; color:#9c2626; }
+  .status-KEEP { background:#eee9f3; color:#5a4a6b; }
   .dash-tabs { display:flex; gap:8px; margin-top:24px; flex-wrap:wrap; }
   .dash-tab { padding:8px 16px; border-radius:999px; border:1px solid var(--border, #cbb8e0); background:none; cursor:pointer; font-weight:600; }
   .dash-tab.active { background:var(--lav-600); color:#fff; border-color:var(--lav-600); }
@@ -78,7 +79,7 @@
         <div style="overflow-x:auto;">
           <table class="booking-table" id="applicantsTable" style="display:none;">
             <thead>
-              <tr><th>Applied</th><th>Name</th><th>Contact</th><th>Pay Track</th><th>Quiz</th><th>Status</th><th>Action</th></tr>
+              <tr><th>Applied</th><th>Name</th><th>Contact</th><th>Pay Track</th><th>Quiz</th><th>Fit &amp; Answers</th><th>Status</th><th>Action</th></tr>
             </thead>
             <tbody id="applicantsBody"></tbody>
           </table>
@@ -200,10 +201,49 @@ function loadBookings() {
 }
 
 /* ---- applicants ---- */
+var FIT_LABELS = { TOP: 'Top match', REVIEW: 'Review', NOT_MOVING_FORWARD: 'Keep on file' };
+var FIT_PILLS = { TOP: 'status-ACTIVE', REVIEW: 'status-WARNED', NOT_MOVING_FORWARD: 'status-KEEP' };
+var DAY_LABELS = { MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat', SUN: 'Sun' };
+var TIME_LABELS = { MORNING: 'mornings', AFTERNOON: 'afternoons', EVENING: 'evenings' };
+var ANSWER_LABELS = {
+  schedule: { FULL_TIME: 'Full-time', PART_TIME: 'Part-time' },
+  weekends: { YES: 'Weekends: yes', SOMETIMES: 'Weekends: some', WEEKDAYS: 'Weekdays preferred' },
+  transport: { YES: 'Has reliable transportation', BEFORE_START: 'Transportation arranged before start' },
+  startTiming: { IMMEDIATELY: 'Start: right away', WITHIN_WEEK: 'Start: within a week', WITHIN_TWO_WEEKS: 'Start: within two weeks', LATER: 'Start: in a few weeks' },
+  pets: { YES: 'Comfortable with pets', SOME: 'Comfortable with some pets', PREFER_NONE: 'Prefers homes without pets' },
+  insurance: { HAVE: 'Has own liability insurance', WILL_GET: 'Will get liability insurance before first job' }
+};
+var FIT_PART_LABELS = { quiz: 'Quiz', transport: 'Transport', area: 'Area', start: 'Start', availability: 'Availability', insurance: 'Insurance' };
+
+function escHtml(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+
+// Fit score pill plus a "View answers" list. Applicants from before the questionnaire show a dash.
+function fitCell(a) {
+  if (a.fitScore == null) return '<span class="note">Applied before the new questions</span>';
+  var pill = '<span class="status-pill ' + (FIT_PILLS[a.fitStatus] || '') + '">' + escHtml(FIT_LABELS[a.fitStatus] || a.fitStatus) + '</span> <strong>' + a.fitScore + '/100</strong>';
+  var lines = [];
+  var other = a.workAreaOther ? ' (' + escHtml(a.workAreaOther) + ')' : '';
+  if (a.workAreas && a.workAreas.length) lines.push('<strong>Areas:</strong> ' + a.workAreas.map(escHtml).join(', ') + other);
+  if (a.availDays && a.availDays.length) {
+    var times = (a.availTimes || []).map(function (t) { return TIME_LABELS[t] || t; }).join(', ');
+    lines.push('<strong>Available:</strong> ' + a.availDays.map(function (d) { return DAY_LABELS[d] || d; }).join(', ') + (times ? ' &middot; ' + escHtml(times) : ''));
+  }
+  ['schedule', 'weekends', 'transport', 'startTiming', 'pets', 'insurance'].forEach(function (k) {
+    if (a[k]) lines.push(escHtml((ANSWER_LABELS[k] || {})[a[k]] || a[k]));
+  });
+  if (a.experience) lines.push('<strong>Experience:</strong> ' + escHtml(a.experience));
+  lines.push('1099 terms: ' + (a.ack1099 ? 'acknowledged' : 'not recorded') + ' &middot; Background check: ' + (a.backgroundConsent ? 'agreed' : 'not recorded') + ' &middot; Contact OK: ' + (a.contactConsent ? 'yes' : 'not recorded'));
+  if (a.source) lines.push('<strong>Source:</strong> ' + escHtml(a.source));
+  if (a.fitDetail) {
+    lines.push('<strong>Points:</strong> ' + Object.keys(FIT_PART_LABELS).map(function (k) { return FIT_PART_LABELS[k] + ' ' + (a.fitDetail[k] == null ? '-' : a.fitDetail[k]); }).join(' &middot; '));
+  }
+  return pill + '<details style="margin-top:6px;"><summary>View answers</summary><div style="font-size:.9rem;line-height:1.5;margin-top:6px;">' + lines.join('<br>') + '</div></details>';
+}
+
 function renderApplicantRow(a) {
   var tr = document.createElement('tr');
   var track = a.payTrack === 'OWN_SUPPLIES' ? '$30/hr (own supplies)' : '$25/hr (company supplies)';
-  var quiz = a.quizPassed ? '<span class="status-pill status-ACTIVE">Passed</span>' : '<span class="status-pill status-TERMINATED">Failed</span>';
+  var quiz = a.quizPassed ? '<span class="status-pill status-ACTIVE">Passed</span>' : '<span class="status-pill status-TERMINATED">Not passed</span>';
   var actions = a.status === 'PENDING'
     ? '<button class="btn btn-ghost hire-btn" data-id="' + a.id + '"' + (a.quizPassed ? '' : ' disabled') + '>Hire</button> ' +
       '<button class="btn btn-ghost reject-btn" data-id="' + a.id + '">Reject</button>'
@@ -216,6 +256,7 @@ function renderApplicantRow(a) {
     '<td>' + h(a.phone) + '<br>' + h(a.email) + '</td>' +
     '<td>' + track + '</td>' +
     '<td>' + quiz + ' (' + a.quizScore + '/30)</td>' +
+    '<td>' + fitCell(a) + '</td>' +
     '<td>' + a.status + '</td>' +
     '<td>' + actions + '</td>';
 
