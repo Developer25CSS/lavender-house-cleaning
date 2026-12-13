@@ -192,6 +192,7 @@
       <a href="services.html">Services &amp; Pricing</a>
       <a href="#estimate">Instant Estimate</a>
       <a href="service-areas.html">Service Areas</a>
+      <a href="reviews.html">Reviews</a>
       <a href="booking.html">Book Now</a>
       <a href="payment.html">Pay Online</a>
       <a href="login.html" id="navAccountLink">Login</a>
@@ -731,112 +732,6 @@
   </div>
 </section>
 
-<!-- ================= REVIEWS =================
-     Approved reviews load from the API (GET /reviews) into #reviewList. Until there are
-     some, or if the API cannot be reached, the launch cards below stay in place.
-     Every review is checked by the Lavender House Cleaning team before it appears.
-     The form posts to the API (POST /reviews); logic is in assets/reviews.js.
-     [NEEDS INFO] Google review link: add a second button here when it is available. -->
-<section id="reviews">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow" data-reveal>Reviews</span>
-      <h2 data-reveal data-delay="80">What Our Clients Say</h2>
-      <p class="lede" data-reveal data-delay="140">Every review here comes straight from a Lavender House Cleaning client, in their own words.</p>
-    </div>
-    <div class="rv-grid" id="reviewList" data-stagger>
-      <div class="rv-card rv-launch">
-        <div class="rv-sprig" aria-hidden="true">
-          <svg viewBox="0 0 48 64"><path d="M24 62V22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="24" cy="8" rx="4" ry="7"/><ellipse cx="17" cy="17" rx="3.6" ry="6.5" transform="rotate(-28 17 17)"/><ellipse cx="31" cy="17" rx="3.6" ry="6.5" transform="rotate(28 31 17)"/><ellipse cx="16" cy="28" rx="3.4" ry="6" transform="rotate(-32 16 28)"/><ellipse cx="32" cy="28" rx="3.4" ry="6" transform="rotate(32 32 28)"/></g></svg>
-        </div>
-        <h3>Be one of our first reviewers</h3>
-        <p>Share your experience after your clean. Your words help neighbours choose a deep cleaning team they can trust.</p>
-        <a class="btn btn-primary" id="leaveReview" href="#review-form">Leave a Review</a>
-        <p class="rv-small">Had a clean with us? We would love to hear how it went.</p>
-      </div>
-      <div class="rv-card rv-slot" aria-hidden="true">
-        <div class="qm">&ldquo;</div>
-        <span class="rv-slot-tag">High-end homes</span>
-        <p>Your review could be featured here.</p>
-      </div>
-      <div class="rv-card rv-slot" aria-hidden="true">
-        <div class="qm">&ldquo;</div>
-        <span class="rv-slot-tag">Offices &amp; workplaces</span>
-        <p>Your review could be featured here.</p>
-      </div>
-    </div>
-
-    <div class="rv-cta" id="reviewCta" hidden>
-      <a class="btn btn-primary" href="#review-form">Leave a Review</a>
-    </div>
-
-    <div class="form-card rv-form-card" id="review-form">
-      <h3>Share Your Experience</h3>
-      <p class="rv-form-sub">Tell us about your clean. Our team reads every review before it appears on this page.</p>
-      <form id="reviewForm" novalidate data-endpoint="https://api.lavenderhousecleaning.company/reviews">
-        <div class="form-row">
-          <div class="field">
-            <label for="rvName">Your name</label>
-            <input id="rvName" name="name" autocomplete="name" maxlength="80" required aria-describedby="rvNameHint rvNameErr">
-            <small class="rv-hint" id="rvNameHint">First name and last initial is perfect.</small>
-            <small class="rv-err" id="rvNameErr" role="alert"></small>
-          </div>
-          <div class="field">
-            <label for="rvTown">Town or company</label>
-            <input id="rvTown" name="townOrCompany" autocomplete="organization" maxlength="100" aria-describedby="rvTownErr">
-            <small class="rv-err" id="rvTownErr" role="alert"></small>
-          </div>
-        </div>
-
-        <fieldset class="rv-fieldset" aria-describedby="rvTypeErr">
-          <legend>I'm a:</legend>
-          <div class="rv-choices">
-            <label class="rv-choice"><input type="radio" name="clientType" value="home" required> <span>Home client</span></label>
-            <label class="rv-choice"><input type="radio" name="clientType" value="business" required> <span>Business client</span></label>
-          </div>
-          <small class="rv-err" id="rvTypeErr" role="alert"></small>
-        </fieldset>
-
-        <fieldset class="rv-fieldset" aria-describedby="rvRatingErr">
-          <legend>Your rating</legend>
-          <div class="rv-stars" id="rvStars">
-            <input type="radio" name="rating" id="rvStar1" value="1" required><label for="rvStar1" title="1 star"><span aria-hidden="true">&#9733;</span><span class="rv-sr">1 star</span></label>
-            <input type="radio" name="rating" id="rvStar2" value="2"><label for="rvStar2" title="2 stars"><span aria-hidden="true">&#9733;</span><span class="rv-sr">2 stars</span></label>
-            <input type="radio" name="rating" id="rvStar3" value="3"><label for="rvStar3" title="3 stars"><span aria-hidden="true">&#9733;</span><span class="rv-sr">3 stars</span></label>
-            <input type="radio" name="rating" id="rvStar4" value="4"><label for="rvStar4" title="4 stars"><span aria-hidden="true">&#9733;</span><span class="rv-sr">4 stars</span></label>
-            <input type="radio" name="rating" id="rvStar5" value="5"><label for="rvStar5" title="5 stars"><span aria-hidden="true">&#9733;</span><span class="rv-sr">5 stars</span></label>
-          </div>
-          <small class="rv-hint">Tap a star, or use the arrow keys.</small>
-          <small class="rv-err" id="rvRatingErr" role="alert"></small>
-        </fieldset>
-
-        <div class="field">
-          <label for="rvBody">Your review</label>
-          <textarea id="rvBody" name="body" rows="5" maxlength="1500" required aria-describedby="rvBodyCount rvBodyErr"></textarea>
-          <small class="rv-hint" id="rvBodyCount">0 / 1,500</small>
-          <small class="rv-err" id="rvBodyErr" role="alert"></small>
-        </div>
-
-        <div class="field">
-          <label for="rvEmail">Email</label>
-          <input id="rvEmail" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="rvEmailHint rvEmailErr">
-          <small class="rv-hint" id="rvEmailHint">Kept private, used only to confirm you're a client.</small>
-          <small class="rv-err" id="rvEmailErr" role="alert"></small>
-        </div>
-
-        <!-- Spam trap: people never see or fill this in. -->
-        <div class="rv-hp" aria-hidden="true">
-          <label for="rvWebsite">Leave this field empty</label>
-          <input id="rvWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
-
-        <p class="rv-status" id="rvStatus" role="status" aria-live="polite"></p>
-        <button type="submit" class="btn btn-primary" id="rvSubmit">Submit My Review</button>
-      </form>
-    </div>
-  </div>
-</section>
-
 <!-- ================= FAQ ================= -->
 <section class="bg-soft">
   <div class="wrap">
@@ -914,6 +809,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="services.html">Pricing</a></li>
           <li><a href="service-areas.html">Service Areas</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
           <li><a href="booking.html">Book Now</a></li>
           <li><a href="payment.html">Pay Online</a></li>
           <li><a href="hiring.html">Careers &mdash; We're Hiring</a></li>
@@ -952,7 +848,6 @@
 </div>
 
 <script src="site.js?v=20261213b"></script>
-<script src="assets/reviews.js?v=20261213s"></script>
 <script src="assets/chat-widget.js?v=20261213k"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script src="assets/features-config.js?v=20261213g"></script>
