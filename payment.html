@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book &amp; Pay Online | Lavender House Cleaning</title>
-<meta name="description" content="Book your cleaning and pay securely online by card. Hold your spot with a small deposit or pay in full. Serving Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon &amp; Durango &amp; Nearby Colorado Communities.">
+<meta name="description" content="Book your cleaning and pay securely online by card. No deposit needed &mdash; pay in full in seconds. Serving Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon &amp; Durango &amp; Nearby Colorado Communities.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lavenderhousecleaning.company/payment.html">
 <meta property="og:site_name" content="Lavender House Cleaning">
 <meta property="og:title" content="Book &amp; Pay Online | Lavender House Cleaning">
-<meta property="og:description" content="Book your cleaning and pay securely online by card. Hold your spot with a small deposit or pay in full. Serving Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon &amp; Durango &amp; Nearby Colorado Communities.">
+<meta property="og:description" content="Book your cleaning and pay securely online by card. No deposit needed &mdash; pay in full in seconds. Serving Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon &amp; Durango &amp; Nearby Colorado Communities.">
 <meta property="og:image" content="https://lavenderhousecleaning.company/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -214,7 +214,7 @@
   <div class="wrap center">
     <span class="eyebrow" data-reveal>Fast Checkout</span>
     <h1>Book &amp; Pay in Under a Minute</h1>
-    <p class="lede">Lock in your cleaning with a secure card payment. Build your exact price below, then pay a deposit to hold your spot or pay in full and be completely done.</p>
+    <p class="lede">Lock in your cleaning with a secure card payment. Build your exact price below, then pay in full and be completely done. No deposit needed.</p>
     <div class="btn-row" style="margin-top:26px;">
       <a class="btn btn-primary btn-lg" href="#pay">Get My Price</a>
       <a class="btn btn-ghost btn-lg" href="services.html">See Pricing First</a>
@@ -226,7 +226,7 @@
   <div class="wrap">
     <div class="item"><span>🔒</span>Encrypted &amp; PCI Compliant</div>
     <div class="item"><span><svg class="i" aria-hidden="true"><use href="#i-card"></use></svg></span>All Major Cards Accepted</div>
-    <div class="item"><span>↩️</span>$50 Deposit Holds Your Spot</div>
+    <div class="item"><span>✅</span>No Deposit Required</div>
     <div class="item"><span>📧</span>Instant Emailed Receipt</div>
   </div>
 </div>
@@ -287,7 +287,7 @@
         </div>
         <div class="qb-actions">
           <button class="btn btn-gold btn-lg" id="qbPayFull">Pay In Full</button>
-          <button class="btn btn-ghost btn-lg" id="qbDeposit">Pay $50 Deposit</button>
+          <button class="btn btn-ghost btn-lg" id="qbOther">Pay a Bill or Balance</button>
         </div>
       </div>
     </div>
@@ -304,8 +304,6 @@
     </div>
 
     <p class="note">Prices cover average-condition homes. If your home needs more time we confirm the new price with you <strong>before</strong> starting &mdash; never after. 5+ bedroom homes and offices are custom quoted, so those go to a quick call.</p>
-
-    <!-- Owner setup: create Stripe Payment Links (stripe.com > Payments > Payment Links) and paste the URLs into the STRIPE block at the bottom of this file. The pay buttons switch to card checkout automatically. Until then they offer text/call. -->
   </div>
 </section>
 
@@ -356,11 +354,7 @@
       </details>
       <details>
         <summary>What if I need to reschedule or cancel?</summary>
-        <div class="ans">Just call or text 442.588.0028. Deposits are fully refundable if you let us know at least 24 hours before your appointment, and we're happy to move your date at no charge.</div>
-      </details>
-      <details>
-        <summary>Does the deposit come off my total?</summary>
-        <div class="ans">Yes &mdash; the $50 deposit comes straight off your final bill. If your 3-bedroom detailed standard clean is $285, you'd owe $235 after the cleaning.</div>
+        <div class="ans">Just call or text 442.588.0028 &mdash; we're happy to move your date at no charge. If you've already paid, see our <a href="refund-policy.html" style="color:var(--lav-700);font-weight:700;">Refund Policy</a>.</div>
       </details>
       <details>
         <summary>Do you accept cash or Venmo?</summary>
@@ -450,7 +444,7 @@
 </div>
 
 <script src="site.js"></script>
-<script src="assets/chat-widget.js?v=20261213f"></script>
+<script src="assets/chat-widget.js?v=20261213j"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script>
 /* ============================================================
@@ -460,9 +454,8 @@
    pre-filled text message so you can still take the booking.
    ============================================================ */
 var STRIPE = {
-  deposit: "",   // e.g. "https://buy.stripe.com/xxxxxxxx"
-  full:    "",   // link with "customer chooses amount" turned on
-  invoice: ""
+  full:    "https://buy.stripe.com/7sY9AM36s1qW5754YIaZi00",   // Stripe Payment Link — customer enters the amount
+  invoice: "https://buy.stripe.com/7sY9AM36s1qW5754YIaZi00"
 };
 var BIZ_SMS = "14425880028", BIZ_TEL = "14425880028", BIZ_EMAIL = "info@lavenderhousecleaning.company";
 
@@ -477,14 +470,13 @@ var PRICES = {
 var SIZE_LABEL = ["Studio / 1 Bed", "2 Bed", "3 Bed", "4 Bed"];
 var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"Deep Cleaning",
                    move:"Move In / Move Out", airbnb:"AirBnB Turnover", office:"Office / Commercial" };
-var DEPOSIT = 50;
 
 (function () {
   var sumEl = document.getElementById('qbSum');
   if (!sumEl) return;
   var breakEl = document.getElementById('qbBreak');
   var payFull = document.getElementById('qbPayFull');
-  var payDep  = document.getElementById('qbDeposit');
+  var payOther = document.getElementById('qbOther');
 
   function state() {
     var size = +document.querySelector('input[name=size]:checked').value;
@@ -505,15 +497,12 @@ var DEPOSIT = 50;
       sumEl.textContent = 'Custom';
       breakEl.textContent = SVC_LABEL[s.svc] + ' — we\'ll quote this by phone';
       payFull.textContent = 'Get My Quote';
-      payDep.style.display = 'none';
     } else {
       sumEl.textContent = '$' + s.total;
       var t = SIZE_LABEL[s.size] + ' · ' + SVC_LABEL[s.svc];
       if (s.extra) t += ' · $' + s.base + ' + $' + s.extra + ' add-ons';
       breakEl.textContent = t;
       payFull.textContent = 'Pay $' + s.total + ' In Full';
-      payDep.style.display = '';
-      payDep.textContent = 'Pay $' + DEPOSIT + ' Deposit';
     }
   }
 
@@ -538,17 +527,29 @@ var DEPOSIT = 50;
       'Home: ' + SIZE_LABEL[s.size], 'Service: ' + SVC_LABEL[s.svc]];
     if (s.addons.length) lines.push('Add-ons: ' + s.addons.join(', '));
     if (s.total !== null) lines.push('Quoted total: $' + s.total);
-    lines.push(kind === 'deposit' ? 'I want to pay the $' + DEPOSIT + ' deposit to hold my spot.'
-                                  : 'I want to pay $' + amount + ' now.');
+    lines.push('I want to pay $' + amount + ' now.');
     return lines.join('\n');
   }
 
   function openPay(kind) {
     var s = state();
-    var amount = kind === 'deposit' ? DEPOSIT : s.total;
-    var link = kind === 'deposit' ? STRIPE.deposit : STRIPE.full;
+    var amount = s.total;
+    var link = kind === 'other' ? STRIPE.invoice : STRIPE.full;
 
-    if (link) { window.open(link, '_blank', 'noopener'); return; }
+    if (link && kind === 'other') { window.location.href = link; return; }
+    if (link && s.total !== null) {
+      sheet.innerHTML = '<h3>Secure Checkout</h3>' +
+        '<div class="big-total">$' + amount + '</div>' +
+        '<p style="margin-top:6px;">' + SIZE_LABEL[s.size] + ' · ' + SVC_LABEL[s.svc] + '</p>' +
+        '<p>On the next page, enter <strong>$' + amount + '</strong> as the amount, then pay with card, Apple Pay, Google Pay or Link. Payments are processed securely by Stripe.</p>' +
+        '<div class="modal-actions">' +
+          '<a class="btn btn-primary btn-lg" href="' + link + '">Continue to Secure Checkout &rarr;</a>' +
+          '<button class="btn btn-ghost" data-close>Back</button>' +
+        '</div>';
+      sheet.querySelector('[data-close]').addEventListener('click', closeModal);
+      modal.classList.add('on'); document.body.style.overflow = 'hidden';
+      return;
+    }
 
     var msg = summaryText(s, amount, kind);
     var sms = 'sms:' + BIZ_SMS + '?&body=' + encodeURIComponent(msg);
@@ -562,7 +563,6 @@ var DEPOSIT = 50;
         : '<h3>Almost Done</h3>' +
           '<div class="big-total">$' + amount + '</div>' +
           '<p style="margin-top:6px;">' + SIZE_LABEL[s.size] + ' · ' + SVC_LABEL[s.svc] +
-          (kind === 'deposit' ? '<br><small>Deposit — comes off your $' + s.total + ' total</small>' : '') +
           '</p><p>Send us your booking and we\'ll confirm your slot and take payment. Takes about 30 seconds.</p>') +
       '<div class="modal-actions">' +
         '<a class="btn btn-gold btn-lg" href="' + sms + '">&#128172; Text My Booking</a>' +
@@ -576,7 +576,18 @@ var DEPOSIT = 50;
   }
 
   payFull.addEventListener('click', function () { openPay('full'); });
-  payDep.addEventListener('click', function () { openPay('deposit'); });
+  payOther.addEventListener('click', function () { openPay('other'); });
+
+  /* ---- thank-you after Stripe checkout ---- */
+  if (/[?&]paid=1/.test(location.search)) {
+    sheet.innerHTML = '<div style="font-size:2.4rem;line-height:1;">&#10024;</div><h3>Payment received &mdash; thank you!</h3>' +
+      '<p>Your receipt is on its way to your email. We\'ll call or text you to confirm your cleaning date and time.</p>' +
+      '<p class="note">Questions? Call or text 442.588.0028.</p>' +
+      '<div class="modal-actions"><a class="btn btn-primary btn-lg" href="index.html">Back to Home</a><button class="btn btn-ghost" data-close>Close</button></div>';
+    sheet.querySelector('[data-close]').addEventListener('click', closeModal);
+    modal.classList.add('on'); document.body.style.overflow = 'hidden';
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  }
 })();
 </script>
 </body>

@@ -33,7 +33,7 @@
     {
       label: "Payment",
       keywords: ["pay online", "deposit", "card", "stripe", "refund"],
-      reply: "You can pay online by card via <a href=\"payment.html\">Book &amp; Pay</a> — a $50 deposit holds your spot, or pay in full. See our <a href=\"refund-policy.html\">Refund Policy</a> for cancellations.",
+      reply: "You can pay online by card via <a href=\"payment.html\">Book &amp; Pay</a> with no deposit needed, or pay after your cleaning. See our <a href=\"refund-policy.html\">Refund Policy</a> for cancellations.",
     },
   ];
 
