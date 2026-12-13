@@ -3,7 +3,7 @@
    ============================================================ */
 var LH_PARTNERS = {
   partnerEmail: "info@lavenderhousecleaning.company",
-  yourShare: 0.75,                     /* what the subcontractor keeps */
+  yourShare: 0.50,                     /* what the subcontractor keeps */
   examples: [                          /* job, what the client pays */
     ["Standard home clean (3 bed)", 285],
     ["Vacation rental turnover", 180],
@@ -12,11 +12,11 @@ var LH_PARTNERS = {
     ["Government building contract (monthly)", 6000]
   ],
   /* Launch promo shown above the plans. Set to "" to hide it. */
-  foundingOffer: "The first 10 businesses we approve get Priority Partner free for their first 3 months. Same 75 / 25 split, no card needed to apply.",
+  foundingOffer: "The first 10 businesses we approve get Priority Partner free for their first 3 months. Same 50 / 50 split, no card needed to apply.",
   plans: [
     { name: "Overflow Partner", price: 0, tag: "Free",
       blurb: "Get job offers whenever we have more work than our crews can cover.",
-      perks: ["Home, rental and office jobs", "Accept only what you want", "Keep 75% of every job"] },
+      perks: ["Home, rental and office jobs", "Accept only what you want", "Earn 50% of every job"] },
     { name: "Priority Partner", price: 99, tag: "Most popular", featured: true,
       blurb: "For businesses that want a steady flow of work every week.",
       perks: ["Everything in Overflow", "First pick of new jobs in your town", "Recurring weekly and biweekly routes", "Featured Partner badge"] },
@@ -42,7 +42,7 @@ var LH_PARTNERS = {
   $("planGrid").innerHTML = P.plans.map(function (p) {
     return '<div class="sc-plan' + (p.featured ? " featured" : "") + '"><span class="sc-tag">' + p.tag + '</span><h3>' + p.name + '</h3>' +
       '<div class="sc-price">' + (p.price ? money(p.price) + "<small>/month</small>" : "$0<small>/month</small>") + '</div>' +
-      '<div class="sc-cut">+ 25% of each job we send you</div><p>' + p.blurb + '</p><ul class="check-list">' +
+      '<div class="sc-cut">+ 50% of each job we send you</div><p>' + p.blurb + '</p><ul class="check-list">' +
       p.perks.map(function (k) { return "<li>" + k + "</li>"; }).join("") + '</ul>' +
       '<a class="btn ' + (p.featured ? "btn-primary" : "btn-ghost") + '" href="#apply" data-plan="' + p.name + '">Choose ' + p.name.replace(" Partner", "") + '</a></div>';
   }).join("");
