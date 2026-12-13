@@ -14,7 +14,7 @@ window.LH_CONFIG = {
   nearbyRanges: [[80001, 81658]],
   nearbyMessage: "Good news, we're growing near you! Finish your estimate and we'll reach out to get you on the schedule.",
   /* Everyone else: we still collect their details */
-  outOfAreaMessage: "Thank you for thinking of us! Lavender House is coming soon to your area. Finish your estimate and you'll be the first to know when we arrive.",
+  outOfAreaMessage: "Thank you for thinking of us! Lavender House Cleaning is coming soon to your area. Finish your estimate and you'll be the first to know when we arrive.",
 
   /* ---------- Flat rates (services.html table) ----------
      Order: Studio/1 Bed, 2 Bed, 3 Bed, 4 Bed */
