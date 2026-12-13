@@ -131,8 +131,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow" data-reveal>Earnings Calculator</span>
-      <h2 data-reveal data-delay="80">What Could Extra Jobs Be Worth to You?</h2>
-      <p class="lede" data-reveal data-delay="140">Slide to match your crew's open time. This is an example, not a promise &mdash; actual job volume depends on what we win in your area.</p>
+      <h2 data-reveal data-delay="80">What Could Jobs and Contracts Be Worth to You?</h2>
+      <p class="lede" data-reveal data-delay="140">Slide to match your crew's open time, then add contract work. Government cleaning contracts range from a few thousand dollars a month for a small office to well over $100,000 a month for large federal buildings and bases. This is an example, not a promise &mdash; it depends on what we win in your area.</p>
     </div>
     <div class="sc-calc" data-reveal>
       <div class="sc-calc-in">
@@ -140,13 +140,19 @@
         <input type="range" id="cJobs" min="1" max="30" value="5">
         <label for="cAvg">Average job price <b id="cAvgV">$285</b></label>
         <input type="range" id="cAvg" min="120" max="800" step="5" value="285">
+        <label for="cCon">Government or commercial contracts <b id="cConV">1</b></label>
+        <input type="range" id="cCon" min="0" max="5" value="1">
+        <div id="cCvalRow" style="display:flex;flex-direction:column;gap:8px;">
+          <label for="cCval">Average contract value per month <b id="cCvalV">$18,000</b></label>
+          <input type="range" id="cCval" min="1000" max="100000" step="500" value="18000">
+        </div>
         <label for="cPlan">Plan</label>
         <select id="cPlan"></select>
       </div>
       <div class="sc-calc-out">
         <span class="k">Your estimated extra revenue</span>
         <div class="v" id="cMonth">$0</div>
-        <span class="s">per month, after our 50% share and your plan fee (before your own crew and supply costs)</span>
+        <span class="s">per month in jobs plus contracts, after our 50% share and your plan fee (before your own crew and supply costs)</span>
         <div class="sc-calc-year">About <b id="cYear">$0</b> a year in extra revenue you didn't have to find.</div>
         <a class="btn btn-white" href="#apply">Claim My Spot &rarr;</a>
       </div>
@@ -458,6 +464,6 @@
 <script src="site.js"></script>
 <script src="assets/chat-widget.js?v=20261213f"></script>
 <script src="assets/api.js?v=20261205"></script>
-<script src="assets/subcontract.js?v=20261213h"></script>
+<script src="assets/subcontract.js?v=20261213i"></script>
 </body>
 </html>

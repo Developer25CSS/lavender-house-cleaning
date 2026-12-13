@@ -9,7 +9,9 @@ var LH_PARTNERS = {
     ["Vacation rental turnover", 180],
     ["Deep clean (3 bed)", 420],
     ["Office cleaning, 3x a week (monthly)", 1800],
-    ["Government building contract (monthly)", 6000]
+    ["Small government office contract (monthly)", 3500],
+    ["Government building contract (monthly)", 18000],
+    ["Military base or multi-building contract (monthly)", 60000]
   ],
   /* Launch promo shown above the plans. Set to "" to hide it. */
   foundingOffer: "The first 10 businesses we approve get Priority Partner free for their first 3 months. Same 50 / 50 split, no card needed to apply.",
@@ -58,11 +60,14 @@ var LH_PARTNERS = {
   $("cPlan").innerHTML = P.plans.map(function (p, i) { return '<option value="' + i + '"' + (p.featured ? " selected" : "") + ">" + p.name + " (" + (p.price ? money(p.price) + "/mo" : "free") + ")</option>"; }).join("");
   function calc() {
     var jobs = +$("cJobs").value, avg = +$("cAvg").value, fee = P.plans[+$("cPlan").value].price;
+    var con = +$("cCon").value, cval = +$("cCval").value;
     $("cJobsV").textContent = jobs; $("cAvgV").textContent = money(avg);
-    var month = Math.max(0, jobs * avg * P.yourShare * 52 / 12 - fee);
+    $("cConV").textContent = con; $("cCvalV").textContent = money(cval);
+    $("cCvalRow").style.opacity = con ? 1 : .45;
+    var month = Math.max(0, (jobs * avg * 52 / 12 + con * cval) * P.yourShare - fee);
     $("cMonth").textContent = money(Math.round(month)); $("cYear").textContent = money(Math.round(month * 12));
   }
-  ["cJobs", "cAvg", "cPlan"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  ["cJobs", "cAvg", "cCon", "cCval", "cPlan"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
   calc();
 
   // buttons that preselect type / plan
