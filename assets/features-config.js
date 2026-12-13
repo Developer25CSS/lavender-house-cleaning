@@ -7,9 +7,9 @@ window.LH_CONFIG = {
 
   /* ---------- Service area ----------
      ZIP codes we serve. Ranges are inclusive.
-     Limon 80828 · Durango 81301–81303 · Montrose 81401–81403 · Telluride 81435 */
-  zipRanges: [[80828, 80828], [81301, 81303], [81401, 81403], [81435, 81435]],
-  outOfAreaMessage: "Right now we only clean in Limon, Durango, Telluride and Montrose. You can keep going and we'll let you know when we expand.",
+     Limon 80828 · Durango 81301–81303 · Montrose 81401–81403 · Telluride 81435 · Woodland Park 80863, 80866 */
+  zipRanges: [[80828, 80828], [81301, 81303], [81401, 81403], [81435, 81435], [80863, 80863], [80866, 80866]],
+  outOfAreaMessage: "Right now we only clean in Limon, Durango, Telluride, Montrose and Woodland Park. You can keep going and we'll let you know when we expand.",
 
   /* ---------- Flat rates (services.html table) ----------
      Order: Studio/1 Bed, 2 Bed, 3 Bed, 4 Bed */
@@ -57,7 +57,7 @@ window.LH_CONFIG = {
     midday:    { label: "Midday",    time: "11 am – 2 pm", start: 11 },
     afternoon: { label: "Afternoon", time: "2 – 6 pm",    start: 14 }
   },
-  areas: ["Limon", "Durango", "Telluride", "Montrose"],
+  areas: ["Limon", "Durango", "Telluride", "Montrose", "Woodland Park"],
 
   /* Your normal weekly openings. Repeats every week automatically.
      day: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
@@ -67,12 +67,13 @@ window.LH_CONFIG = {
     { day: 1, window: "morning",   area: "Montrose" },
     { day: 1, window: "afternoon", area: "Durango", crewNearby: true, discount: 0.15 },
     { day: 2, window: "midday",    area: "Telluride" },
+    { day: 2, window: "afternoon", area: "Woodland Park", crewNearby: true, discount: 0.10 },
     { day: 3, window: "morning",   area: "Durango" },
     { day: 3, window: "afternoon", area: "Montrose", crewNearby: true, discount: 0.10 },
     { day: 4, window: "midday",    area: "Montrose", crewNearby: true, discount: 0.15 },
     { day: 5, window: "morning",   area: "Limon" },
     { day: 5, window: "afternoon", area: "Telluride", crewNearby: true, discount: 0.10 },
-    { day: 6, window: "morning",   area: "Montrose" },
+    { day: 6, window: "morning",   area: "Woodland Park" },
     { day: 0, window: "midday",    area: "Durango" }
   ],
 
