@@ -291,3 +291,15 @@ body.lh-modal-open .cw-bubble, body.lh-modal-open .cw-panel { display: none !imp
 @media (max-width: 820px) { .sc-calc { grid-template-columns: minmax(0,1fr); } .sc-calc-in, .sc-calc-out { padding: 24px 20px; } }
 
 .zip-msg.soon { color: var(--lav-700); }
+
+/* ---------- 2027 theme polish (estimate + slots) ---------- */
+.est-card { border-radius: var(--r-lg); box-shadow: var(--sh-lg); border: 1px solid rgba(153,94,201,.16); }
+.est-card h3 { font-family: var(--font-display); letter-spacing: -.02em; }
+.est-progress { background: rgba(67,42,99,.08); height: 6px; }
+.est-progress span { background: linear-gradient(90deg, var(--lav-600), var(--gold-500)); }
+.est-stepnum { color: var(--lav-800); }
+.opt { border-radius: 16px; transition: border-color .2s, box-shadow .2s, background .2s; }
+.opt[aria-pressed="true"] { border-color: var(--lav-600); background: linear-gradient(140deg, #fff, var(--lav-50)); box-shadow: 0 0 0 3px rgba(153,94,201,.16); }
+.chip { border-radius: 12px; }
+.chip[aria-pressed="true"] { background: var(--plum-900); border-color: var(--plum-900); }
+.slot { border-radius: 14px; }
