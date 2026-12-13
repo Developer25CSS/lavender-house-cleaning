@@ -1,0 +1,37 @@
+# Lavender House Cleaning — website
+
+Read this first every session. Add a rule here whenever the owner corrects the same thing twice.
+
+## How we work
+- Plan first: for anything bigger than a small fix, write a one-paragraph plan and get the owner's OK before changing code.
+- Test on an iPhone-size screen (WebKit) and desktop before pushing. Intercept API POSTs in tests: never create real bookings, applications or payments.
+- Pushing to `main` goes live in about 1–2 minutes. Confirm the change is live afterwards.
+- When a shared CSS/JS file changes, bump its `?v=` query string on every page that loads it.
+- Commit messages stay short and neutral.
+
+## Stack
+- Static HTML/CSS/JS, no build step. Hosted on Cloudflare Pages from this repo's `main` branch. `.html` URLs redirect (308) to clean URLs.
+- Backend: separate repo `lavender-house-cleaning-api` (Cloudflare Worker + D1 database) at `https://api.lavenderhousecleaning.company`. Front-end helper: `assets/api.js` (`apiFetch`).
+- Design system and tokens: `style.css` (lavender `#995ec9`, mauve, cream). Keep the existing colors and layout.
+- Feature files:
+  - `assets/features.js` + `assets/features-config.js` — Instant Estimate (8 steps, PDF via jsPDF) and Open Cleaning Slots. Owner-editable settings live in the config file.
+  - `assets/subcontract.js` — partner page settings (split, plans, examples).
+  - `payment.html` — `STRIPE` block (payment link, `deposit_rate`).
+  - `assets/chat-widget.js` — chat assistant replies.
+
+## Brand and privacy rules
+- The company name is always "Lavender House Cleaning", never "Lavender House" alone.
+- The owner's personal name, personal phone and personal email never appear on the site, in code, or in commits.
+- Do not mention the parent company on customer-facing pages.
+
+## Business facts
+- Service area: Pueblo (incl. Pueblo West), Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, Colorado — plus nearby communities (Colorado Springs, Castle Rock, etc.).
+- Never turn a customer away. Core ZIPs: "Great news, we serve…". Elsewhere in Colorado: "growing near you". Outside Colorado: a kind "coming soon to your area". Always collect their details. ZIP lists are in `features-config.js`.
+- Bonded and insured.
+- Deposit is 50% of the estimate; the rest is due after the cleaning. Customers pay through a Stripe Payment Link where they enter the amount.
+- Prices: `services.html` table; the rates in `features-config.js` must match it.
+- Cleaners are 1099 contractors ($25/hr with company supplies, $30/hr with their own).
+- Partner page (`subcontract.html`): 1099 subcontracting only, 50/50 split. No merging, acquisitions, selling client lists or running locations.
+- Open-slot schedule in `features-config.js` is still a starter schedule until the owner sends the real one.
+- Phone 442.588.0028 is a VoIP number being replaced. When the new number arrives, swap it everywhere (tel:, sms:, display text, chat widget, structured data, API email templates).
+- Email: info@ (bookings) and newhire@ (hiring). Domain email is not set up yet; plan is Cloudflare Email Routing (receive) + Cloudflare Email Sending (send).
