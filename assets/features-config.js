@@ -6,9 +6,10 @@
 window.LH_CONFIG = {
 
   /* ---------- Service area ----------
-     ZIP codes we serve. Ranges are inclusive. Colorado = 80001–81658. */
-  zipRanges: [[80001, 81658]],
-  outOfAreaMessage: "We're not in your area yet, but we're expanding. Keep going and we'll add you to the list.",
+     ZIP codes we serve. Ranges are inclusive.
+     Limon 80828 · Durango 81301–81303 · Montrose 81401–81403 · Telluride 81435 */
+  zipRanges: [[80828, 80828], [81301, 81303], [81401, 81403], [81435, 81435]],
+  outOfAreaMessage: "Right now we only clean in Limon, Durango, Telluride and Montrose. You can keep going and we'll let you know when we expand.",
 
   /* ---------- Flat rates (services.html table) ----------
      Order: Studio/1 Bed, 2 Bed, 3 Bed, 4 Bed */
@@ -56,23 +57,23 @@ window.LH_CONFIG = {
     midday:    { label: "Midday",    time: "11 am – 2 pm", start: 11 },
     afternoon: { label: "Afternoon", time: "2 – 6 pm",    start: 14 }
   },
-  areas: ["Pueblo", "Pueblo West", "Colorado Springs", "Cañon City", "Fountain"],
+  areas: ["Limon", "Durango", "Telluride", "Montrose"],
 
   /* Your normal weekly openings. Repeats every week automatically.
      day: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
      crewNearby: true = discounted slot (a team is already in that area)
      Anything NOT listed here shows as "Booked". */
   weeklyOpenings: [
-    { day: 1, window: "morning",   area: "Pueblo" },
-    { day: 1, window: "afternoon", area: "Pueblo West", crewNearby: true, discount: 0.15 },
-    { day: 2, window: "midday",    area: "Colorado Springs" },
-    { day: 3, window: "morning",   area: "Pueblo West" },
-    { day: 3, window: "afternoon", area: "Fountain", crewNearby: true, discount: 0.10 },
-    { day: 4, window: "midday",    area: "Pueblo", crewNearby: true, discount: 0.15 },
-    { day: 5, window: "morning",   area: "Cañon City" },
-    { day: 5, window: "afternoon", area: "Colorado Springs", crewNearby: true, discount: 0.10 },
-    { day: 6, window: "morning",   area: "Pueblo" },
-    { day: 0, window: "midday",    area: "Pueblo West" }
+    { day: 1, window: "morning",   area: "Montrose" },
+    { day: 1, window: "afternoon", area: "Durango", crewNearby: true, discount: 0.15 },
+    { day: 2, window: "midday",    area: "Telluride" },
+    { day: 3, window: "morning",   area: "Durango" },
+    { day: 3, window: "afternoon", area: "Montrose", crewNearby: true, discount: 0.10 },
+    { day: 4, window: "midday",    area: "Montrose", crewNearby: true, discount: 0.15 },
+    { day: 5, window: "morning",   area: "Limon" },
+    { day: 5, window: "afternoon", area: "Telluride", crewNearby: true, discount: 0.10 },
+    { day: 6, window: "morning",   area: "Montrose" },
+    { day: 0, window: "midday",    area: "Durango" }
   ],
 
   /* One-off changes. Dates are YYYY-MM-DD.

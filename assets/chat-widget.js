@@ -17,8 +17,8 @@
     },
     {
       label: "Service areas",
-      keywords: ["area", "location", "city", "denver", "colorado springs", "do you serve", "cover"],
-      reply: "We serve 149+ cities across Colorado statewide. Check the full list on our <a href=\"service-areas.html\">Service Areas</a> page.",
+      keywords: ["area", "location", "city", "town", "limon", "durango", "telluride", "montrose", "do you serve", "cover", "zip"],
+      reply: "We clean in Limon, Durango, Telluride and Montrose, Colorado. See our <a href=\"service-areas.html\">Service Areas</a> page for details.",
     },
     {
       label: "Minimum / hours",
@@ -28,7 +28,7 @@
     {
       label: "Careers / pay",
       keywords: ["job", "hire", "hiring", "apply", "career", "work for", "pay rate"],
-      reply: "We're hiring across Colorado at $25-$30/hr, your choice. Check out <a href=\"hiring.html\">Careers</a> and take the quick application quiz.",
+      reply: "We're hiring in Limon, Durango, Telluride and Montrose at $25-$30/hr, your choice. Check out <a href=\"hiring.html\">Careers</a> and take the quick application quiz.",
     },
     {
       label: "Payment",
