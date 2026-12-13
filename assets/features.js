@@ -380,7 +380,7 @@
       }
       doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, body);
       doc.text(doc.splitTextToSize("This is a preliminary range based on your answers. Your final flat rate is confirmed with you before we start. Bring this estimate number to your call or text: " + estId + ".", W - 2 * M), M, 752);
-      doc.save("lavender-house-estimate-" + estId + ".pdf");
+      doc.save("lavender-house-cleaning-estimate-" + estId + ".pdf");
       msg.textContent = "Downloaded estimate " + estId + ". Bring it to your consultation.";
     }).catch(function () {
       msg.style.color = "#8c1d18"; msg.textContent = "Couldn't build the PDF on this device. Text us and we'll send it: 442.588.0028.";
