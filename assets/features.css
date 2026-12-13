@@ -303,3 +303,5 @@ body.lh-modal-open .cw-bubble, body.lh-modal-open .cw-panel { display: none !imp
 .chip { border-radius: 12px; }
 .chip[aria-pressed="true"] { background: var(--plum-900); border-color: var(--plum-900); }
 .slot { border-radius: 14px; }
+.slot.open { background: var(--lav-800); border-color: var(--lav-800); color: #fff; }
+.slot.open b, .slot.open small { color: #fff; }
