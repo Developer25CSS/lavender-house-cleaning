@@ -9,6 +9,11 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - When a shared CSS/JS file changes, bump its `?v=` query string on every page that loads it.
 - Commit messages stay short and neutral.
 
+## One live site (owner's rule, Dec 2026)
+- The only live site is https://lavenderhousecleaning.company, built from `main`. Every finished change goes to `main`.
+- Do not create new branches, Cloudflare preview links (*.pages.dev) or direct uploads without the owner's OK. If a preview is approved, send her the link, say it is a test copy, merge it into `main` when approved, then delete the branch.
+- When reporting work, always give the live link, never a pages.dev link.
+
 ## Stack
 - Static HTML/CSS/JS, no build step. Hosted on Cloudflare Pages from this repo's `main` branch. `.html` URLs redirect (308) to clean URLs.
 - Backend: separate repo `lavender-house-cleaning-api` (Cloudflare Worker + D1 database) at `https://api.lavenderhousecleaning.company`. Front-end helper: `assets/api.js` (`apiFetch`).
