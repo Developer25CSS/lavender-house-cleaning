@@ -164,11 +164,13 @@
   document.addEventListener("change", function (e) { if (e.target && e.target.id === "estFiles" && step === 7) setTimeout(function () { show(7); }, 50); });
 
   function sizeIndex() {
-    var b = S.beds == null ? 0 : +S.beds, ba = S.baths == null ? 1 : +S.baths, sq = +S.sqft;
-    var bt = b <= 1 ? 0 : b === 2 ? 1 : b === 3 ? 2 : b === 4 ? 3 : 4;
-    var bat = ba <= 1 ? 0 : ba <= 2 ? 1 : ba <= 2.5 ? 2 : ba < 4 ? 3 : 4;
-    var st = sq <= 1 ? 0 : sq - 1;
-    return Math.max(bt, bat, st);
+    // Square footage sets the price. If unknown, estimate the tier from bedrooms and bathrooms.
+    var sq = +S.sqft;
+    if (sq >= 1) return Math.min(sq - 1, 6);
+    var b = S.beds == null ? 0 : +S.beds, ba = S.baths == null ? 1 : +S.baths;
+    var bt = Math.min(b, 5);
+    var bat = ba <= 1 ? 0 : ba <= 2 ? 2 : ba <= 3 ? 3 : 4;
+    return Math.max(bt, bat);
   }
   function sizeLabel() {
     if (S.beds == null) return "";
@@ -176,9 +178,7 @@
     return (b === 0 ? "Studio" : (b >= 5 ? "5+" : b) + " bed") + (ba ? ", " + ba + " bath" : "");
   }
   function homeSizeOption() {
-    if (S.service === "office") return "Office / Commercial";
-    var s = sizeIndex();
-    return ["Studio / 1 Bed, 1 Bath", "2 Bed, 1–2 Bath", "3 Bed, 2 Bath", "4 Bed, 2–3 Bath", "5+ Bed / Large Home"][Math.min(s, 4)];
+    return C.sizeTiers[Math.min(sizeIndex(), 6)];
   }
 
   function calc() {
@@ -187,8 +187,9 @@
     var name = C.serviceNames[S.service];
     if (S.service === "office") { out.custom = true; out.lines.push({ t: name, v: "Custom quote" }); return render(out); }
     var s = sizeIndex(), table = C.rates[S.service];
-    var base = table[Math.min(s, 3)] + Math.max(0, s - 3) * C.largeHomeStep;
-    out.lines.push({ t: name + (sizeLabel() ? " (" + sizeLabel() + ")" : ""), v: money(base) });
+    var base = table[Math.min(s, 6)];
+    var tierTxt = C.sizeTiers[Math.min(s, 6)] + (+S.sqft >= 1 ? "" : ", estimated");
+    out.lines.push({ t: name + " (" + tierTxt + ")", v: (s >= 6 ? "from " : "") + money(base) });
     var cond = C.condition[S.condition] || { range: [0, 0] };
     var lo = base * (1 + cond.range[0]), hi = base * (1 + cond.range[1]);
     if (S.condition) out.lines.push({ t: cond.label, v: "+" + money((lo + hi) / 2 - base) });
@@ -202,7 +203,7 @@
     });
     if (S.pets === "yes") out.lines.push({ t: "Pets in the home", v: "Noted" });
     out.low = r5(lo); out.high = r5(hi); if (out.high <= out.low) out.high = out.low + 10;
-    out.mid = r5((lo + hi) / 2); out.ready = true; out.partial = S.beds == null;
+    out.mid = r5((lo + hi) / 2); out.ready = true; out.partial = S.beds == null || sizeIndex() >= 6;
     render(out);
   }
   function render(o) {
@@ -219,7 +220,7 @@
       k.textContent = "Estimated price per visit";
       price.textContent = o.partial ? "From " + money(o.low) : money(o.low) + " – " + money(o.high);
       var disc = C.recurring[S.freq] || 0;
-      sub.textContent = o.partial ? "Add your home size to narrow it down." : (disc ? "Includes your " + Math.round(disc * 100) + "% recurring savings." : "Flat rate confirmed before we start.");
+      sub.textContent = o.partial ? (S.beds != null ? "Estate homes are confirmed after a quick walkthrough." : "Add your home size to narrow it down.") : (disc ? "Includes your " + Math.round(disc * 100) + "% recurring savings." : "Flat rate confirmed before we start.");
       list.innerHTML = o.lines.map(line).join("") + (o.partial ? "" : '<li class="total"><span>Expected price</span><b>' + money(o.mid) + "</b></li>");
     }
     $("estMiniVal").textContent = price.textContent;

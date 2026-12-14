@@ -14,6 +14,13 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Do not create new branches, Cloudflare preview links (*.pages.dev) or direct uploads without the owner's OK. If a preview is approved, send her the link, say it is a test copy, merge it into `main` when approved, then delete the branch.
 - When reporting work, always give the live link, never a pages.dev link.
 
+## Commercial & government section (owner's rule, Dec 2026)
+- `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`), Government Contracting (`government.html`), Capability Statement (`capability-statement.html`).
+- No links or content crossing between the house-cleaning pages and `commercial/` in either direction. Office/commercial work is not offered on the house-cleaning pages.
+- Commercial prices live in `COMM` at the top of `commercial/commercial.js` and must match the table in `commercial/index.html`.
+- SAM.gov, UEI, CAGE and Colorado VSS show "In progress" until the owner sends real numbers. No certifications yet: never list any she has not confirmed.
+- Lavender House Cleaning Inc will get its own EIN; ORKD Corp is the holding company and never appears on the site.
+
 ## Stack
 - Static HTML/CSS/JS, no build step. Hosted on Cloudflare Pages from this repo's `main` branch. `.html` URLs redirect (308) to clean URLs.
 - Backend: separate repo `lavender-house-cleaning-api` (Cloudflare Worker + D1 database) at `https://api.lavenderhousecleaning.company`. Front-end helper: `assets/api.js` (`apiFetch`).
@@ -34,7 +41,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Never turn a customer away. Core ZIPs: "Great news, we serve…". Elsewhere in Colorado: "growing near you". Outside Colorado: a kind "coming soon to your area". Always collect their details. ZIP lists are in `features-config.js`.
 - Bonded and insured.
 - Deposit is 50% of the estimate; the rest is due after the cleaning. Customers pay through a Stripe Payment Link where they enter the amount.
-- Prices: `services.html` table; the rates in `features-config.js` must match it.
+- Home prices are set by square footage (7 tiers, 4,000+ is estate "from" pricing). The `services.html` table, `payment.html` table and `PRICES`, and `features-config.js` rates must all match.
 - Cleaners are 1099 contractors ($25/hr with company supplies, $30/hr with their own).
 - Nothing is free: no free plans, "free to join", $0 tiers or free trials. All services and partner plans are paid.
 - Positive language only: never tell visitors what they can't or won't do (e.g. no "contracts you can't get alone").

@@ -8,7 +8,7 @@
     {
       label: "Pricing",
       keywords: ["price", "cost", "how much", "rate", "pricing"],
-      reply: "Flat rates by home size, starting at $150 for a studio/1-bedroom basic clean. See the full table on our <a href=\"services.html\">Services &amp; Pricing</a> page, or get an instant quote on <a href=\"payment.html\">Book &amp; Pay</a>.",
+      reply: "Flat rates by square footage, starting at $175 for a basic clean of a home under 800 sq ft. Deep cleans start at $350. See the full table on our <a href=\"services.html\">Services &amp; Pricing</a> page, or get an instant quote on <a href=\"payment.html\">Book &amp; Pay</a>.",
     },
     {
       label: "Book a cleaning",

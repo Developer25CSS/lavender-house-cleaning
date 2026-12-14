@@ -16,21 +16,20 @@ window.LH_CONFIG = {
   /* Everyone else: we still collect their details */
   outOfAreaMessage: "Thank you for thinking of us! Lavender House Cleaning is coming soon to your area. Finish your estimate and you'll be the first to know when we arrive.",
 
-  /* ---------- Flat rates (services.html table) ----------
-     Order: Studio/1 Bed, 2 Bed, 3 Bed, 4 Bed */
+  /* ---------- Flat rates by square footage (services.html table) ----------
+     Order: Under 800, 800–1,200, 1,200–1,800, 1,800–2,500, 2,500–3,200, 3,200–4,000, 4,000+ (estate "from" price) */
+  sizeTiers: ["Under 800 sq ft", "800–1,200 sq ft", "1,200–1,800 sq ft", "1,800–2,500 sq ft", "2,500–3,200 sq ft", "3,200–4,000 sq ft", "4,000+ sq ft (Estate)"],
   rates: {
-    basic:    [150, 190, 230, 285],
-    standard: [190, 230, 285, 335],
-    deep:     [275, 340, 420, 485],
-    move:     [305, 380, 450, 525],
-    airbnb:   [150, 180, 210, 210]
+    basic:    [175, 205, 245, 285, 335, 385, 435],
+    standard: [215, 250, 295, 350, 410, 475, 535],
+    deep:     [350, 395, 460, 550, 650, 750, 850],
+    move:     [425, 500, 600, 725, 850, 995, 1125],
+    airbnb:   [165, 195, 235, 275, 325, 375, 425]
   },
   serviceNames: {
     basic: "Basic Cleaning", standard: "Detailed Standard Cleaning", deep: "Deep Cleaning",
-    move: "Move In / Move Out", airbnb: "AirBnB Turnover", office: "Office / Commercial"
+    move: "Move In / Move Out", airbnb: "AirBnB Turnover"
   },
-  /* 5+ bedrooms or 4,000+ sq ft: added on top of the 4-bed rate, per extra size step */
-  largeHomeStep: 55,
 
   /* How the home's condition widens the range: [low %, high %] added to the base */
   condition: {
