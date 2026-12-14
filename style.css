@@ -683,6 +683,30 @@ footer.site-footer { background: linear-gradient(180deg, var(--lav-50), var(--la
   100% { transform: translate3d(var(--dx, 40px), 112vh, 0) rotate(420deg); opacity: 0; }
 }
 
+/* ---- Real falling lavender sprigs (front page hero) ---- */
+.petal.lav-sprig { font-size: 0; opacity: .62; animation-name: lav-fall; }
+.lav-sprig img {
+  display: block; width: auto; height: 48px;
+  animation: lav-sway ease-in-out infinite alternate;
+  transform-origin: 50% 20%;
+  filter: drop-shadow(0 2px 3px rgba(74, 42, 102, .12));
+}
+@keyframes lav-fall {
+  0%   { transform: translate3d(0, -18vh, 0) rotate(-12deg); opacity: 0; }
+  12%  { opacity: .62; }
+  88%  { opacity: .5; }
+  100% { transform: translate3d(var(--dx, 40px), 118vh, 0) rotate(200deg); opacity: 0; }
+}
+@keyframes lav-sway {
+  0%   { transform: rotate(-14deg) translateX(-4px); }
+  100% { transform: rotate(16deg) translateX(5px); }
+}
+.lav-tab-hidden .petal { animation-play-state: paused; }
+.lav-tab-hidden .lav-sprig img { animation-play-state: paused; }
+@media (max-width: 760px) {
+  .lav-sprig img { height: 40px; }
+}
+
 /* ---- Parallax ---- */
 [data-parallax] { will-change: transform; }
 

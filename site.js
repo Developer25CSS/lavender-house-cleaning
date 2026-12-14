@@ -179,10 +179,25 @@
       var layer = document.createElement('div');
       layer.className = 'petals';
       var n = parseInt(host.dataset.petals, 10) || 12;
+      var real = host.dataset.petalStyle === 'lavender';
+      if (real && window.matchMedia('(max-width: 760px)').matches) n = Math.max(5, Math.round(n / 2));
+      var sprigs = ['lav-sprig-1', 'lav-sprig-2', 'lav-sprig-3', 'lav-sprig-4'];
       for (var i = 0; i < n; i++) {
         var p = document.createElement('span');
         p.className = 'petal';
-        p.textContent = '🪻';
+        if (real) {
+          p.className = 'petal lav-sprig';
+          var img = document.createElement('img');
+          img.src = 'assets/lavender/' + sprigs[i % sprigs.length] + '.webp';
+          img.alt = '';
+          img.decoding = 'async';
+          img.style.height = (34 + Math.random() * 30).toFixed(0) + 'px';
+          img.style.animationDuration = (5 + Math.random() * 5).toFixed(1) + 's';
+          img.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
+          p.appendChild(img);
+        } else {
+          p.textContent = '🪻';
+        }
         p.style.left = (Math.random() * 100) + '%';
         p.style.fontSize = (10 + Math.random() * 12) + 'px';
         p.style.animationDuration = (14 + Math.random() * 16) + 's';
@@ -192,6 +207,12 @@
       }
       host.appendChild(layer);
     });
+    if (!window.__lhcPetalVisibility) {
+      window.__lhcPetalVisibility = true;
+      document.addEventListener('visibilitychange', function () {
+        document.documentElement.classList.toggle('lav-tab-hidden', document.hidden);
+      });
+    }
   }
 
   /* ---------- Before/After sliders (drag + touch) ---------- */
