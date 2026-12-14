@@ -20,7 +20,8 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Do not mention Google Pay on the site.
 
 ## Commercial & government section (owner's rule, Dec 2026)
-- `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`), Government Contracting (`government.html`), Capability Statement (`capability-statement.html`).
+- `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`) and Government Contracting (`government.html`).
+- The capability statement is NOT public (owner's rule). Visitors request it with the form at `government.html#request`; the owner emails the PDF herself. Never put the PDF or a statement page on the site; the old URL redirects to the form.
 - The only link between the two sides is one footer link each way (owner's choice): house pages "Commercial & Government Services →" and commercial pages "← Home Cleaning". No other links or shared content. Office/commercial work is not offered on the house-cleaning pages.
 - Commercial prices live in `COMM` at the top of `commercial/commercial.js` and must match the table in `commercial/index.html`.
 - SAM.gov, UEI, CAGE and Colorado VSS show "In progress" until the owner sends real numbers. No certifications yet: never list any she has not confirmed.
