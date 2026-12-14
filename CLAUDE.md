@@ -16,7 +16,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 
 ## Commercial & government section (owner's rule, Dec 2026)
 - `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`), Government Contracting (`government.html`), Capability Statement (`capability-statement.html`).
-- No links or content crossing between the house-cleaning pages and `commercial/` in either direction. Office/commercial work is not offered on the house-cleaning pages.
+- The only link between the two sides is one footer link each way (owner's choice): house pages "Commercial & Government Services →" and commercial pages "← Home Cleaning". No other links or shared content. Office/commercial work is not offered on the house-cleaning pages.
 - Commercial prices live in `COMM` at the top of `commercial/commercial.js` and must match the table in `commercial/index.html`.
 - SAM.gov, UEI, CAGE and Colorado VSS show "In progress" until the owner sends real numbers. No certifications yet: never list any she has not confirmed.
 - Lavender House Cleaning Inc will get its own EIN; ORKD Corp is the holding company and never appears on the site.
