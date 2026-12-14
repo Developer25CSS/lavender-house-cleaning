@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="googlebot" content="noindex, nofollow">
 <title>Book &amp; Pay Online | Lavender House Cleaning</title>
 <meta name="description" content="Book your cleaning and pay securely online by card. Hold your spot with a 50% deposit or pay in full. Serving Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon &amp; Durango &amp; Nearby Colorado Communities.">
 <meta property="og:type" content="website">
@@ -291,7 +292,6 @@
       <span class="chip">Mastercard</span>
       <span class="chip">Amex</span>
       <span class="chip">Apple Pay</span>
-      <span class="chip">Google Pay</span>
     </div>
 
     <p class="note">Prices cover average-condition homes. If your home needs more time we confirm the new price with you <strong>before</strong> starting &mdash; never after. Estate homes over 4,000 sq ft are custom quoted, so those go to a quick call.</p>
@@ -545,7 +545,7 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
         '<div class="big-total">$' + amount + '</div>' +
         '<p style="margin-top:6px;">' + SIZE_LABEL[s.size] + ' · ' + SVC_LABEL[s.svc] +
         (kind === 'deposit' ? '<br><small>50% deposit &mdash; the remaining $' + fmt(s.total - depAmt(s.total)) + ' is due after your cleaning</small>' : '') + '</p>' +
-        '<p>On the next page, enter <strong>$' + amount + '</strong> as the amount, then pay with card, Apple Pay, Google Pay or Link. Payments are processed securely by Stripe.</p>' +
+        '<p>On the next page, enter <strong>$' + amount + '</strong> as the amount, then pay with card, Apple Pay or Link. Payments are processed securely by Stripe.</p>' +
         '<div class="modal-actions">' +
           '<a class="btn btn-primary btn-lg" href="' + link + '">Continue to Secure Checkout &rarr;</a>' +
           '<button class="btn btn-ghost" data-close>Back</button>' +

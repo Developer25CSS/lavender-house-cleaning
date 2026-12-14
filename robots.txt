@@ -1,3 +1,17 @@
+# Lavender House Cleaning is not listed on Google (owner's choice).
+# Googlebot may crawl only so it can read the noindex tags and drop the site.
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: AdsBot-Google
+Disallow: /
+
+User-agent: Mediapartners-Google
+Disallow: /
+
 User-agent: *
 Allow: /
 

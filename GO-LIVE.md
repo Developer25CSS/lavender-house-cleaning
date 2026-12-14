@@ -93,20 +93,13 @@ to 24. Once it does, tick **Enforce HTTPS**.
 Until you do this, the pay buttons hand the customer a pre-filled text message
 with their exact quote — so you can still take the booking.
 
-### Get found on Google  (do this on day one — it matters more than the website)
+### Search engines and advertising (owner's rule, Dec 2026)
 
-1. **Google Business Profile** — [business.google.com](https://business.google.com).
-   Free, and it's what puts you in the map results. Use
-   `brand/social/google-business-1200x1200.png` as the logo. Add real photos of
-   your work. Ask every happy client for a review.
-2. **Google Search Console** — [search.google.com/search-console](https://search.google.com/search-console).
-   Add your domain, then submit `https://lavendercleanco.com/sitemap.xml`.
-3. **Bing Webmaster Tools** — same idea, five minutes, some customers use it.
-
-Your site already includes structured data telling Google you're a house
-cleaning service, your phone number, hours, prices and the 34 Colorado cities
-you serve. That helps, but the Business Profile does the heavy lifting for local
-search.
+Lavender House Cleaning is **not** on Google, by the owner's choice. Do not create
+a Google Business Profile, Google Ads, Google Analytics, Google Search Console,
+Google Maps listing or any other Google account or listing for the business. Every
+page carries a `googlebot` noindex tag and `_headers` sends the same rule, so
+Google drops the site. Do not remove them. Advertising happens through other channels.
 
 ### Adding photos from then on
 

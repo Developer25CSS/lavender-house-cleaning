@@ -14,6 +14,11 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Do not create new branches, Cloudflare preview links (*.pages.dev) or direct uploads without the owner's OK. If a preview is approved, send her the link, say it is a test copy, merge it into `main` when approved, then delete the branch.
 - When reporting work, always give the live link, never a pages.dev link.
 
+## No Google (owner's rule, Dec 2026)
+- The business must not appear on Google. Never create or link a Google Business Profile, Google Ads, Analytics, Tag Manager, Search Console, Maps, Fonts, reCAPTCHA or any other Google service.
+- Keep `<meta name="googlebot" content="noindex, nofollow">` on every page (add it to new pages) and the googlebot rules in `_headers` and `robots.txt`.
+- Do not mention Google Pay on the site.
+
 ## Commercial & government section (owner's rule, Dec 2026)
 - `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`), Government Contracting (`government.html`), Capability Statement (`capability-statement.html`).
 - The only link between the two sides is one footer link each way (owner's choice): house pages "Commercial & Government Services →" and commercial pages "← Home Cleaning". No other links or shared content. Office/commercial work is not offered on the house-cleaning pages.
