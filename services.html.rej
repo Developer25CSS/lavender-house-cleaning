@@ -1,9 +1,0 @@
-diff a/services.html b/services.html	(rejected hunks)
-@@ -308,7 +308,6 @@
-           <li>Upholstered Chairs &amp; Seating, per piece <span class="amt">+$40</span></li>
-           <li>Breakroom Fridge &amp; Microwave Clean-Out <span class="amt">+$45</span></li>
-           <li>Restroom Supply Restocking <small style="display:block;font-weight:500;font-size:.82rem;color:var(--body);">paper goods and soap, billed at cost</small><span class="amt">+$15</span></li>
--          <li>Hard-Floor Strip &amp; Wax, Carpet Extraction <span class="amt">Quote</span></li>
-         </ul>
-       </div>
-     </div>
