@@ -86,7 +86,8 @@
       var msg = document.createElement('div');
       msg.style.cssText = 'margin-bottom:10px;padding:8px 12px;border-radius:10px;max-width:85%;' +
         (fromUser ? 'background:var(--cream,#f4eef8);margin-left:auto;' : 'background:#f1f1f1;');
-      msg.innerHTML = html;
+      // What the visitor types is shown as plain text, never as HTML (stops XSS).
+      if (fromUser) msg.textContent = html; else msg.innerHTML = html;
       log.appendChild(msg);
       log.scrollTop = log.scrollHeight;
     }

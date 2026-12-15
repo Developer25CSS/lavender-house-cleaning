@@ -143,13 +143,16 @@ document.querySelectorAll('.dash-tab').forEach(function (btn) {
   });
 });
 
+/* Escape anything typed by customers/applicants before it goes into the page (stops XSS). */
+function h(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+
 /* ---- bookings ---- */
 function cleanerSelect(booking) {
   var opts = '<option value="">Unassigned</option>' + activeCleaners.map(function (c) {
     var selected = booking.assignedCleaner && booking.assignedCleaner.id === c.id ? ' selected' : '';
-    return '<option value="' + c.id + '"' + selected + '>' + c.name + '</option>';
+    return '<option value="' + h(c.id) + '"' + selected + '>' + h(c.name) + '</option>';
   }).join('');
-  return '<select data-booking-id="' + booking.id + '" class="cleaner-select">' + opts + '</select>';
+  return '<select data-booking-id="' + h(booking.id) + '" class="cleaner-select">' + opts + '</select>';
 }
 
 function renderBookingRow(b) {
@@ -160,15 +163,15 @@ function renderBookingRow(b) {
 
   tr.innerHTML =
     '<td>' + new Date(b.createdAt).toLocaleDateString() + '</td>' +
-    '<td>' + b.name + '</td>' +
-    '<td>' + b.phone + '<br>' + b.email + '</td>' +
-    '<td>' + b.service + '</td>' +
-    '<td>' + b.homeSize + '</td>' +
-    '<td>' + b.area + '</td>' +
-    '<td>' + (b.addons || '—') + '</td>' +
-    '<td>' + (b.totalPrice ? '$' + b.totalPrice : '—') + '</td>' +
+    '<td>' + h(b.name) + '</td>' +
+    '<td>' + h(b.phone) + '<br>' + h(b.email) + '</td>' +
+    '<td>' + h(b.service) + '</td>' +
+    '<td>' + h(b.homeSize) + '</td>' +
+    '<td>' + h(b.area) + '</td>' +
+    '<td>' + (b.addons ? h(b.addons) : '—') + '</td>' +
+    '<td>' + (b.totalPrice ? '$' + h(b.totalPrice) : '—') + '</td>' +
     '<td>' + cleanerSelect(b) + '</td>' +
-    '<td><select data-id="' + b.id + '" class="status-select">' + options + '</select></td>';
+    '<td><select data-id="' + h(b.id) + '" class="status-select">' + options + '</select></td>';
 
   tr.querySelector('.status-select').addEventListener('change', function (e) {
     apiFetch('/api/bookings/' + e.target.dataset.id, {
@@ -210,14 +213,13 @@ function renderApplicantRow(a) {
       '<button class="btn btn-ghost reject-btn" data-id="' + a.id + '">Reject</button>'
     : a.status;
 
-  var h = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); };
   tr.innerHTML =
     '<td>' + new Date(a.createdAt).toLocaleDateString() + '</td>' +
     '<td>' + h(a.name) + '</td>' +
     '<td>' + h(a.phone) + '<br>' + h(a.email) + '</td>' +
     '<td>' + track + '</td>' +
-    '<td>' + quiz + ' (' + a.quizScore + '/30)</td>' +
-    '<td>' + a.status + '</td>' +
+    '<td>' + quiz + ' (' + h(a.quizScore) + '/30)</td>' +
+    '<td>' + h(a.status) + '</td>' +
     '<td>' + actions + '</td>';
 
   var hireBtn = tr.querySelector('.hire-btn');
@@ -275,7 +277,7 @@ function renderCleanerRow(c) {
 
   var disciplineHtml = c.discipline.length
     ? c.discipline.map(function (d) {
-        return '<div class="discipline-item">' + new Date(d.createdAt).toLocaleDateString() + ' — ' + d.note + ' <em>(' + d.issuedBy.name + ')</em></div>';
+        return '<div class="discipline-item">' + new Date(d.createdAt).toLocaleDateString() + ' — ' + h(d.note) + ' <em>(' + h(d.issuedBy && d.issuedBy.name) + ')</em></div>';
       }).join('')
     : '<span class="note">None</span>';
 
@@ -292,10 +294,10 @@ function renderCleanerRow(c) {
   }
 
   tr.innerHTML =
-    '<td>' + c.name + '<br><span class="note">' + c.role + '</span></td>' +
+    '<td>' + h(c.name) + '<br><span class="note">' + h(c.role) + '</span></td>' +
     '<td>' + track + '</td>' +
     '<td>' + rating + '</td>' +
-    '<td><span class="status-pill status-' + c.employmentStatus + '">' + c.employmentStatus + '</span></td>' +
+    '<td><span class="status-pill status-' + h(c.employmentStatus) + '">' + h(c.employmentStatus) + '</span></td>' +
     '<td>' + disciplineHtml + '</td>' +
     '<td>' + actionsHtml + '</td>';
 
@@ -357,7 +359,7 @@ function loadReports() {
     svcBody.innerHTML = '';
     Object.keys(r.revenueByService).forEach(function (svc) {
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + svc + '</td><td>$' + r.revenueByService[svc] + '</td>';
+      tr.innerHTML = '<td>' + h(svc) + '</td><td>$' + h(r.revenueByService[svc]) + '</td>';
       svcBody.appendChild(tr);
     });
 
@@ -366,7 +368,7 @@ function loadReports() {
     r.payrollEstimate.forEach(function (p) {
       var tr = document.createElement('tr');
       var track = p.payTrack === 'OWN_SUPPLIES' ? '$30/hr' : '$25/hr';
-      tr.innerHTML = '<td>' + p.name + '</td><td>' + track + '</td><td>' + p.jobs + '</td><td>' + p.estimatedHours + '</td><td>$' + p.estimatedPay + '</td>';
+      tr.innerHTML = '<td>' + h(p.name) + '</td><td>' + track + '</td><td>' + h(p.jobs) + '</td><td>' + h(p.estimatedHours) + '</td><td>$' + h(p.estimatedPay) + '</td>';
       payBody.appendChild(tr);
     });
   });

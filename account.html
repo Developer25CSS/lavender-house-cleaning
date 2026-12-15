@@ -94,7 +94,7 @@
 </footer>
 
 <script src="site.js?v=20261213b"></script>
-<script src="assets/chat-widget.js?v=20261214a"></script>
+<script src="assets/chat-widget.js?v=20261215a"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script>
 apiFetch('/api/auth/me').then(function (user) {
@@ -119,13 +119,14 @@ apiFetch('/api/auth/me').then(function (user) {
     } else {
       reviewCell = '—';
     }
+    var h = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); };
     tr.innerHTML =
       '<td>' + new Date(b.createdAt).toLocaleDateString() + '</td>' +
-      '<td>' + b.service + '</td>' +
-      '<td>' + b.homeSize + '</td>' +
-      '<td>' + b.area + '</td>' +
-      '<td>' + (b.totalPrice ? '$' + b.totalPrice : '—') + '</td>' +
-      '<td><span class="status-pill status-' + b.status + '">' + b.status + '</span></td>' +
+      '<td>' + h(b.service) + '</td>' +
+      '<td>' + h(b.homeSize) + '</td>' +
+      '<td>' + h(b.area) + '</td>' +
+      '<td>' + (b.totalPrice ? '$' + h(b.totalPrice) : '—') + '</td>' +
+      '<td><span class="status-pill status-' + h(b.status) + '">' + h(b.status) + '</span></td>' +
       '<td>' + reviewCell + '</td>';
     var reviewBtn = tr.querySelector('.review-btn');
     if (reviewBtn) {

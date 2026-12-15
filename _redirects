@@ -1,2 +1,11 @@
 /commercial/capability-statement /commercial/government#request 301
 /commercial/capability-statement.html /commercial/government#request 301
+
+# Internal files: not for the public (security).
+/CLAUDE.md / 301
+/AGENTS.md / 301
+/GO-LIVE.md / 301
+/README.md / 301
+/.gitignore / 301
+/photos/HOW-TO-ADD-PHOTOS.md / 301
+/brand/Lavender_Pricing_Calculator.xlsx / 301

@@ -306,6 +306,9 @@
     return new Promise(function (res, rej) {
       var s = document.createElement("script");
       s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+      // Integrity hash: the browser refuses the file if it was ever tampered with.
+      s.integrity = "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==";
+      s.crossOrigin = "anonymous"; s.referrerPolicy = "no-referrer";
       s.onload = function () { window.jspdf ? res(window.jspdf.jsPDF) : rej(); };
       s.onerror = rej; document.head.appendChild(s);
     });
