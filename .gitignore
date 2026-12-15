@@ -22,3 +22,5 @@ venv/
 # Local scratch
 _*.png
 *.log
+
+.wrangler/
