@@ -20,10 +20,10 @@ window.LH_CONFIG = {
      Order: Under 800, 800–1,200, 1,200–1,800, 1,800–2,500, 2,500–3,200, 3,200–4,000, 4,000+ (estate "from" price) */
   sizeTiers: ["Under 800 sq ft", "800–1,200 sq ft", "1,200–1,800 sq ft", "1,800–2,500 sq ft", "2,500–3,200 sq ft", "3,200–4,000 sq ft", "4,000+ sq ft (Estate)"],
   rates: {
-    basic:    [175, 205, 245, 285, 335, 385, 435],
-    standard: [215, 250, 295, 350, 410, 475, 535],
-    deep:     [350, 395, 460, 550, 650, 750, 850],
-    move:     [425, 500, 600, 725, 850, 995, 1125],
+    basic:    [195, 205, 245, 285, 335, 385, 435],
+    standard: [215, 250, 295, 350, 410, 475, 605],
+    deep:     [350, 395, 460, 550, 650, 750, 1060],
+    move:     [425, 500, 600, 725, 850, 995, 1210],
     airbnb:   [165, 195, 235, 275, 325, 375, 425]
   },
   serviceNames: {
@@ -44,13 +44,16 @@ window.LH_CONFIG = {
 
   /* Add-ons (services.html) */
   addons: [
-    { id: "oven",    name: "Oven deep clean",         price: 40 },
-    { id: "fridge",  name: "Inside refrigerator",     price: 35 },
-    { id: "cab",     name: "Inside cabinets",         price: 40 },
+    { id: "oven",    name: "Oven deep clean",         price: 65 },
+    { id: "fridge",  name: "Inside refrigerator",     price: 55 },
+    { id: "cab",     name: "Inside cabinets",         price: 60 },
     { id: "grout",   name: "Bathroom deep scrub",     price: 35, note: "grout, tile & hard water, per bath" },
     { id: "windows", name: "Interior windows",        price: 50 },
-    { id: "laundry", name: "Laundry, 1 load",         price: 25, note: "wash, dry & fold" },
+    { id: "laundry", name: "Laundry, 1 load",         price: 30, note: "wash, dry & fold" },
     { id: "dishes",  name: "Dishes washed",           price: 25 },
+    { id: "blinds",  name: "Wet-wipe blinds",         price: 15, note: "per window" },
+    { id: "linens",  name: "Change bed linens",       price: 10, note: "per bed" },
+    { id: "pethair", name: "Heavy pet hair",          price: 25 },
     { id: "garage",  name: "Garage or patio sweep",   price: 35 }
   ],
 

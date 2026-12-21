@@ -84,7 +84,7 @@
         },
         "priceSpecification": {
           "@type": "PriceSpecification",
-          "minPrice": 175,
+          "minPrice": 195,
           "priceCurrency": "USD"
         }
       },
@@ -258,12 +258,15 @@
         <div class="qb-step">
           <label class="qb-title">3. Add-Ons (optional)</label>
           <div class="qb-addons">
-            <label class="qb-addon"><input type="checkbox" data-price="40">Oven Deep Clean<span class="amt">+$40</span></label>
+            <label class="qb-addon"><input type="checkbox" data-price="65">Oven Deep Clean<span class="amt">+$65</span></label>
             <label class="qb-addon"><input type="checkbox" data-price="35">Bathroom Deep Scrub<span class="amt">+$35</span></label>
-            <label class="qb-addon"><input type="checkbox" data-price="35">Inside Refrigerator<span class="amt">+$35</span></label>
-            <label class="qb-addon"><input type="checkbox" data-price="40">Inside Cabinets<span class="amt">+$40</span></label>
+            <label class="qb-addon"><input type="checkbox" data-price="55">Inside Refrigerator<span class="amt">+$55</span></label>
+            <label class="qb-addon"><input type="checkbox" data-price="60">Inside Cabinets<span class="amt">+$60</span></label>
             <label class="qb-addon"><input type="checkbox" data-price="50">Interior Windows<span class="amt">+$50</span></label>
-            <label class="qb-addon"><input type="checkbox" data-price="25">Laundry (per load)<span class="amt">+$25</span></label>
+            <label class="qb-addon"><input type="checkbox" data-price="30">Laundry (per load)<span class="amt">+$30</span></label>
+            <label class="qb-addon"><input type="checkbox" data-price="15">Wet-Wipe Blinds (per window)<span class="amt">+$15</span></label>
+            <label class="qb-addon"><input type="checkbox" data-price="10">Change Bed Linens (per bed)<span class="amt">+$10</span></label>
+            <label class="qb-addon"><input type="checkbox" data-price="25">Heavy Pet Hair<span class="amt">+$25</span></label>
             <label class="qb-addon"><input type="checkbox" data-price="35">Garage / Patio Sweep<span class="amt">+$35</span></label>
             <label class="qb-addon"><input type="checkbox" data-price="25">Dishes Washed<span class="amt">+$25</span></label>
           </div>
@@ -273,7 +276,7 @@
       <div class="qb-total">
         <div style="text-align:left;">
           <div class="lbl">Your Total</div>
-          <div class="sum" id="qbSum">$175</div>
+          <div class="sum" id="qbSum">$195</div>
           <div class="breakdown" id="qbBreak">Under 800 sq ft &middot; Basic Cleaning</div>
         </div>
         <div class="qb-actions">
@@ -319,13 +322,13 @@
           </tr>
         </thead>
                 <tbody>
-          <tr><td>Under 800 sq ft</td><td>$175</td><td>$215</td><td>$350</td><td>$425</td></tr>
+          <tr><td>Under 800 sq ft</td><td>$195</td><td>$215</td><td>$350</td><td>$425</td></tr>
           <tr><td>800&ndash;1,200 sq ft</td><td>$205</td><td>$250</td><td>$395</td><td>$500</td></tr>
           <tr><td>1,200&ndash;1,800 sq ft</td><td>$245</td><td>$295</td><td>$460</td><td>$600</td></tr>
           <tr class="popular"><td>1,800&ndash;2,500 sq ft <span class="badge-pop">Popular</span></td><td>$285</td><td>$350</td><td>$550</td><td>$725</td></tr>
           <tr><td>2,500&ndash;3,200 sq ft</td><td>$335</td><td>$410</td><td>$650</td><td>$850</td></tr>
           <tr><td>3,200&ndash;4,000 sq ft</td><td>$385</td><td>$475</td><td>$750</td><td>$995</td></tr>
-          <tr><td>4,000+ sq ft (Estate)</td><td>From $435</td><td>From $535</td><td>From $850</td><td>From $1,125</td></tr>
+          <tr><td>4,000+ sq ft (Estate)</td><td>From $435</td><td>From $605</td><td>From $1,060</td><td>From $1,210</td></tr>
         </tbody>
       </table>
     </div>
@@ -441,7 +444,7 @@
 </div>
 
 <script src="site.js?v=20261213b"></script>
-<script src="assets/chat-widget.js?v=20261215a"></script>
+<script src="assets/chat-widget.js?v=20261221a"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script>
 /* ============================================================
@@ -458,7 +461,7 @@ var STRIPE = {
 var BIZ_SMS = "14425880028", BIZ_TEL = "14425880028", BIZ_EMAIL = "info@lavenderhousecleaning.company";
 
 var PRICES = {
-  basic:    [175, 205, 245, 285, 335, 385, null],
+  basic:    [195, 205, 245, 285, 335, 385, null],
   standard: [215, 250, 295, 350, 410, 475, null],
   deep:     [350, 395, 460, 550, 650, 750, null],
   move:     [425, 500, 600, 725, 850, 995, null],
