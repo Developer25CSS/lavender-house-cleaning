@@ -17,7 +17,7 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d), x = m ? new Date(+m[1], m[2] - 1, +m[3]) : new Date(d);
     return isNaN(x) ? String(d) : x.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
   }
-  function serviceKey(s) { s = String(s || "").toLowerCase(); return /organiz/.test(s) ? "organizing" : /office|commercial/.test(s) ? "office" : /deep/.test(s) ? "deep" : /move/.test(s) ? "move" : /airbnb|turnover/.test(s) ? "airbnb" : /standard|detailed|recurring/.test(s) ? "standard" : s ? "basic" : ""; }
+  function serviceKey(s) { s = String(s || "").toLowerCase(); return /package/.test(s) ? "package" : /organiz/.test(s) ? "organizing" : /office|commercial/.test(s) ? "office" : /deep/.test(s) ? "deep" : /move/.test(s) ? "move" : /airbnb|turnover/.test(s) ? "airbnb" : /standard|detailed|recurring/.test(s) ? "standard" : s ? "basic" : ""; }
   function serviceName(k, fallback) { return k === "organizing" ? "Home Organizing" : C.serviceNames[k] || fallback || ""; }
   function tierOf(label) { var i = C.sizeTiers.indexOf(label); return i >= 0 ? i : null; }
 
@@ -40,6 +40,7 @@
     move: "A top-to-bottom clean of an empty home, ready for the next set of keys.",
     airbnb: "A guest-ready reset: linens changed, bathrooms reset, kitchen restocked and staged.",
     organizing: "Your space sorted, arranged and set up so everything has a place. Separate from cleaning.",
+    package: "Every cleaning follows the room checklist in this packet. You can swap any cleaning for another type.",
     office: "We price your space after a quick call or walkthrough."
   };
 
@@ -49,23 +50,25 @@
     function rate(s) { return t == null ? "from " + money(C.rates[s][0]) : (t === 6 ? "from " : "") + money(C.rates[s][t]); }
     if (k === "basic") out.push(["Detailed Standard Cleaning", "The full room-by-room checklist, in detail", rate("standard")]);
     if ((k === "basic" || k === "standard" || k === "organizing" || !k) && !/deep cleaning/.test(used)) out.push(["Deep Cleaning", "Baseboards, buildup, grout, behind and under", rate("deep")]);
-    if (k !== "airbnb" && !d.recurring) out.push(["Regular visits", "Keep it this way: every week, 2 weeks or 4 weeks", "save " + [C.recurring.weekly, C.recurring.biweekly, C.recurring.monthly].map(function (x) { return Math.round(x * 100) + "%"; }).join(", ")]);
+    if (k !== "package") out.push(["A cleaning package", "Buy 3 or more cleanings together and choose free upgrades", "up to $" + C.packageUpgrades[C.packageUpgrades.length - 1].value + " in upgrades"]);
+    if (k !== "airbnb" && k !== "package" && !d.recurring) out.push(["Regular visits", "Keep it this way: every week, 2 weeks or 4 weeks", "save " + [C.recurring.weekly, C.recurring.biweekly, C.recurring.monthly].map(function (x) { return Math.round(x * 100) + "%"; }).join(", ")]);
     var why = { oven: "Baked-on spills and grease inside the oven", fridge: "Shelves and drawers wiped out", grout: "Grout, tile and hard water, per bathroom", windows: "The inside glass throughout your home", cab: "Inside the kitchen cabinets", blinds: "Each slat wet-wiped, per window" };
-    C.addons.forEach(function (a) { if (why[a.id] && used.indexOf(a.name.toLowerCase()) < 0 && out.length < 6) out.push([a.name, why[a.id], "+" + money(a.price)]); });
+    C.addons.forEach(function (a) { if (why[a.id] && used.indexOf(a.name.toLowerCase()) < 0 && out.length < 7) out.push([a.name, why[a.id], "+" + money(a.price)]); });
     if (k !== "organizing" && !/organiz/.test(used)) out.push(["Home Organizing", "Closets, kitchens, playrooms and offices", "$65 an hour"]);
     return out;
   }
 
   /* ---------- The packet, page by page ---------- */
   function pages(d) {
-    var org = d.key === "organizing", first = (d.name || "").trim().split(/\s+/)[0], out = [];
+    var org = d.key === "organizing", pack = d.key === "package", R = C.referral, first = (d.name || "").trim().split(/\s+/)[0], out = [];
     var facts = [["Service", serviceName(d.key, d.service) || "We'll choose it together"]];
     if (d.size) facts.push(["Home size", d.size + (d.rooms ? " (" + d.rooms + ")" : "")]);
     if (d.date) facts.push(["Date", niceDate(d.date) + (d.time ? ", " + d.time : "")]);
     if (d.freq) facts.push(["How often", d.freq]);
     if (d.area) facts.push(["Area", d.area]);
     if (d.pets) facts.push(["Pets", d.pets]);
-    if (d.addons) facts.push(["Extras", d.addons]);
+    if (pack && d.credit) facts.push(["Free upgrades", money(d.credit) + (d.addons ? ": " + d.addons : ", yours to choose")]);
+    else if (d.addons) facts.push([pack ? "Upgrades" : "Extras", d.addons]);
     if (d.status) facts.push(["Status", d.status]);
 
     var plan = [];
@@ -73,12 +76,17 @@
     else if (d.total || d.priceText) plan.push({ price: d.priceText || money(d.total), k: d.settled ? "Price on your booking" : "Your estimate", s: d.settled ? "If we agreed on a different flat rate with you, that one applies." : "An estimate for a home in average condition. We confirm your flat rate before we start." });
     plan.push({ rows: facts });
     if (d.lines && d.lines.length) plan.push({ h: "What makes up your price" }, { rows: d.lines.map(function (l) { return [l.t, l.v]; }), right: true });
-    if (d.total && !org) plan.push({ h: "How payment works" }, { rows: [["To book: 50% deposit", (d.settled ? "" : "about ") + money(d.total / 2)], ["When the cleaning is finished", (d.settled ? "" : "about ") + money(d.total / 2)]], right: true });
+    if (pack) plan.push({ h: "How payment works" }, { p: "Your package is paid upfront, and that is what earns the free upgrades. If you cancel, we refund what you paid less the regular price of the cleanings and package upgrades already used." });
+    if (d.total && !org && !pack) plan.push({ h: "How payment works" }, { rows: [["To book: 50% deposit", (d.settled ? "" : "about ") + money(d.total / 2)], ["When the cleaning is finished", (d.settled ? "" : "about ") + money(d.total / 2)]], right: true });
     plan.push({ p: (ABOUT_SERVICE[d.key] ? ABOUT_SERVICE[d.key] + " " : "") + "We bring all supplies and equipment." });
     if (d.notes) plan.push({ h: "Your notes to us" }, { p: d.notes });
-    out.push({ t: first ? first + "'s " + (org ? "Organizing Plan" : "Cleaning Plan") : org ? "Your Organizing Plan" : "Your Cleaning Plan", b: plan });
+    out.push({ t: first ? first + "'s " + (org ? "Organizing Plan" : pack ? "Cleaning Package" : "Cleaning Plan") : org ? "Your Organizing Plan" : "Your Cleaning Plan", b: plan });
     if (d.photos && d.photos.length) out[0].photos = d.photos;
 
+    if (pack && d.visits && d.visits.length) out.push({ t: "Your Visits", b: [
+      { p: "Fill in each date as we set it, then keep this page as your record. Want a different cleaning next time? Tell us before the visit and we'll swap it. If the new one costs more, you pay the difference. If it costs less, the difference goes toward upgrades." },
+      { rows: d.visits.map(function (v, i) { return [(i + 1) + ".  " + v, i === 0 && d.date ? niceDate(d.date) : "Date: ____________________"]; }), right: true, tight: d.visits.length > 14 }
+    ] });
     out.push({ t: "About Us", pic: ILLUS.about, b: [
       { p: "We're a local team that treats your home with care. We show up when we say we will, bring everything we need and don't cut corners. We have been cleaning homes since 2017." },
       { h: "What you can count on" },
@@ -122,8 +130,8 @@
     out.push({ t: "How We Work Together", b: [
       { p: "A plain summary of our Terms of Service and Refund Policy. The full versions are at " + SITE + "/terms and /refund-policy, and they apply if anything here differs." },
       { rows: [
-        ["Payment", "50% deposit to book and 50% when we finish. Pay by card through our secure Stripe checkout, or cash in person."],
-        ["Changing your date", "Cancel or move your visit at least 24 hours ahead and your deposit is refunded or moved to the new date. Inside 24 hours, or if we can't get in, we may keep the deposit to cover the crew's reserved time."],
+        ["Payment", pack ? "Packages are paid upfront by card through our secure Stripe checkout, or cash in person." : "50% deposit to book and 50% when we finish. Pay by card through our secure Stripe checkout, or cash in person."],
+        ["Changing your date", pack ? "Move a visit at least 24 hours ahead and nothing is charged. Inside 24 hours, or if we can't get in, we may keep 50% of that visit's price. Unused cleanings do not expire." : "Cancel or move your visit at least 24 hours ahead and your deposit is refunded or moved to the new date. Inside 24 hours, or if we can't get in, we may keep the deposit to cover the crew's reserved time."],
         ["Price changes", "If your home needs more time than planned, we agree on the new price with you before we start."],
         ["Your sign-off", "We take finish photos and walk through with you. If you're out, you approve by text or email."],
         ["If we missed something", "We correct it one time at no charge. If you weren't home or couldn't see it then, tell us within 48 hours. Signed-off cleanings are not refunded."],
@@ -134,12 +142,25 @@
       { p: "Nothing here takes away rights you have under Colorado or federal law." }
     ] });
 
+    out.push({ t: "Refer a Friend", b: [
+      { p: "Tell a friend about Lavender House Cleaning. When they book and pay for a cleaning or a package, your next cleaning gets free upgrades." },
+      { levels: R.levels },
+      { h: "Have a package? You get more" },
+      { p: "Clients with a cleaning package get an extra " + money(R.packageBonus) + " in free upgrades when a referral books and pays." },
+      { h: "Pick your upgrades" },
+      { rows: C.addons.map(function (a) { return [a.name + (a.note ? " (" + a.note + ")" : ""), money(a.price) + " value"]; }), right: true, tight: true },
+      { h: "How it works" },
+      { list: ["Your friend gives us your name when they book", "They book and pay, as a new client", "We confirm your upgrades, and you choose them before your next cleaning"] },
+      { p: "Want something bigger? Pay only the difference. Upgrades are extra cleaning, not cash or money off. Each level is earned once. Full details are at " + SITE + "/refer." }
+    ] });
+
     var t = d.tier;
     out.push({ t: "Services and Extras", b: [
       { h: t == null ? "Cleaning, starting at" : "Cleaning for your home (" + C.sizeTiers[t] + ")" },
-      { rows: Object.keys(C.serviceNames).map(function (k) { return [C.serviceNames[k], (t === 6 ? "from " : "") + money(C.rates[k][t == null ? 0 : t])]; }), right: true },
+      { rows: Object.keys(C.serviceNames).map(function (k) { return [C.serviceNames[k], (t === 6 ? "from " : "") + money(C.rates[k][t == null ? 0 : t])]; }), right: true, tight: true },
       { h: "Extras you can add" },
       { rows: C.addons.map(function (a) { return [a.name + (a.note ? " (" + a.note + ")" : ""), "+" + money(a.price)]; }), right: true, tight: true },
+      { h: "Packages" }, { rows: C.packageUpgrades.map(function (l) { return [l.cleanings + " or more cleanings, paid upfront", money(l.value) + " in free upgrades"]; }), right: true, tight: true },
       { h: "Organizing" }, { rows: [["Closets, kitchens, playrooms and offices", "$65 an hour, 2-hour minimum"]], right: true },
       { p: "Prices are current as of " + new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ". Book your next visit at " + SITE + " or call or text " + PHONE + "." }
     ] });
@@ -166,6 +187,7 @@
       if (b.price) return '<div class="pk-price"><span>' + esc(b.k) + "</span><b>" + esc(b.price) + "</b><p>" + esc(b.s) + "</p></div>";
       if (b.h) return "<h3>" + esc(b.h) + "</h3>";
       if (b.p) return "<p>" + esc(b.p) + "</p>";
+      if (b.levels) return '<ul class="ref-lv">' + b.levels.map(function (l) { return "<li><b>" + money(l.value) + "</b><span>" + l.friends + (l.friends > 1 ? " friends" : " friend") + "</span></li>"; }).join("") + "</ul>";
       if (b.list) return '<ul class="check-list">' + b.list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
       if (b.cols) return '<div class="pk-cols">' + b.cols.map(function (x) { return "<div><h3>" + esc(x.h) + "</h3><ul>" + x.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
       if (b.blank) return '<div class="pk-blank" aria-hidden="true">' + new Array(b.blank + 1).join("<i></i>") + "</div>";
@@ -202,7 +224,7 @@
     });
   }
   function pdf(d) {
-    return Promise.all([loadJsPdf(), loadImg(coverPic(d)[0], 1104, 700, "image/jpeg"), loadImg("brand/logo-760.webp", 460, 460, "image/png"), loadFont("light"), loadFont("regular"), loadFont("medium"), loadImg(ILLUS.about[0], 1008, 520, "image/jpeg"), loadImg(ILLUS.prep[0], 1008, 520, "image/jpeg")]).then(function (r) {
+    return Promise.all([loadJsPdf(), loadImg(coverPic(d)[0], 1104, 700, "image/jpeg"), loadImg("brand/logo-760.webp", 460, 460, "image/png"), loadFont("light"), loadFont("regular"), loadFont("medium"), loadImg(ILLUS.about[0], 1008, 520, "image/jpeg"), loadImg(ILLUS.prep[0], 1008, 520, "image/jpeg"), loadImg("assets/opal-panel.jpg", 1008, 192, "image/jpeg")]).then(function (r) {
       var doc = new r[0]({ unit: "pt", format: "letter", compress: true }), W = 612, H = 792, M = 54, y = 0, title = "";
       var INK = [74, 66, 96], BODY = [94, 87, 116], LAV = [132, 80, 176], SOFT = [245, 238, 251], LINE = [205, 191, 224];
       ["light", "regular", "medium"].forEach(function (n, i) { doc.addFileToVFS(n + ".ttf", r[3 + i]); doc.addFont(n + ".ttf", "J" + n, "normal"); });
@@ -234,9 +256,10 @@
         newPage(g.t);
         g.b.forEach(function (b, bi) {
           if (b.price) { doc.setFillColor.apply(doc, INK); doc.rect(M, y - 8, W - 2 * M, 92, "F"); f("regular", 11.5, [255, 255, 255]); put(b.k, M + 20, y + 14); f("light", 32, [255, 255, 255]); put(b.price, M + 20, y + 47); f("regular", 11, [255, 255, 255]); put(b.s, M + 20, y + 69); y += 112; }
+          else if (b.levels) { var bw = (W - 2 * M) / b.levels.length; doc.setFillColor(243, 236, 249); doc.rect(M, y - 4, W - 2 * M, 96, "F"); if (r[8]) doc.addImage(r[8], "JPEG", M, y - 4, W - 2 * M, 96); b.levels.forEach(function (l, i) { f("light", 38, [122, 69, 166]); put(money(l.value), M + 22 + i * bw, y + 42); f("medium", 13); put(l.friends + (l.friends > 1 ? " friends" : " friend"), M + 22 + i * bw, y + 66); }); y += 116; }
           else if (b.h) { room(64); y += bi ? 12 : 0; f("medium", 14); put(b.h, M, y); y += 9; if (!(g.b[bi + 1] || {}).rows) y += 11; }
-          else if (b.p) { f("regular", 11.5, BODY); wrap(b.p, W - 2 * M).forEach(function (l) { room(16); put(l, M, y); y += 16; }); y += 8; }
-          else if (b.list) { b.list.forEach(function (t) { f("regular", 11.5); var L = wrap(t, W - 2 * M - 20); room(L.length * 16 + 4); diamond(M + 5, y - 4, 4); L.forEach(function (l) { put(l, M + 20, y); y += 16; }); y += 4; }); y += 4; }
+          else if (b.p) { f("regular", 11.5, BODY); var PL = wrap(b.p, W - 2 * M); room(PL.length * 16); f("regular", 11.5, BODY); PL.forEach(function (l) { put(l, M, y); y += 16; }); y += 8; }
+          else if (b.list) { b.list.forEach(function (t) { f("regular", 11.5); var L = wrap(t, W - 2 * M - 20); room(L.length * 16 + 4); f("regular", 11.5); diamond(M + 5, y - 4, 4); L.forEach(function (l) { put(l, M + 20, y); y += 16; }); y += 4; }); y += 4; }
           else if (b.cols) {
             var cw = (W - 2 * M - 28) / 2;
             for (var i = 0; i < b.cols.length; i += 2) {
@@ -256,9 +279,9 @@
               var A, B, D, lw = b.right ? 300 : b.three ? 150 : b.stack ? 142 : 130, gap = 14, h;
               f("medium", 11.5); A = wrap(q[0], lw); f("regular", 11.5);
               if (b.three) { D = wrap(q[2], 110); B = wrap(q[1], W - 2 * M - lw - 110 - 2 * gap); } else B = wrap(q[1], W - 2 * M - lw - gap);
-              h = Math.max(A.length, B.length, D ? D.length : 0) * 15 + (b.tight ? 5 : 9); room(h + 4);
+              h = Math.max(A.length, B.length, D ? D.length : 0) * 15 + (b.tight ? 3 : 9); room(h + 4);
               if (top) { rule(y, INK, 1.2); top = false; }
-              var yy = y + (b.tight ? 14 : 16);
+              var yy = y + (b.tight ? 13 : 16);
               f(b.right ? "regular" : "medium", 11.5); A.forEach(function (l, i) { put(l, M, yy + i * 15); });
               f(b.right ? "medium" : "regular", 11.5, b.right ? INK : BODY); B.forEach(function (l, i) { b.right ? put(l, W - M, yy + i * 15, { align: "right" }) : put(l, M + lw + gap, yy + i * 15); });
               if (D) { f("medium", 11.5); D.forEach(function (l, i) { put(l, W - M, yy + i * 15, { align: "right" }); }); }
@@ -283,13 +306,16 @@
 
   /* ---------- Turn a saved booking into packet details ---------- */
   function fromBooking(b, all) {
-    var n = b.notes || "", m = /Requested open slot: \w+ (\d{4}-\d{2}-\d{2}) · \w+ \(([^)]+)\)/.exec(n), p = /Preferred date: (\d{4}-\d{2}-\d{2})/.exec(n), own = /\nNotes: ([\s\S]*?)(?=\nSMS opt-in|\nSource|$)/.exec(n), fr = /Frequency: ([^\n]+)/.exec(n), pe = /Pets: (Yes|No)/.exec(n), sz = /Size: ((?:Studio|\d\+? bed)(?:, \d\+? bath)?)/.exec(n), LABEL = { PENDING: "Requested, not yet confirmed", CONFIRMED: "Confirmed", COMPLETED: "Finished" };
+    var n = b.notes || "", m = /Requested open slot: \w+ (\d{4}-\d{2}-\d{2}) · \w+ \(([^)]+)\)/.exec(n), p = /Preferred date: (\d{4}-\d{2}-\d{2})/.exec(n), own = /\nNotes: ([\s\S]*?)(?=\nSMS opt-in|\nReferred by|\nSource|$)/.exec(n), fr = /Frequency: ([^\n]+)/.exec(n), pe = /Pets: (Yes|No)/.exec(n), sz = /Size: ((?:Studio|\d\+? bed)(?:, \d\+? bath)?)/.exec(n), LABEL = { PENDING: "Requested, not yet confirmed", CONFIRMED: "Confirmed", COMPLETED: "Finished" };
     var ds = function (x) { var a = /Requested open slot: \w+ (\d{4}-\d{2}-\d{2})/.exec(x.notes || "") || /Preferred date: (\d{4}-\d{2}-\d{2})/.exec(x.notes || ""); var q = new Date(a ? a[1] + "T12:00:00" : x.createdAt); return (a ? "" : "Booked ") + q.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+    var inc = /\nIncludes: ([^\n]+)/.exec(n), earned = /Free upgrades earned: \$(\d+)/.exec(n), visits = [];
+    if (inc) inc[1].split(", ").forEach(function (x) { var q = /^(\d+) \u00d7 (.+)$/.exec(x); for (var i = 0; q && i < Math.min(+q[1], 30); i++) visits.push(q[2]); });
     return {
-      name: b.name, key: serviceKey(b.service), service: b.service, size: b.homeSize, tier: tierOf(b.homeSize), rooms: sz ? sz[1] : "",
+      visits: visits, credit: earned ? +earned[1] : 0,
+      name: b.name, key: serviceKey(b.service), service: (b.service || "").replace(/^Package: /, ""), size: b.homeSize, tier: tierOf(b.homeSize), rooms: sz ? sz[1] : "",
       total: b.totalPrice || null, settled: b.status === "CONFIRMED" || b.status === "COMPLETED", date: m ? m[1] : p ? p[1] : "", time: m ? m[2] : "", area: (b.area || "").replace(/ \((nearby|coming-soon) area\)/, ""),
       addons: b.addons && b.addons !== "None" ? b.addons : "", freq: fr && fr[1] !== "—" ? fr[1] : "", recurring: !!(fr && /week/i.test(fr[1])), pets: pe ? pe[1] : "", notes: own ? own[1].trim() : "", status: LABEL[b.status] || "",
-      history: (all || [b]).filter(function (x) { return x.status !== "CANCELLED"; }).map(function (x) { return { service: serviceName(serviceKey(x.service), x.service), addons: x.addons && x.addons !== "None" ? x.addons : "", when: ds(x), done: x.status === "COMPLETED", status: x.status === "CONFIRMED" ? "confirmed" : "requested" }; })
+      history: (all || [b]).filter(function (x) { return x.status !== "CANCELLED"; }).map(function (x) { return { service: serviceName(serviceKey(x.service), (x.service || "").replace(/^Package: /, "")), addons: x.addons && x.addons !== "None" ? x.addons : "", when: ds(x), done: x.status === "COMPLETED", status: x.status === "CONFIRMED" ? "confirmed" : "requested" }; })
     };
   }
   window.LH_PACKET = {

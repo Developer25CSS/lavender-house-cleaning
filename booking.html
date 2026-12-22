@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://lavenderhousecleaning.company/booking">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222f">
+<link rel="stylesheet" href="look.css?v=20261222k">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -189,6 +189,8 @@
       <div class="more">
         <button type="button" class="more-btn" aria-expanded="false" aria-controls="moreList">More</button>
         <div class="more-list" id="moreList">
+          <a href="packages.html">Packages</a>
+          <a href="refer.html">Refer a Friend</a>
           <a href="packet.html">Your Cleaning Packet</a>
           <a href="organizing.html">Home Organizing</a>
           <a href="about.html">About Us</a>
@@ -257,7 +259,7 @@
     <div class="sec-head center">
       <span class="eyebrow" data-reveal>Or Request a Quote</span>
       <h2>Tell Us About Your Home</h2>
-      <p class="lede">Fill this out and it opens in your email app, ready to send. We'll reply with your exact flat rate.</p>
+      <p class="lede">Fill this out and send it to us. We'll reply with your exact flat rate.</p>
     </div>
 
     <form class="form-card" data-reveal="scale" id="quoteForm">
@@ -339,6 +341,11 @@
         <textarea id="notes" name="notes" rows="4" placeholder="Pets, access instructions, problem areas, timing…"></textarea>
       </div>
 
+      <div class="field">
+        <label for="ref">Did a client refer you? <span style="font-weight:400;">(optional)</span></label>
+        <input type="text" id="ref" name="ref" maxlength="80" placeholder="Their name, so we can thank them">
+      </div>
+
       <div class="center" style="margin-top:24px;">
         <button class="btn btn-primary btn-lg" type="submit">Send My Request</button>
         <p class="note">Prefer to skip the form? Call or text <a href="tel:14425880028" style="color:var(--lav-700);font-weight:700;">442.588.0028</a> for an instant answer.</p><p class="note consent-note" style="margin-top:14px;">By submitting you agree we may contact you by phone, text or email about this request. Message and data rates may apply. Reply STOP to opt out. We use these details only to quote and schedule your cleaning. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
@@ -391,6 +398,13 @@
   </div>
 </section>
 
+<!-- Referral band: same on every page that has it. Levels are set in assets/features-config.js (referral) -->
+<section class="ref-band" aria-label="Refer a friend">
+  <div class="wrap">
+    <div><h2>Refer a friend. We'll clean more for you.</h2><p>When they book and pay, you choose free upgrades for your next cleaning.</p><a class="ref-link" href="refer.html">See how it works</a></div>
+    <ul><li><b>$25</b><span>1 friend</span></li><li><b>$50</b><span>2 friends</span></li><li><b>$100</b><span>3 friends</span></li></ul>
+  </div>
+</section>
 <section class="cta-band">
   <div class="wrap">
     <h2>Need It Cleaned Today?</h2>
@@ -421,6 +435,8 @@
           <li><a href="services.html">Move In / Move Out</a></li>
           <li><a href="services.html">AirBnB &amp; Vacation Rentals</a></li>
           <li><a href="organizing.html">Home Organizing</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="refer.html">Refer a Friend</a></li>
           <li><a href="packet.html">Your Cleaning Packet</a></li>
         </ul>
       </div>
@@ -474,10 +490,10 @@
 </div>
 
 <script src="site.js?v=20261222c"></script>
-<script src="assets/chat-widget.js?v=20261222f"></script>
+<script src="assets/chat-widget.js?v=20261222g"></script>
 <script src="assets/api.js?v=20261205"></script>
-<script src="assets/features-config.js?v=20261222b"></script>
-<script src="assets/packet.js?v=20261222a"></script>
+<script src="assets/features-config.js?v=20261222c"></script>
+<script src="assets/packet.js?v=20261222b"></script>
 <script>
 (function () {
   var f = document.getElementById('quoteForm');
@@ -496,7 +512,7 @@
       'Area: ' + f.area.value + '\n' +
       'Preferred Date: ' + (f.date.value || 'Flexible') + '\n' +
       'Add-Ons: ' + (f.addons.value || 'None') + '\n' +
-      'Notes: ' + (f.notes.value || 'None');
+      'Notes: ' + (f.notes.value || 'None') + (f.ref.value.trim() ? '\nReferred by: ' + f.ref.value.trim() : '');
   }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
@@ -543,7 +559,7 @@
         service: f.service.value,
         area: f.area.value,
         addons: f.addons.value,
-        notes: (f.notes.value || '') + (f.date.value ? '\nPreferred date: ' + f.date.value : '')
+        notes: (f.notes.value || '') + (f.date.value ? '\nPreferred date: ' + f.date.value : '') + (f.ref.value.trim() ? '\nReferred by: ' + f.ref.value.trim() : '')
       })
     }).then(function (booking) {
       if (window.LH_PACKET) {

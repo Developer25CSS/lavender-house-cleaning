@@ -309,6 +309,7 @@
     var notes = summaryText() +
       ($("estDate").value ? "\nPreferred date: " + $("estDate").value : "") +
       ($("estNotes").value.trim() ? "\nNotes: " + $("estNotes").value.trim() : "") +
+      ($("estRef").value.trim() ? "\nReferred by: " + $("estRef").value.trim() : "") +
       "\nSMS opt-in: " + ($("estConsent").checked ? "Yes" : "No") + "\nSource: Instant Estimate";
     var o = lastCalc || {};
     post({
@@ -515,7 +516,7 @@
     var s = picked, w = s && C.windows[s.window], btn = $("slSubmit");
     var organizing = $("slService").value === "Home Organizing"; // hourly, so no cleaning estimate goes with it
     var what = s ? "Requested open slot: " + DAYS[s.date.getDay()] + " " + s.key + " · " + w.label + " (" + w.time + ") · " + s.area + (s.discount ? " · Crew nearby, " + Math.round(s.discount * 100) + "% off" : "") : "WAITLIST — text when a slot opens";
-    var notes = what + "\nAddress: " + ($("slAddr").value.trim() || "—") + "\nSMS opt-in: " + ($("slConsent").checked ? "Yes" : "No") +
+    var notes = what + "\nAddress: " + ($("slAddr").value.trim() || "—") + ($("slRef").value.trim() ? "\nReferred by: " + $("slRef").value.trim() : "") + "\nSMS opt-in: " + ($("slConsent").checked ? "Yes" : "No") +
       (lastCalc && (lastCalc.ready || lastCalc.custom) && !organizing ? "\n\n" + (saved ? saved.text : summaryText()) : "") + "\nSource: Open Slots";
     btn.disabled = true; btn.textContent = "Sending…";
     post({

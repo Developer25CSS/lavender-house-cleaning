@@ -57,6 +57,21 @@ window.LH_CONFIG = {
     { id: "garage",  name: "Garage or patio sweep",   price: 35 }
   ],
 
+  /* ---------- Cleaning packages (packages.html) ----------
+     Starter packages. Customers can swap and change every one.
+     The numbers are how many of each cleaning; prices come from "rates" above. */
+  packages: [
+    { id: "fresh",   name: "Fresh Start",       note: "Reset your home, then keep it up",        items: { deep: 1, standard: 2 } },
+    { id: "season",  name: "Six-Visit Package", note: "One deep clean and steady upkeep",        items: { deep: 1, standard: 5 } },
+    { id: "year",    name: "Full Year",         note: "A clean home every month",                items: { deep: 2, standard: 10 } },
+    { id: "moving",  name: "Moving Package",    note: "Leave one home clean and settle into the next", items: { move: 2, standard: 1 } },
+    { id: "host",    name: "Host Package",      note: "Guest-ready turnovers with a deep clean", items: { airbnb: 5, deep: 1 } }
+  ],
+  /* Free upgrades by number of cleanings bought together, paid upfront. Never money off. */
+  packageUpgrades: [ { cleanings: 3, value: 25 }, { cleanings: 6, value: 50 }, { cleanings: 12, value: 100 } ],
+  /* Referral program: free upgrades by number of friends who book and pay. packageBonus is added for clients who have a package. */
+  referral: { levels: [ { friends: 1, value: 25 }, { friends: 2, value: 50 }, { friends: 3, value: 100 } ], packageBonus: 35 },
+
   /* ---------- Open Cleaning Slots ----------
      Time windows shown as calendar rows. */
   windows: {

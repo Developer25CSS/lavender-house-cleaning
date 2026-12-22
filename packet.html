@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://lavenderhousecleaning.company/packet">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222f">
+<link rel="stylesheet" href="look.css?v=20261222k">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -188,6 +188,8 @@
       <div class="more">
         <button type="button" class="more-btn" aria-expanded="false" aria-controls="moreList">More</button>
         <div class="more-list" id="moreList">
+          <a href="packages.html">Packages</a>
+          <a href="refer.html">Refer a Friend</a>
           <a href="packet.html" class="active" aria-current="page">Your Cleaning Packet</a>
           <a href="organizing.html">Home Organizing</a>
           <a href="about.html">About Us</a>
@@ -229,11 +231,19 @@
       <button type="button" class="btn btn-primary" id="pkPdf">Download My Packet (PDF)</button>
       <button type="button" class="btn btn-ghost" id="pkPrint">Print</button>
     </div>
+    <p class="note" id="pkEdit" hidden>This packet is for your cleaning package. <a href="packages.html">Change my package</a>.</p>
     <p class="note" id="pkMsg" aria-live="polite"></p>
     <p class="note" id="pkNote">What you type here stays in your browser and only fills in this packet. <a href="privacy.html">Privacy Policy</a>. Have an account? <a href="login.html">Log in</a> and open a packet for each cleaning, with your past visits listed.</p>
   </div>
 </section>
 <div class="wrap pk-wrap" id="packet"></div>
+<!-- Referral band: same on every page that has it. Levels are set in assets/features-config.js (referral) -->
+<section class="ref-band" aria-label="Refer a friend">
+  <div class="wrap">
+    <div><h2>Refer a friend. We'll clean more for you.</h2><p>When they book and pay, you choose free upgrades for your next cleaning.</p><a class="ref-link" href="refer.html">See how it works</a></div>
+    <ul><li><b>$25</b><span>1 friend</span></li><li><b>$50</b><span>2 friends</span></li><li><b>$100</b><span>3 friends</span></li></ul>
+  </div>
+</section>
 <noscript><div class="wrap"><p>Please turn on JavaScript to see your packet, or call or text 442.588.0028.</p></div></noscript>
 </main>
 
@@ -254,6 +264,8 @@
           <li><a href="services.html">Move In / Move Out</a></li>
           <li><a href="services.html">AirBnB &amp; Vacation Rentals</a></li>
           <li><a href="organizing.html">Home Organizing</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="refer.html">Refer a Friend</a></li>
           <li><a href="packet.html">Your Cleaning Packet</a></li>
         </ul>
       </div>
@@ -307,10 +319,10 @@
 </div>
 
 <script src="site.js?v=20261222c"></script>
-<script src="assets/chat-widget.js?v=20261222f"></script>
+<script src="assets/chat-widget.js?v=20261222g"></script>
 <script src="assets/api.js?v=20261205"></script>
-<script src="assets/features-config.js?v=20261222b"></script>
-<script src="assets/packet.js?v=20261222a"></script>
+<script src="assets/features-config.js?v=20261222c"></script>
+<script src="assets/packet.js?v=20261222b"></script>
 <script>
 (function () {
   var P = window.LH_PACKET, C = window.LH_CONFIG, $ = function (i) { return document.getElementById(i); };
@@ -321,7 +333,7 @@
   $('pkSvc').appendChild(opt('organizing', 'Home Organizing'));
   $('pkSize').appendChild(opt('', 'Choose a size'));
   C.sizeTiers.forEach(function (t, i) { $('pkSize').appendChild(opt(i, t)); });
-  function fill() { $('pkName').value = d.name || ''; $('pkSvc').value = d.key in C.serviceNames || d.key === 'organizing' ? d.key : ''; $('pkSize').value = d.tier == null ? '' : d.tier; $('pkDate').value = d.date || ''; }
+  function fill() { var pk = d.key === 'package'; $('pkSvc').parentNode.hidden = $('pkSize').parentNode.hidden = pk; $('pkEdit').hidden = !pk || !!all.length; $('pkName').value = d.name || ''; $('pkSvc').value = d.key in C.serviceNames || d.key === 'organizing' ? d.key : ''; $('pkSize').value = d.tier == null ? '' : d.tier; $('pkDate').value = d.date || ''; }
   function draw() { $('packet').innerHTML = P.html(d); }
   // A new service or size gets a new price from the rate table.
   function reprice() {

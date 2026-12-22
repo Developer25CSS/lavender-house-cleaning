@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="stylesheet" href="assets/features.css?v=20261221a">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222f">
+<link rel="stylesheet" href="look.css?v=20261222k">
 <script>document.documentElement.className+=" js";if(location.hash==="#estimate")location.replace("estimate.html");if(location.hash==="#openings")location.replace("openings.html");</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -189,6 +189,8 @@
       <div class="more">
         <button type="button" class="more-btn" aria-expanded="false" aria-controls="moreList">More</button>
         <div class="more-list" id="moreList">
+          <a href="packages.html">Packages</a>
+          <a href="refer.html">Refer a Friend</a>
           <a href="packet.html">Your Cleaning Packet</a>
           <a href="organizing.html">Home Organizing</a>
           <a href="about.html">About Us</a>
@@ -295,11 +297,19 @@
 </section>
 
 <!-- ================= EXPLORE ================= -->
+<!-- Referral band: same on every page that has it. Levels are set in assets/features-config.js (referral) -->
+<section class="ref-band" aria-label="Refer a friend">
+  <div class="wrap">
+    <div><h2>Refer a friend. We'll clean more for you.</h2><p>When they book and pay, you choose free upgrades for your next cleaning.</p><a class="ref-link" href="refer.html">See how it works</a></div>
+    <ul><li><b>$25</b><span>1 friend</span></li><li><b>$50</b><span>2 friends</span></li><li><b>$100</b><span>3 friends</span></li></ul>
+  </div>
+</section>
 <section class="bg-gold" style="border-top:var(--rule);border-bottom:var(--rule);">
   <div class="wrap">
     <div class="sec-head"><h2>Where Would You Like to Go?</h2></div>
     <div class="schedule">
       <a href="services.html"><b>Services &amp; Pricing</b><p>What each clean includes, and flat rates by home size.</p><span class="amt">from $195</span></a>
+      <a href="packages.html"><b>Packages</b><p>Buy cleanings together and choose free upgrades. Swap any time.</p><span class="amt">up to $100</span></a>
       <a href="organizing.html"><b>Home Organizing</b><p>Closets, kitchens, playrooms and offices, sorted and set up.</p><span class="amt">$65/hour</span></a>
       <a href="openings.html"><b>Open Times</b><p>Pick the day and time that suits you.</p><span class="amt">7 days</span></a>
       <a href="gallery.html"><b>Before &amp; After</b><p>Drag through twelve rooms and the details others skip.</p><span class="amt">12 rooms</span></a>
@@ -370,6 +380,8 @@
           <li><a href="services.html">Move In / Move Out</a></li>
           <li><a href="services.html">AirBnB &amp; Vacation Rentals</a></li>
           <li><a href="organizing.html">Home Organizing</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="refer.html">Refer a Friend</a></li>
           <li><a href="packet.html">Your Cleaning Packet</a></li>
         </ul>
       </div>
@@ -424,9 +436,9 @@
 </div>
 
 <script src="site.js?v=20261222c"></script>
-<script src="assets/chat-widget.js?v=20261222f"></script>
+<script src="assets/chat-widget.js?v=20261222g"></script>
 <script src="assets/api.js?v=20261205"></script>
-<script src="assets/features-config.js?v=20261222b"></script>
+<script src="assets/features-config.js?v=20261222c"></script>
 <script src="assets/floorplan.js?v=20261222b"></script>
 </body>
 </html>
