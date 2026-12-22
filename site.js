@@ -240,7 +240,7 @@
       paint();
 
       // nudge animation the first time it scrolls into view
-      if (!reduced && 'IntersectionObserver' in window) {
+      if (!reduced && !ba.hasAttribute('data-clean') && 'IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (en) {
           if (!en[0].isIntersecting) return;
           io.disconnect();
@@ -431,6 +431,38 @@
     });
   }
 
+  /* ---------- Homepage room picture: clean first, then before/after per room ---------- */
+  function initShow() {
+    var ba = document.getElementById('showRoom');
+    if (!ba) return;
+    var range = ba.querySelector('input'), tip = document.getElementById('showTip');
+    var btns = [].slice.call(document.querySelectorAll('.show-thumbs button'));
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        var f = 'photos/' + b.dataset.room;
+        ba.querySelector('.before-layer').src = f + '-before.jpg';
+        ba.querySelector('.before-layer').alt = 'Illustration: ' + b.dataset.name + ' before cleaning';
+        ba.querySelector('.after-layer').src = f + '-after.jpg';
+        ba.querySelector('.after-layer').alt = 'Illustration: ' + b.dataset.name + ' after cleaning';
+        ba.classList.remove('is-clean');
+        range.setAttribute('aria-label', 'Compare the ' + b.dataset.name + ' before and after');
+        range.value = 50; range.dispatchEvent(new Event('input'));
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        tip.textContent = b.textContent.trim() + ': drag the diamond to compare.';
+        var top = ba.getBoundingClientRect().top;
+        if (top < 60) window.scrollTo({ top: window.pageYOffset + top - 80, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    });
+  }
+
+  /* ---------- Big corner logo shrinks once you scroll ---------- */
+  function initLogo() {
+    function set() { document.body.classList.toggle('scrolled', window.pageYOffset > 90); }
+    window.addEventListener('scroll', set, { passive: true }); set();
+  }
+  initLogo();
+
   /* ---------- Header shadow on scroll ---------- */
   function initHeader() {
     var h = document.querySelector('.site-header');
@@ -546,6 +578,7 @@
       initCounters();
       initPetals();
       initBA();
+      initShow();
       initRails();
       initLightbox();
       initTilt();
