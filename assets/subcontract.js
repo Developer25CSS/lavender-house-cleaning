@@ -90,7 +90,7 @@ var LH_PARTNERS = {
       "Phone: " + $("sPhone").value.trim(), "Email: " + $("sEmail").value.trim(), "Town: " + $("sTown").value,
       "Crew size: " + $("sCrew").value, "Years cleaning: " + $("sYears").value, "Insurance: " + $("sIns").value,
       "Work they can take: " + svc, "Plan: " + ($("sPlan").value || "Not sure yet"), "", "Notes: " + ($("sMsg").value.trim() || "—"),
-      "", "Agreed: independent 1099 contract work."
+      "", "Agreed: independent 1099 contract work. Has read the Contractor Standards."
     ].join("\n");
     var subject = "Partner application: " + $("sType").value + " - " + $("sName").value.trim();
     var mail = "mailto:" + P.partnerEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);

@@ -62,6 +62,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Nothing is free: no free plans, "free to join", $0 tiers or free trials. All services and partner plans are paid.
 - Positive language only: never tell visitors what they can't or won't do (e.g. no "contracts you can't get alone").
 - Partner page (`subcontract.html`): 1099 subcontracting only, 50/50 split. No merging, acquisitions, selling client lists or running locations.
+- 1099 contractor rules live in the Contractor Standards section of `subcontract.html` and must match the signed agreement. Set results and product specs, never methods, hours, exclusivity, hourly pay or constant location tracking (Colorado 8-70-115). No client non-solicit clause.
 - Open slots: the whole schedule is open, every window, every day (owner, Dec 21, 2026). Add booked times to `taken` in `features-config.js`. No clients or hires yet.
 - Phone 442.588.0028 is a VoIP number being replaced. When the new number arrives, swap it everywhere (tel:, sms:, display text, chat widget, structured data, API email templates).
 - Email: info@ (bookings) and newhire@ (hiring). Domain email is not set up yet; plan is Cloudflare Email Routing (receive) + Cloudflare Email Sending (send).
