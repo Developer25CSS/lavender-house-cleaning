@@ -456,14 +456,26 @@
       }
       return '<div data-reveal="scale" data-delay="' + (i*90) + '">' +
         '<div class="ba">' +
-          '<img src="photos/' + esc(p.before) + '" alt="' + t + ' before cleaning" loading="lazy">' +
-          '<img class="after-layer" src="photos/' + esc(p.after) + '" alt="' + t + ' after cleaning" loading="lazy">' +
+          '<img src="photos/' + esc(p.before) + '" alt="' + (p.illustration ? 'Illustration: ' : '') + t + ' before cleaning" loading="lazy">' +
+          '<img class="after-layer" src="photos/' + esc(p.after) + '" alt="' + (p.illustration ? 'Illustration: ' : '') + t + ' after cleaning" loading="lazy">' +
           '<span class="tag tag-before">Before</span><span class="tag tag-after">After</span>' +
           '<div class="ba-handle"><div class="ba-knob">&#8646;</div></div>' +
           '<input type="range" min="0" max="100" value="50" aria-label="Compare before and after ' + t + '">' +
         '</div>' +
         '<p class="ba-caption">' + t + '</p><p class="ba-hint">' + c + '</p></div>';
     }).join('');
+    // Show the first four; a button reveals the rest.
+    var more = document.getElementById('baMore'), rest = [].slice.call(host.children, 4);
+    if (more && rest.length) {
+      rest.forEach(function (el) { el.hidden = true; });
+      more.hidden = false;
+      more.textContent = 'Show ' + rest.length + ' More Homes';
+      more.addEventListener('click', function () {
+        rest.forEach(function (el) { el.hidden = false; el.style.opacity = '1'; el.style.transform = 'none'; el.style.clipPath = 'none'; });
+        more.hidden = true;
+        var r = rest[0].querySelector('input'); if (r) r.focus();
+      });
+    }
   }
 
   function buildCards(list, host, cls) {
@@ -471,7 +483,7 @@
     host.innerHTML = list.map(function (p) {
       var t = esc(p.title), c = esc(p.caption);
       return '<figure class="' + cls + '" data-lightbox data-title="' + t + '" data-sub="' + c + '">' +
-        '<img src="photos/' + esc(p.file) + '" alt="' + t + '" loading="lazy">' +
+        '<img src="photos/' + esc(p.file) + '" alt="' + (esc(p.alt) || t) + '" loading="lazy">' +
         '<span class="zoom">&#10530;</span>' +
         '<figcaption' + (cls === 'rail-item' ? ' class="cap"' : '') + '><b>' + t + '</b><span>' + c + '</span></figcaption>' +
       '</figure>';

@@ -19,6 +19,14 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Keep `<meta name="googlebot" content="noindex, nofollow">` on every page (add it to new pages) and the googlebot rules in `_headers` and `robots.txt`.
 - Do not mention Google Pay on the site.
 
+## Launch checklist (owner's permanent rule, Dec 2026)
+- Every page and form follows this: privacy policy, terms and cookie notice match what the site really collects; every form says what the data is for and links the privacy policy; alt text, contrast, labels, keyboard and screen reader access work; images and fonts are ones we have rights to; claims can be backed up; refund and contact details are easy to find.
+- The owner confirmed the three homepage reviews are real (Dec 21, 2026). "Top-rated", "most booked" and "homes we've cleaned" stay off until she has proof.
+- The before/after rooms are generated illustrations (12 homes, no people). Keep the "illustrations, not customer homes" note until real job photos replace them.
+- If a form, cookie or outside service changes, update `privacy.html` (and `commercial/privacy.html`) in the same change.
+- Refunds: 50/50 payment, finish photos and customer sign-off before the crew leaves, one correction per cleaning (48 hours if not home), no refund on signed-off work. No fee for hiring our cleaners.
+- AI interviews: applicants are told first and can ask for a person.
+
 ## Commercial & government section (owner's rule, Dec 2026)
 - `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`) and Government Contracting (`government.html`).
 - The capability statement is NOT public (owner's rule). Visitors request it with the form at `government.html#request`; the owner emails the PDF herself. Never put the PDF or a statement page on the site; the old URL redirects to the form.
@@ -48,7 +56,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Bonded and insured.
 - Deposit is 50% of the estimate; the rest is due after the cleaning. Customers pay through a Stripe Payment Link where they enter the amount.
 - Home prices are set by square footage (7 tiers, 4,000+ is estate "from" pricing). The `services.html` table, `payment.html` table and `PRICES`, and `features-config.js` rates must all match.
-- Cleaners are 1099 contractors ($25/hr with company supplies, $30/hr with their own).
+- Cleaners are hired both ways: direct hire (Careers page) and 1099 (Subcontract page). Keep the two separate ($25/hr with company supplies, $30/hr with their own).
 - Nothing is free: no free plans, "free to join", $0 tiers or free trials. All services and partner plans are paid.
 - Positive language only: never tell visitors what they can't or won't do (e.g. no "contracts you can't get alone").
 - Partner page (`subcontract.html`): 1099 subcontracting only, 50/50 split. No merging, acquisitions, selling client lists or running locations.

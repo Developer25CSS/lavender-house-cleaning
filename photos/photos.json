@@ -5,9 +5,88 @@
   },
   "beforeAfter": [
     {
-      "composite": "living-room-pair.jpg",
-      "title": "Living Room",
-      "caption": "Toys and clutter cleared, floors vacuumed and mopped"
+      "before": "mountain-kitchen-before.jpg",
+      "after": "mountain-kitchen-after.jpg",
+      "title": "Mountain Kitchen",
+      "caption": "Island cleared, counters and floors cleaned",
+      "illustration": true
+    },
+    {
+      "before": "cream-kitchen-before.jpg",
+      "after": "cream-kitchen-after.jpg",
+      "title": "Family Kitchen",
+      "caption": "Stovetop degreased, dishes done, floors mopped",
+      "illustration": true
+    },
+    {
+      "before": "primary-bath-before.jpg",
+      "after": "primary-bath-after.jpg",
+      "title": "Primary Bath",
+      "caption": "Glass, tub and vanity detailed",
+      "illustration": true
+    },
+    {
+      "before": "penthouse-living-before.jpg",
+      "after": "penthouse-living-after.jpg",
+      "title": "Penthouse Living Room",
+      "caption": "Tidied, dusted and vacuumed",
+      "illustration": true
+    },
+    {
+      "before": "penthouse-bedroom-before.jpg",
+      "after": "penthouse-bedroom-after.jpg",
+      "title": "Penthouse Bedroom",
+      "caption": "Bed made, clothes put away, floors vacuumed",
+      "illustration": true
+    },
+    {
+      "before": "eclectic-living-before.jpg",
+      "after": "eclectic-living-after.jpg",
+      "title": "Eclectic Living Room",
+      "caption": "Shelves organized, surfaces dusted",
+      "illustration": true
+    },
+    {
+      "before": "eclectic-loft-before.jpg",
+      "after": "eclectic-loft-after.jpg",
+      "title": "Eclectic Loft",
+      "caption": "Table cleared, shelves put in order",
+      "illustration": true
+    },
+    {
+      "before": "classic-living-before.jpg",
+      "after": "classic-living-after.jpg",
+      "title": "Classic American Living Room",
+      "caption": "Cushions reset, rug vacuumed",
+      "illustration": true
+    },
+    {
+      "before": "classic-dining-before.jpg",
+      "after": "classic-dining-after.jpg",
+      "title": "Classic American Dining Room",
+      "caption": "Table cleared and polished, entry tidied",
+      "illustration": true
+    },
+    {
+      "before": "modern-kitchen-before.jpg",
+      "after": "modern-kitchen-after.jpg",
+      "title": "Ultra-Modern Kitchen",
+      "caption": "Island wiped down, floors cleaned",
+      "illustration": true
+    },
+    {
+      "before": "walk-in-closet-before.jpg",
+      "after": "walk-in-closet-after.jpg",
+      "title": "Walk-In Closet",
+      "caption": "Clothes hung, shoes and shelves organized",
+      "illustration": true
+    },
+    {
+      "before": "nursery-before.jpg",
+      "after": "nursery-after.jpg",
+      "title": "Nursery",
+      "caption": "Toys put away, rug vacuumed",
+      "illustration": true
     }
   ],
   "details": [
@@ -29,9 +108,10 @@
   ],
   "gallery": [
     {
-      "file": "kitchens.jpg",
+      "file": "cream-kitchen-after.jpg",
       "title": "Kitchens",
-      "caption": "Degreased, polished, floors mopped"
+      "caption": "Degreased, polished, floors mopped",
+      "alt": "Clean cream kitchen with quartz counters and a small wooden table"
     },
     {
       "file": "islands-and-counters.jpg",
@@ -39,14 +119,16 @@
       "caption": "Stone sealed clean and streak-free"
     },
     {
-      "file": "luxury-kitchens.jpg",
+      "file": "mountain-kitchen-after.jpg",
       "title": "Luxury Kitchens",
-      "caption": "Fine finishes treated with care"
+      "caption": "Fine finishes treated with care",
+      "alt": "Clean high-end kitchen with a green island and stone counters"
     },
     {
-      "file": "master-baths.jpg",
+      "file": "primary-bath-after.jpg",
       "title": "Master Baths",
-      "caption": "Tubs, glass and tile detailed"
+      "caption": "Tubs, glass and tile detailed",
+      "alt": "Clean master bathroom with a white tub and glass shower"
     },
     {
       "file": "showers.jpg",
@@ -64,9 +146,10 @@
       "caption": "Floors mopped, surfaces dusted"
     },
     {
-      "file": "nurseries-and-kids-rooms.jpg",
+      "file": "nursery-after.jpg",
       "title": "Nurseries & Kids' Rooms",
-      "caption": "Safe products, spotless finish"
+      "caption": "Safe products, spotless finish",
+      "alt": "Tidy nursery with a white crib and armchair"
     },
     {
       "file": "inside-refrigerators.jpg",

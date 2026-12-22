@@ -469,10 +469,10 @@
         var idx = from + i * WKEYS.length + wi, s = slots[idx];
         var dim = (s.status === "open" || s.status === "deal") && !(area === "__deals" ? s.status === "deal" : avail(s));
         if (s.status === "open" || s.status === "deal") {
-          html += '<button type="button" class="slot ' + s.status + (dim ? " dim" : "") + '" data-slot="' + idx + '" aria-label="Request ' + DAYS[s.date.getDay()] + " " + MONTHS[s.date.getMonth()] + " " + s.date.getDate() + ", " + C.windows[w].label + ", " + esc(s.area) + (s.discount ? ", save " + Math.round(s.discount * 100) + " percent" : "") + '">' +
-            (s.discount ? '<span class="off">−' + Math.round(s.discount * 100) + "%</span>" : "") + "<b>Open</b><small>" + esc(s.area) + "</small></button>";
+          html += '<button type="button" class="slot ' + s.status + (dim ? " dim" : "") + '"' + (dim ? " disabled" : "") + ' data-slot="' + idx + '" aria-label="' + (s.discount ? "−" + Math.round(s.discount * 100) + "% " : "") + "Open " + esc(s.area) + ", request " + DAYS[s.date.getDay()] + " " + MONTHS[s.date.getMonth()] + " " + s.date.getDate() + ", " + C.windows[w].label + '">' +
+            (s.discount ? '<span class="off">−' + Math.round(s.discount * 100) + "%</span> " : "") + "<b>Open</b> <small>" + esc(s.area) + "</small></button>";
         } else {
-          html += '<div class="slot ' + (s.status === "past" ? "past" : "booked") + '">' + (s.status === "past" ? "" : s.status === "closed" ? "Closed" : "Booked") + "</div>";
+          html += '<div class="slot ' + (s.status === "past" ? "past" : "booked") + '">' + (s.status === "past" ? "" : s.status === "closed" ? "Closed" : "Unavailable") + "</div>";
         }
       }
     });

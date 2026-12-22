@@ -54,6 +54,7 @@
     var bubble = document.createElement('button');
     bubble.textContent = '💬';
     bubble.setAttribute('aria-label', 'Open chat');
+    bubble.setAttribute('aria-expanded', 'false');
     bubble.className = 'cw-bubble';
     bubble.style.cssText = 'position:fixed;right:20px;width:56px;height:56px;border-radius:50%;' +
       'background:var(--lav-700,#6f57b4);color:#fff;border:none;font-size:24px;cursor:pointer;' +
@@ -61,16 +62,18 @@
 
     var panel = document.createElement('div');
     panel.className = 'cw-panel';
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', 'Chat assistant');
     panel.style.cssText = 'position:fixed;right:20px;width:320px;max-width:calc(100vw - 40px);' +
       'max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.28);' +
       'display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:inherit;';
 
     panel.innerHTML =
       '<div style="background:var(--lav-700,#6f57b4);color:#fff;padding:14px 16px;font-weight:700;">Ask Lavender</div>' +
-      '<div id="cwLog" style="flex:1;overflow-y:auto;padding:12px;font-size:.9rem;max-height:320px;"></div>' +
+      '<div id="cwLog" role="log" aria-live="polite" tabindex="0" aria-label="Chat messages" style="flex:1;overflow-y:auto;padding:12px;font-size:.9rem;max-height:320px;"></div>' +
       '<div id="cwQuick" style="padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #eee;"></div>' +
       '<form id="cwForm" style="display:flex;border-top:1px solid #eee;">' +
-      '<input id="cwInput" type="text" placeholder="Type a question…" style="flex:1;border:none;padding:10px;font-size:.9rem;outline:none;">' +
+      '<input id="cwInput" type="text" aria-label="Type a question" placeholder="Type a question…" style="flex:1;min-width:0;border:none;padding:10px;font-size:1rem;">' +
       '<button type="submit" style="border:none;background:var(--lav-700,#6f57b4);color:#fff;padding:0 16px;cursor:pointer;">Send</button>' +
       '</form>';
 
@@ -113,9 +116,16 @@
       input.value = '';
     });
 
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { bubble.click(); bubble.focus(); }
+    });
+
     bubble.addEventListener('click', function () {
       var isOpen = panel.style.display === 'flex';
       panel.style.display = isOpen ? 'none' : 'flex';
+      bubble.setAttribute('aria-expanded', String(!isOpen));
+      bubble.setAttribute('aria-label', isOpen ? 'Open chat' : 'Close chat');
+      if (!isOpen) input.focus({ preventScroll: true });
       if (!isOpen && !log.children.length) {
         addMessage("Hi! I'm the Lavender House Cleaning assistant. Ask me about pricing, booking, service areas, or pick a topic below.", false);
       }

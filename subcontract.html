@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#995ec9">
 <link rel="canonical" href="https://lavenderhousecleaning.company/subcontract">
 <link rel="stylesheet" href="style.css?v=20261213b">
-<link rel="stylesheet" href="assets/features.css?v=20261213f">
+<link rel="stylesheet" href="assets/features.css?v=20261221a">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 </head>
@@ -220,7 +220,7 @@
       <h2 data-reveal data-delay="80">A Simple 50 / 50 Split</h2>
       <p class="lede" data-reveal data-delay="140">Your payout is shown on every job offer before you accept. Here's what that looks like:</p>
     </div>
-    <div class="sc-table-wrap" data-reveal>
+    <div class="sc-table-wrap" tabindex="0" role="region" aria-label="Example payouts" data-reveal>
       <table class="sc-table">
         <thead><tr><th>Job</th><th>Client pays</th><th>You earn</th><th>Lavender House Cleaning</th></tr></thead>
         <tbody id="splitRows"></tbody>
@@ -356,6 +356,7 @@
         <select id="sPlan"></select></div>
       <div class="field"><label for="sMsg">Anything else we should know?</label><textarea id="sMsg" rows="4" placeholder="Certifications, government experience, the days you're available"></textarea></div>
       <label class="sc-consent"><input type="checkbox" id="sAgree"> <span>I understand this is independent 1099 contract work, not employment. Final terms are in the Subcontractor Agreement I'll sign before my first job.</span></label>
+      <p class="note form-privacy" style="margin-top:14px;">We use these details to review your application, and we may call, text or email you about it. An AI assistant may interview applicants and help us review them. You can ask for a person to interview you or review the decision by calling, texting or emailing us. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
       <p class="sc-err" id="sErr" role="alert"></p>
       <div class="center"><button class="btn btn-primary btn-lg" type="submit">Send My Application</button></div>
       <p class="note center" style="margin-top:14px;">This opens a pre-filled email to our partner team. Prefer to text? Text <a href="sms:14425880028" style="color:var(--lav-700);font-weight:700;">442.588.0028</a>.</p>
@@ -430,6 +431,7 @@
           <li><a href="hiring.html">Careers &mdash; We're Hiring</a></li>
           <li><a href="subcontract.html">Subcontract With Us</a></li>
           <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="privacy.html#cookies">Cookie Notice</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="refund-policy.html">Refund Policy</a></li>
 
@@ -462,7 +464,7 @@
   <a class="mb-pay" href="payment.html"><svg class="i" aria-hidden="true"><use href="#i-card"></use></svg> Book &amp; Pay</a>
 </div>
 
-<script src="site.js?v=20261213b"></script>
+<script src="site.js?v=20261221b"></script>
 <script src="assets/chat-widget.js?v=20261221a"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script src="assets/subcontract.js?v=20261213j"></script>
