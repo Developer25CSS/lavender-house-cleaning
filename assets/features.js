@@ -536,6 +536,7 @@
   var modal = $("slotModal"), sf = $("slotForm"), lastFocus = null;
   window.LH_prefill = function () {
     if (saved) { $("slService").value = saved.service; $("slSize").value = saved.size; }
+    if (location.hash === "#organizing") $("slService").value = "Home Organizing";
     if (S.service) $("slService").value = C.serviceNames[S.service] === "Office / Commercial" ? "Office / Commercial" : C.serviceNames[S.service];
     if (S.service) $("slSize").value = homeSizeOption();
     [["estName", "slName"], ["estPhone", "slPhone"], ["estEmail", "slEmail"]].forEach(function (p) { var v = $(p[0]) && $(p[0]).value; if (v && !$(p[1]).value) $(p[1]).value = v; });
@@ -575,14 +576,15 @@
       !$("slService").value ? "Choose a service." : !$("slSize").value ? "Choose your home size." : "";
     if (err) { $("slErr").textContent = err; return; }
     var s = picked, w = s && C.windows[s.window], btn = $("slSubmit");
+    var organizing = $("slService").value === "Home Organizing"; // hourly, so no cleaning estimate goes with it
     var what = s ? "Requested open slot: " + DAYS[s.date.getDay()] + " " + s.key + " · " + w.label + " (" + w.time + ") · " + s.area + (s.discount ? " · Crew nearby, " + Math.round(s.discount * 100) + "% off" : "") : "WAITLIST — text when a slot opens";
     var notes = what + "\nAddress: " + ($("slAddr").value.trim() || "—") + "\nSMS opt-in: " + ($("slConsent").checked ? "Yes" : "No") +
-      (lastCalc && (lastCalc.ready || lastCalc.custom) ? "\n\n" + (saved ? saved.text : summaryText()) : "") + "\nSource: Open Slots";
+      (lastCalc && (lastCalc.ready || lastCalc.custom) && !organizing ? "\n\n" + (saved ? saved.text : summaryText()) : "") + "\nSource: Open Slots";
     btn.disabled = true; btn.textContent = "Sending…";
     post({
       name: $("slName").value.trim(), phone: $("slPhone").value.trim(), email: $("slEmail").value.trim(),
       homeSize: $("slSize").value, service: $("slService").value, area: s ? s.area : ($("slAddr").value.trim() || "Waitlist"),
-      notes: notes, totalPrice: lastCalc && lastCalc.ready ? Math.round(lastCalc.mid * (1 - (s && s.discount || 0))) : null
+      notes: notes, totalPrice: lastCalc && lastCalc.ready && !organizing ? Math.round(lastCalc.mid * (1 - (s && s.discount || 0))) : null
     }).then(function () { finish(true); }).catch(function () { finish(false); });
     function finish(ok) {
       btn.disabled = false;

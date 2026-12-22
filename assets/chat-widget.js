@@ -16,6 +16,11 @@
       reply: "You can book online in under a minute at <a href=\"payment.html\">Book &amp; Pay</a>, or fill out a quote request on our <a href=\"booking.html\">Booking</a> page and we'll text you back.",
     },
     {
+      label: "Organizing",
+      keywords: ["organiz", "organis", "closet", "declutter", "playroom", "pantry"],
+      reply: "Yes! Home organizing is a separate service from cleaning: closets, kitchens, playrooms and offices, $65 an hour with a 2-hour minimum. See <a href=\"organizing.html\">Home Organizing</a>.",
+    },
+    {
       label: "Service areas",
       keywords: ["area", "location", "city", "town", "pueblo", "briargate", "broadmoor", "black forest", "peyton", "woodland park", "limon", "durango", "colorado springs", "castle rock", "do you serve", "cover", "zip"],
       reply: "We clean in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, plus nearby communities like Colorado Springs and Castle Rock. See every ZIP code on our <a href=\"service-areas.html\">Service Areas</a> page.",
