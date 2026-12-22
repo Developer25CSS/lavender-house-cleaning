@@ -17,7 +17,7 @@
   function step(n, title) {
     $("msg").style.display = "none"; show("flow", true);
     [1, 2, 3].forEach(function (i) { if (i === n) $("s" + i).setAttribute("aria-current", "step"); else $("s" + i).removeAttribute("aria-current"); });
-    show("p1", n === 1); show("p2", n > 1); show("signForm", n === 2); show("readNote", n === 2);
+    show("p1", n === 1); show("partyForm", false); show("p2", n > 1); show("signForm", n === 2); show("editBtn", n === 2); show("readNote", n === 2);
     $("title").textContent = title;
   }
 
@@ -38,7 +38,7 @@
 
   function route() {
     if (me.status === "SIGNED") return api("/copy").then(copy);
-    if (me.idStatus === "verified") return api("/agreement").then(read);
+    if (me.idStatus === "verified") return me.party ? api("/agreement").then(read) : details();
     step(1, "First, Verify Your ID");
     if (me.idStatus === "review" || me.idStatus === "processing") {
       show("idCard", false);
@@ -55,20 +55,51 @@
       .catch(function () { b.disabled = false; b.textContent = "Verify My ID"; err("We couldn't start the ID check. Please try again." + HELP); });
   });
 
+  // ---- who is signing: a person or a company ----
+  function pick(t) {
+    show("pFields", !!t); show("pPerson", t === "person"); show("pCompany", t === "company");
+    [].forEach.call($("partyForm").elements.ptype, function (r) { r.checked = r.value === t; });
+  }
+  function details() {
+    var p = me.party || {};
+    step(2, "Your Details"); show("p2", false); show("signForm", false); show("partyForm", true);
+    $("pLegal").textContent = me.name;
+    $("cName").value = p.type === "company" ? p.legalName : (me.business || ""); $("cType").value = p.entity || ""; $("cState").value = p.formedIn || "Colorado"; $("cTitle").value = p.title || "";
+    $("pTrade").value = p.tradeName || ""; $("aStreet").value = p.street || ""; $("aCity").value = p.city || ""; $("aState").value = p.state || "Colorado"; $("aZip").value = p.zip || "";
+    pick(p.type || "");
+  }
+  $("partyForm").addEventListener("change", function (e) { if (e.target.name === "ptype") { err(""); pick(e.target.value); if (e.target.value === "person" && !$("pTrade").value) $("pTrade").value = me.business || ""; else if (e.target.value === "company" && $("pTrade").value === me.business) $("pTrade").value = ""; } });
+  $("partyForm").addEventListener("submit", function (e) {
+    e.preventDefault(); err("");
+    var f = this, t = f.elements.ptype.value, need = (t === "company" ? [["cName", "the company's legal name"], ["cType", "the type of company"], ["cTitle", "your title"]] : [])
+      .concat([["aStreet", "your mailing address"], ["aCity", "your city"]]).filter(function (x) { return !$(x[0]).value.trim(); })[0];
+    if (need) { err("Please add " + need[1] + "."); $(need[0]).focus(); return; }
+    if (!/^\d{5}(-\d{4})?$/.test($("aZip").value.trim())) { err("Please add a 5-digit ZIP code."); $("aZip").focus(); return; }
+    $("pBtn").disabled = true;
+    api("/details", "POST", { type: t, legalName: $("cName").value, entity: $("cType").value, formedIn: $("cState").value, title: $("cTitle").value, tradeName: $("pTrade").value,
+      street: $("aStreet").value, city: $("aCity").value, state: $("aState").value, zip: $("aZip").value })
+      .then(function (r) { me.party = r.party; return api("/agreement"); }).then(function (d) { read(d); window.scrollTo(0, 0); $("title").focus(); })
+      .catch(function (x) { err((x.message || "We couldn't save your details") + "." + HELP); }).then(function () { $("pBtn").disabled = false; });
+  });
+  $("editBtn").addEventListener("click", function () { err(""); details(); window.scrollTo(0, 0); $("title").focus(); });
+
   function read(d) {
     doc = d; step(2, "Read and Sign"); LHAgreement.draw($("doc"), d.text, me.name);
     $("notice").textContent = "";
     LHAgreement.caps(d.text).forEach(function (t) { var p = document.createElement("p"); p.textContent = t; $("notice").appendChild(p); });
-    $("gBiz").value = me.business || "";
+    var co = me.party.type === "company";
+    $("signFor").textContent = co ? "Signing for " + me.party.legalName + " as " + me.party.title + "." : "Signing as " + me.party.legalName + (me.party.tradeName ? ", doing business as " + me.party.tradeName : "") + ".";
+    $("agreeText").textContent = co ? "I have read this agreement, I have the authority to sign for " + me.party.legalName + ", and the company agrees to it." : "I have read this agreement and I agree to it.";
+    $("gElec").checked = $("gAgree").checked = false;
   }
 
   $("signForm").addEventListener("submit", function (e) {
     e.preventDefault(); err("");
-    var need = !$("gInit").value.trim() ? "gInit" : !$("gName").value.trim() ? "gName" : !$("gBiz").value.trim() ? "gBiz" : "";
-    if (need) { err("Please fill in your " + { gInit: "initials", gName: "full legal name", gBiz: "business or trade name (your own name is fine if you use it)" }[need] + "."); $(need).focus(); return; }
+    var need = !$("gInit").value.trim() ? "gInit" : !$("gName").value.trim() ? "gName" : "";
+    if (need) { err("Please fill in your " + { gInit: "initials", gName: "full legal name" }[need] + "."); $(need).focus(); return; }
     if (!$("gElec").checked || !$("gAgree").checked) return err("Please tick both boxes to sign.");
     var b = $("signBtn"); b.disabled = true; b.textContent = "Signing\u2026";
-    api("/sign", "POST", { hash: doc.hash, name: $("gName").value, title: $("gTitle").value, business: $("gBiz").value, initials: $("gInit").value, electronic: true, agree: true })
+    api("/sign", "POST", { hash: doc.hash, name: $("gName").value, initials: $("gInit").value, electronic: true, agree: true })
       .then(function (s) { copy(s); window.scrollTo(0, 0); $("title").focus(); })
       .catch(function (x) { b.disabled = false; b.textContent = "Sign the Agreement"; err((x.message || "We couldn't save your signature") + (/[.]$/.test(x.message) ? "" : ".") + HELP); });
   });

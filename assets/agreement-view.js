@@ -25,7 +25,8 @@ window.LHAgreement = (function () {
   function signatures(box, s) {
     var d = add(box, "div", "", "ca-sig");
     add(d, "h3", "Signatures");
-    add(d, "p", "Contractor: " + s.signerName + (s.signerTitle ? ", " + s.signerTitle : "") + ", for " + s.business);
+    if (s.partyType === "company") { add(d, "p", "Contractor: " + s.business); add(d, "p", "By: " + s.signerName + ", " + s.signerTitle); }
+    else add(d, "p", "Contractor: " + s.signerName + (s.business && s.business !== s.signerName ? ", doing business as " + s.business : ""));
     add(d, "p", "Initials on the Colorado notice: " + s.initials);
     add(d, "p", "Signed electronically on " + when(s.signedAt));
     if (s.coSignedAt) { add(d, "p", "Lavender House Cleaning Inc: " + s.coName + ", " + s.coTitle); add(d, "p", "Signed electronically on " + when(s.coSignedAt)); }

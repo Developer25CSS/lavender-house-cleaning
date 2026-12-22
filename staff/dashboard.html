@@ -119,6 +119,8 @@
           <p class="note">Private. Only contractors you approve, after their ID check, can read it. A new version applies to people who have not signed yet.</p>
           <div class="field"><label for="ctFile">Choose the agreement file (.txt)</label><input type="file" id="ctFile" accept=".txt,text/plain"></div>
           <div class="field"><label for="ctBody">Or paste the text</label><textarea id="ctBody" rows="14" style="width:100%;"></textarea></div>
+          <p class="note">Keep {{CONTRACTOR}}, {{START}} and {{END}} in the text. They fill in with each person's or company's legal name, type, address and dates.</p>
+          <div class="btn-row" style="margin-bottom:14px;"><button class="btn btn-ghost" id="ctPrevP" type="button">Preview for a Person</button><button class="btn btn-ghost" id="ctPrevC" type="button">Preview for a Company</button></div>
           <button class="btn btn-primary" id="ctPublish" type="button">Save as the Current Agreement</button>
         </details>
         <p id="ctMsg" role="status" style="font-weight:700;margin-top:14px;"></p>
@@ -165,8 +167,8 @@
 </main>
 
 <script src="../assets/api.js?v=20261205"></script>
-<script src="../assets/agreement-view.js?v=20261222a"></script>
-<script src="../assets/staff-contractors.js?v=20261222b"></script>
+<script src="../assets/agreement-view.js?v=20261222b"></script>
+<script src="../assets/staff-contractors.js?v=20261222c"></script>
 <script>
 var STATUSES = ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"];
 var EMP_STATUSES = ["ACTIVE", "WARNED", "TERMINATED"];

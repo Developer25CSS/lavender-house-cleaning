@@ -21,6 +21,7 @@ window.LHContractors = (function () {
     var stage = !a.quizPassed ? "Did not pass the test" : a.status === "REJECTED" ? "Turned down" : a.status === "PENDING" ? "Passed. Ready for interview" :
       a.status === "SIGNED" ? (a.coSignedAt ? "Signed by both sides" : "Signed. Needs your signature") : "Approved. ID check: " + (ID[a.idStatus] || a.idStatus);
     el(d, "p", "Test " + a.quizScore + "/30 \u00b7 " + stage).style.fontWeight = "700";
+    if (a.partyText) el(d, "p", "Agreement made out to: " + a.partyText);
     if (a.idName && a.idStatus === "review") el(d, "p", "Name on ID: " + a.idName);
 
     if (a.quizPassed && a.status !== "SIGNED") button(d, a.status === "APPROVED" ? "Send a New Link" : "Approve and Send Link", a.status === "PENDING" ? "btn-primary" : "btn-ghost", function () {
@@ -81,6 +82,13 @@ window.LHContractors = (function () {
       say(""); var b = this; b.disabled = true;
       post("/agreement", { body: $("ctBody").value }).then(function (r) { say("Saved as version " + r.version + "."); return setup().then(load); })
         .catch(function (e) { say(e.message); }).then(function () { b.disabled = false; });
+    });
+    [["ctPrevP", "person"], ["ctPrevC", "company"]].forEach(function (x) {
+      $(x[0]).addEventListener("click", function () {
+        say(""); post("/agreement/preview", { body: $("ctBody").value, type: x[1] }).then(function (r) {
+          current = null; $("ctView").style.display = ""; $("ctSign").style.display = "none"; LHAgreement.draw($("ctDoc"), r.text, "Sample for " + r.name); $("ctView").scrollIntoView();
+        }).catch(function (e) { say(e.message); });
+      });
     });
     $("ctSign").addEventListener("submit", function (e) {
       e.preventDefault(); say("");

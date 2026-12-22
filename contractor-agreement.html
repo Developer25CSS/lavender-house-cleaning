@@ -22,6 +22,7 @@
   .qz-sticky { position:sticky; top:72px; z-index:5; background:#fff; padding:10px 0; }
   button[disabled] { opacity:.6; cursor:wait; }
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   #idText { margin-bottom:20px; }
   .ca-steps { display:flex; gap:8px; list-style:none; padding:0; margin:18px 0 28px; flex-wrap:wrap; }
   .ca-steps li { flex:1 1 0; min-width:90px; padding:10px 12px; border-radius:10px; background:var(--lav-50, #f7f2fc); font-weight:700; font-size:.92rem; color:var(--ink); }
@@ -83,10 +84,38 @@
         </div>
       </div>
 
+      <form class="form-card" id="partyForm" style="display:none;text-align:left;" novalidate>
+        <h2 style="margin-top:0;">Who is signing?</h2>
+        <p>Your agreement is made out to the person or company you enter here.</p>
+        <fieldset style="border:0;padding:0;margin:0 0 18px;">
+          <legend class="sr-only">Who is signing</legend>
+          <label class="ca-check"><input type="radio" name="ptype" value="person"> <span><strong>Myself</strong>, working on my own or as a sole proprietor</span></label>
+          <label class="ca-check"><input type="radio" name="ptype" value="company"> <span><strong>A company</strong>, such as an LLC, corporation or partnership</span></label>
+        </fieldset>
+        <div id="pFields" style="display:none;">
+          <p id="pPerson">Legal name, as on your ID: <strong id="pLegal"></strong></p>
+          <div id="pCompany">
+            <div class="field"><label for="cName">Company's full legal name</label><input id="cName" autocomplete="organization" maxlength="160"></div>
+            <div class="field"><label for="cType">Type of company</label><select id="cType"><option value="">Choose one</option><option value="llc">LLC (limited liability company)</option><option value="corporation">Corporation</option><option value="partnership">Partnership</option><option value="nonprofit">Nonprofit corporation</option><option value="other">Other registered business</option></select></div>
+            <div class="field"><label for="cState">State where it was formed</label><select id="cState"><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option selected>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
+            <div class="field"><label for="cTitle">Your title at the company</label><input id="cTitle" autocomplete="organization-title" maxlength="80" placeholder="Owner, manager, president"></div>
+          </div>
+          <div class="field"><label for="pTrade">Trade name, or "doing business as" name (if any)</label><input id="pTrade" maxlength="160"></div>
+          <div class="field"><label for="aStreet">Mailing address</label><input id="aStreet" autocomplete="street-address" maxlength="120"></div>
+          <div class="field"><label for="aCity">City</label><input id="aCity" autocomplete="address-level2" maxlength="60"></div>
+          <div class="form-row">
+            <div class="field"><label for="aState">State</label><select id="aState" autocomplete="address-level1"><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option selected>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></div>
+            <div class="field"><label for="aZip">ZIP code</label><input id="aZip" autocomplete="postal-code" inputmode="numeric" maxlength="10"></div>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit" id="pBtn">Continue to My Agreement</button>
+          <p class="note form-privacy" style="margin-top:14px;">We use these details only to prepare your agreement and keep our records. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
+        </div>
+      </form>
+
       <div id="p2">
         <p class="no-print" id="readNote">This agreement is confidential. Your link works for 24 hours. If you need more time, or want your own lawyer to read it first, save a copy and ask us for a new link.</p>
         <div class="ca-doc" id="doc" tabindex="-1"></div>
-        <div class="btn-row no-print"><button class="btn btn-ghost" id="printBtn" type="button">Save or Print</button></div>
+        <div class="btn-row no-print"><button class="btn btn-ghost" id="printBtn" type="button">Save or Print</button><button class="btn btn-ghost" id="editBtn" type="button">Change My Details</button></div>
       </div>
 
       <form class="form-card no-print" id="signForm" style="display:none;text-align:left;margin-top:28px;" novalidate>
@@ -94,10 +123,9 @@
         <div class="ca-notice" id="notice"></div>
         <div class="field"><label for="gInit">Your initials, to confirm you read the notice above</label><input id="gInit" maxlength="6" autocomplete="off" autocapitalize="characters" style="max-width:140px;" required></div>
         <div class="field"><label for="gName">Your full legal name (this is your signature)</label><input id="gName" autocomplete="name" maxlength="120" required></div>
-        <div class="field"><label for="gBiz">Business or trade name</label><input id="gBiz" autocomplete="organization" maxlength="160" required></div>
-        <div class="field"><label for="gTitle">Your title (optional)</label><input id="gTitle" autocomplete="organization-title" maxlength="80"></div>
+        <p id="signFor"></p>
         <label class="ca-check"><input type="checkbox" id="gElec"> <span>I agree to sign and receive this agreement electronically. I can save or print it, and I can ask for a paper version instead by calling or texting 442.588.0028.</span></label>
-        <label class="ca-check"><input type="checkbox" id="gAgree"> <span>I have read this agreement and I agree to it.</span></label>
+        <label class="ca-check"><input type="checkbox" id="gAgree"> <span id="agreeText">I have read this agreement and I agree to it.</span></label>
         <button class="btn btn-primary btn-lg" type="submit" id="signBtn">Sign the Agreement</button>
         <p class="note form-privacy" style="margin-top:14px;">We record your name, initials, the date and time, your internet address and your device type as proof of signing. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
       </form>
@@ -109,7 +137,7 @@
 
 <script src="site.js?v=20261221b"></script>
 <script src="assets/api.js?v=20261205"></script>
-<script src="assets/agreement-view.js?v=20261222a"></script>
-<script src="assets/contractor-agreement.js?v=20261222b"></script>
+<script src="assets/agreement-view.js?v=20261222b"></script>
+<script src="assets/contractor-agreement.js?v=20261222c"></script>
 </body>
 </html>
