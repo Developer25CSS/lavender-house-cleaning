@@ -23,7 +23,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Every page and form follows this: privacy policy, terms and cookie notice match what the site really collects; every form says what the data is for and links the privacy policy; alt text, contrast, labels, keyboard and screen reader access work; images and fonts are ones we have rights to; claims can be backed up; refund and contact details are easy to find.
 - The owner confirmed twice that the three homepage reviews are real, from homes she has cleaned and organized (Dec 21, 2026). Keep them; do not ask again.
 - Keep the "background-checked" crew wording (owner, Dec 21, 2026): every crew member is checked before their first job. "Top-rated", "most booked" and "homes we've cleaned" stay off until she has proof.
-- The before/after rooms are generated illustrations (12 homes, no people). Keep the "illustrations, not customer homes" note until real job photos replace them.
+- The before/after rooms are generated illustrations (12 homes, no people). The note under the homepage pictures was removed at the owner's request (Dec 22, 2026): do not add it back there. Keep the notes on the gallery, estimate, organizing and packet, the image alt text, and the line under the homepage floor plan, until real job photos replace them.
 - If a form, cookie or outside service changes, update `privacy.html` (and `commercial/privacy.html`) in the same change.
 - Refunds: 50/50 payment, finish photos and customer sign-off before the crew leaves, one correction per cleaning (48 hours if not home), no refund on signed-off work. No fee for hiring our cleaners.
 - AI interviews: applicants are told first and can ask for a person. The owner makes every final decision.
