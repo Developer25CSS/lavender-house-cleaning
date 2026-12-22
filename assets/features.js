@@ -430,6 +430,9 @@
   function avail(s) { return (s.status === "open" || s.status === "deal") && (area === "All" || s.area === area); }
 
   function drawFilter() {
+    // One shared schedule for every town: no area or deal filters needed.
+    var single = !slots.some(function (s) { return s.status === "deal" || (s.area && s.area !== "All areas"); });
+    $("areaFilter").hidden = single; if (single) $("areaFilter").style.display = "none";
     var counts = {}; slots.forEach(function (s) { if (s.status === "open" || s.status === "deal") counts[s.area] = (counts[s.area] || 0) + 1; });
     var total = Object.keys(counts).reduce(function (a, k) { return a + counts[k]; }, 0);
     var deals = slots.filter(function (s) { return s.status === "deal"; }).length;
@@ -505,11 +508,11 @@
     var w = s && C.windows[s.window];
     $("slotModalK").textContent = s ? "Request this slot" : "Join the waitlist";
     $("slotModalTitle").textContent = s ? dayName(s.date) + ", " + MONTHS[s.date.getMonth()] + " " + s.date.getDate() + " · " + w.label : "Get first dibs on openings";
-    $("slotModalM").textContent = s ? w.time + " in " + s.area + (s.discount ? " · Save " + Math.round(s.discount * 100) + "% (crew nearby)" : "") + ". We'll confirm by text." :
+    $("slotModalM").textContent = s ? w.time + (s.area === "All areas" ? "" : " in " + s.area) + (s.discount ? " · Save " + Math.round(s.discount * 100) + "% (crew nearby)" : "") + ". We'll contact you to confirm." :
       "Tell us what you need and we'll text you when a slot opens near you.";
     $("slSubmit").innerHTML = s ? "Request This Slot &rarr;" : "Join the Waitlist &rarr;";
     $("slAddr").required = !!s; $("slAddr").parentNode.querySelector("label").textContent = s ? "Street address" : "Street address or city";
-    $("slConsent").checked = !s; $("slErr").textContent = "";
+    $("slConsent").checked = false; $("slErr").textContent = "";
     window.LH_prefill();
     var done = sf.parentNode.querySelector(".est-done"); if (done) { done.remove(); sf.style.display = ""; }
     modal.hidden = false; document.body.style.overflow = "hidden"; document.body.classList.add("lh-modal-open");

@@ -66,23 +66,15 @@ window.LH_CONFIG = {
   },
   areas: ["Pueblo", "Briargate", "Broadmoor", "Black Forest", "Peyton", "Woodland Park", "Limon", "Durango"],
 
-  /* Your normal weekly openings. Repeats every week automatically.
+  /* Owner, Dec 21, 2026: the whole schedule is open, every window, every day.
+     Add booked times to "taken" below as jobs come in.
+     Your normal weekly openings. Repeats every week automatically.
      day: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
      crewNearby: true = discounted slot (a team is already in that area)
-     Anything NOT listed here shows as "Booked". */
-  weeklyOpenings: [
-    { day: 1, window: "morning",   area: "Pueblo" },
-    { day: 1, window: "afternoon", area: "Briargate", crewNearby: true, discount: 0.15 },
-    { day: 2, window: "midday",    area: "Black Forest" },
-    { day: 2, window: "afternoon", area: "Woodland Park", crewNearby: true, discount: 0.10 },
-    { day: 3, window: "morning",   area: "Peyton" },
-    { day: 3, window: "afternoon", area: "Pueblo", crewNearby: true, discount: 0.10 },
-    { day: 4, window: "midday",    area: "Broadmoor", crewNearby: true, discount: 0.15 },
-    { day: 5, window: "morning",   area: "Limon" },
-    { day: 5, window: "afternoon", area: "Durango", crewNearby: true, discount: 0.10 },
-    { day: 6, window: "morning",   area: "Woodland Park" },
-    { day: 0, window: "midday",    area: "Pueblo" }
-  ],
+     Anything NOT listed here shows as "Unavailable". */
+  weeklyOpenings: [0, 1, 2, 3, 4, 5, 6].reduce(function (all, d) {
+    return all.concat(["morning", "midday", "afternoon"].map(function (w) { return { day: d, window: w, area: "All areas" }; }));
+  }, []),
 
   /* One-off changes. Dates are YYYY-MM-DD.
      taken:  slots that just got booked  -> { date: "2026-12-15", window: "morning" }

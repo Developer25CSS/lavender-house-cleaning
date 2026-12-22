@@ -25,7 +25,9 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - The before/after rooms are generated illustrations (12 homes, no people). Keep the "illustrations, not customer homes" note until real job photos replace them.
 - If a form, cookie or outside service changes, update `privacy.html` (and `commercial/privacy.html`) in the same change.
 - Refunds: 50/50 payment, finish photos and customer sign-off before the crew leaves, one correction per cleaning (48 hours if not home), no refund on signed-off work. No fee for hiring our cleaners.
-- AI interviews: applicants are told first and can ask for a person.
+- AI interviews: applicants are told first and can ask for a person. The owner makes every final decision.
+- Text-message consent boxes always start unticked.
+- Colorado job posts must show pay, benefits, how to apply, and the deadline (or say applications are ongoing).
 
 ## Commercial & government section (owner's rule, Dec 2026)
 - `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`) and Government Contracting (`government.html`).
@@ -60,6 +62,6 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Nothing is free: no free plans, "free to join", $0 tiers or free trials. All services and partner plans are paid.
 - Positive language only: never tell visitors what they can't or won't do (e.g. no "contracts you can't get alone").
 - Partner page (`subcontract.html`): 1099 subcontracting only, 50/50 split. No merging, acquisitions, selling client lists or running locations.
-- Open-slot schedule in `features-config.js` is still a starter schedule until the owner sends the real one.
+- Open slots: the whole schedule is open, every window, every day (owner, Dec 21, 2026). Add booked times to `taken` in `features-config.js`. No clients or hires yet.
 - Phone 442.588.0028 is a VoIP number being replaced. When the new number arrives, swap it everywhere (tel:, sms:, display text, chat widget, structured data, API email templates).
 - Email: info@ (bookings) and newhire@ (hiring). Domain email is not set up yet; plan is Cloudflare Email Routing (receive) + Cloudflare Email Sending (send).
