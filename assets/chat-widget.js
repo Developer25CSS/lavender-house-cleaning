@@ -16,6 +16,10 @@
       reply: "You can book online in under a minute at <a href=\"payment.html\">Book &amp; Pay</a>, or fill out a quote request on our <a href=\"booking.html\">Booking</a> page and we'll text you back.",
     },
     {
+      keywords: ["packet", "prepare for", "get ready for", "checklist"],
+      reply: "Your Cleaning Packet has it all: your plan and price, how to prepare, the room checklist and ideas for next time. It fills in from your estimate or booking, and you can print or download it. <a href=\"packet.html\">Open your packet</a>.",
+    },
+    {
       label: "Organizing",
       keywords: ["organiz", "organis", "closet", "declutter", "playroom", "pantry"],
       reply: "Yes! Home organizing is a separate service from cleaning: closets, kitchens, playrooms and offices, $65 an hour with a 2-hour minimum. See <a href=\"organizing.html\">Home Organizing</a>.",
