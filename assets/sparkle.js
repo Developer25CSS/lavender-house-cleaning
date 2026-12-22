@@ -1,12 +1,12 @@
 /* ============================================================
    Live diamond sparkle for the opal referral sections
-   (.ref-band and .ref-hero). Owner, Dec 22, 2026: subtle and alluring.
+   (.ref-band, .ref-hero) and the quiet .opal accents. One pause button per page stops them all. Owner, Dec 22, 2026: subtle and alluring.
    Decorative only. Runs only while on screen, stays still for people who
    ask their device for less motion, and can be paused with the button.
    ============================================================ */
 (function () {
   "use strict";
-  var spots = document.querySelectorAll(".ref-band, .ref-hero");
+  var spots = document.querySelectorAll(".ref-band, .ref-hero, .opal");
   if (!spots.length || !("IntersectionObserver" in window)) return;
   var still = window.matchMedia("(prefers-reduced-motion: reduce)"), paused = false;
   try { paused = sessionStorage.getItem("lh_still") === "1"; } catch (e) {}
@@ -26,13 +26,13 @@
   function Spot(el) {
     var cv = document.createElement("canvas"), x = cv.getContext("2d"), btn = document.createElement("button"), P = [], W = 0, H = 0, on = false, raf = 0, last = 0, t = 0;
     cv.className = "spark"; cv.setAttribute("aria-hidden", "true"); el.insertBefore(cv, el.firstChild); el.classList.add("live");
-    btn.type = "button"; btn.className = "spark-btn"; (el.querySelector(".wrap") || el).appendChild(btn);
+    btn.type = "button"; btn.className = "spark-btn"; if (el === spots[0]) (el.querySelector(".wrap") || el).appendChild(btn);
     btn.addEventListener("click", function () { paused = !paused; try { sessionStorage.setItem("lh_still", paused ? "1" : "0"); } catch (e) {} all.forEach(function (s) { s.sync(); }); });
     function size() {
       var r = el.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); if (!r.width) return;
       if (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
       W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-      var n = Math.max(46, Math.min(170, Math.round(W * H / 3600))); P = [];
+      var n = Math.max(H < 60 ? 14 : 46, Math.min(170, Math.round(W * H / 3600))); P = [];
       for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, s: Math.pow(Math.random(), 2.2), h: Math.floor(Math.random() * HUES.length), p: Math.random() * TAU, v: .55 + Math.random() * .8, d: Math.random() * TAU });
       draw();
     }
