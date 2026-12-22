@@ -32,7 +32,7 @@
     if (m.status !== "SIGNED" && (m.idStatus === "started" || m.idStatus === "processing" || m.idStatus === "retry"))
       return api("/verify/refresh", "POST", {}).then(function (r) { me.idStatus = r.idStatus; });
   }).then(route).catch(function (e) {
-    if (/invalid or has expired/i.test(e.message)) stop("This Link Has Expired", "Private links work for 7 days." + HELP);
+    if (/invalid or has expired/i.test(e.message)) stop("This Link Has Expired", "Private links work for 24 hours. We can send you a new one." + HELP);
     else stop("We Couldn't Open Your Page", "Please check your connection and reload." + HELP);
   });
 

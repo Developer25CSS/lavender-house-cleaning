@@ -37,16 +37,19 @@ window.LHContractors = (function () {
     if (a.status === "SIGNED") button(d, a.coSignedAt ? "View Signed Agreement" : "Read and Sign", a.coSignedAt ? "btn-ghost" : "btn-primary", function () {
       return apiFetch(API + "/" + a.id + "/copy").then(function (s) { view(a, s); });
     });
+    if (a.coSignedAt) button(d, "Send Them Their Copy", "btn-ghost", function () {
+      return post("/" + a.id + "/approve").then(function (r) { link(a, r); });
+    });
   }
 
   function link(a, r) {
     var box = $("ctLink"), url = location.origin + "/contractor-agreement#" + r.token; box.textContent = ""; box.style.display = "";
     el(box, "h3", "Private link for " + a.name).style.marginTop = "0";
-    el(box, "p", r.emailSent ? "Emailed to " + a.email + ". Here is a copy in case it never arrives:" : "Email isn't set up yet, so send them this link yourself. It works for 7 days, and only the newest link works.");
+    el(box, "p", r.emailSent ? "Emailed to " + a.email + ". Here is a copy in case it never arrives:" : "Email isn't set up yet, so send them this link yourself. It works for 24 hours, and only the newest link works.");
     el(box, "p", url).style.overflowWrap = "anywhere";
     button(box, "Copy Link", "btn-primary", function () { return navigator.clipboard.writeText(url).then(function () { say("Link copied."); }); });
     var t = el(box, "a", "Text It", "btn btn-ghost"); t.style.marginTop = "6px";
-    t.href = "sms:" + a.phone.replace(/[^\d+]/g, "") + "?&body=" + encodeURIComponent("Lavender House Cleaning: you're approved for the next step. Verify your ID, then read and sign your agreement here (private, works for 7 days): " + url);
+    t.href = "sms:" + a.phone.replace(/[^\d+]/g, "") + "?&body=" + encodeURIComponent((a.status === "SIGNED" ? "Lavender House Cleaning: here is your signed agreement. Please save your copy (private, works for 24 hours): " : "Lavender House Cleaning: you're approved for the next step. Verify your ID, then read and sign your agreement here (private, works for 24 hours): ") + url);
     box.focus();
   }
 
