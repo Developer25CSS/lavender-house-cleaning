@@ -24,11 +24,21 @@
   .status-TERMINATED { background:#fbdede; color:#9c2626; }
   .dash-tabs { display:flex; gap:8px; margin-top:24px; flex-wrap:wrap; }
   .dash-tab { padding:8px 16px; border-radius:999px; border:1px solid var(--border, #cbb8e0); background:none; cursor:pointer; font-weight:600; }
-  .dash-tab.active { background:var(--lav-600); color:#fff; border-color:var(--lav-600); }
+  .dash-tab.active { background:var(--lav-700); color:#fff; border-color:var(--lav-700); }
   .dash-panel { display:none; }
   .dash-panel.active { display:block; }
   .flagged-row { background:#fff4f4; }
   .discipline-item { font-size:.85rem; padding:6px 0; border-bottom:1px solid var(--border, #eee); }
+  .ca-doc { position:relative; background-color:#fff; border:1px solid var(--cream-line, #cbb8e0); border-radius:14px; padding:28px 24px; margin:20px 0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .ca-doc h2 { font-size:1.45rem; margin:0 0 14px; } .ca-doc h3 { font-size:1.08rem; margin:22px 0 8px; }
+  .ca-doc p, .ca-doc li { color:var(--ink); line-height:1.6; } .ca-doc p { margin:0 0 10px; } .ca-doc ul { padding-left:22px; margin:0 0 12px; }
+  .ca-doc .caps { font-weight:800; text-decoration:underline; }
+  .ca-stamp { font-weight:700; font-size:.86rem; color:var(--ink); border-bottom:1px solid var(--cream-line, #cbb8e0); padding-bottom:10px; margin-bottom:18px !important; }
+  .ca-sig { border-top:2px solid var(--ink); margin-top:24px; padding-top:14px; overflow-wrap:anywhere; }
+  .ct-card { border:1px solid var(--border, #cbb8e0); border-radius:14px; padding:18px; margin-top:14px; }
+  #panel-contractors .note { text-align:left; margin-left:0; max-width:none; }
+  .ct-card p { margin:0 0 8px; }
+  @media print { body.print-doc .dash-wrap > #loggedIn > *:not(#panel-contractors), body.print-doc #panel-contractors > *:not(#ctView), body.print-doc #ctView > *:not(.ca-doc) { display:none !important; } .ca-doc { border:0; padding:0; } }
 </style>
 </head>
 <body>
@@ -53,6 +63,7 @@
       <div class="dash-tabs">
         <button class="dash-tab active" data-tab="bookings">Bookings</button>
         <button class="dash-tab" data-tab="applicants">Applicants</button>
+        <button class="dash-tab" data-tab="contractors" id="tabContractors" style="display:none;">Contractors</button>
         <button class="dash-tab" data-tab="cleaners">Cleaners</button>
         <button class="dash-tab" data-tab="reports">Reports</button>
       </div>
@@ -84,6 +95,33 @@
             <tbody id="applicantsBody"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- ============ CONTRACTORS (1099, owner only) ============ -->
+      <div class="dash-panel" id="panel-contractors">
+        <div class="info-box" id="ctSetup" style="margin-top:16px;"></div>
+        <p class="note" id="ctEmpty" style="display:none;margin-top:16px;">No contractor applications yet.</p>
+        <div id="ctList"></div>
+        <div id="ctLink" class="info-box" role="status" tabindex="-1" style="display:none;margin-top:16px;"></div>
+        <div id="ctView" style="display:none;margin-top:24px;">
+          <div class="ca-doc" id="ctDoc"></div>
+          <form id="ctSign" class="info-box" style="display:none;">
+            <h3 style="margin-top:0;">Add your signature</h3>
+            <div class="field"><label for="ctName">Your full legal name</label><input id="ctName" maxlength="120" autocomplete="name"></div>
+            <div class="field"><label for="ctTitle">Your title at Lavender House Cleaning Inc</label><input id="ctTitle" maxlength="80"></div>
+            <label style="display:flex;gap:10px;align-items:flex-start;"><input type="checkbox" id="ctAgree" style="width:22px;height:22px;flex:0 0 22px;"> <span>I sign this agreement electronically for Lavender House Cleaning Inc.</span></label>
+            <button class="btn btn-primary" type="submit" style="margin-top:14px;">Sign for the Company</button>
+          </form>
+          <button class="btn btn-ghost" id="ctPrint" type="button" style="margin-top:14px;">Save or Print</button>
+        </div>
+        <details style="margin-top:28px;">
+          <summary style="cursor:pointer;font-weight:700;padding:10px 0;">Agreement text</summary>
+          <p class="note">Private. Only contractors you approve, after their ID check, can read it. A new version applies to people who have not signed yet.</p>
+          <div class="field"><label for="ctFile">Choose the agreement file (.txt)</label><input type="file" id="ctFile" accept=".txt,text/plain"></div>
+          <div class="field"><label for="ctBody">Or paste the text</label><textarea id="ctBody" rows="14" style="width:100%;"></textarea></div>
+          <button class="btn btn-primary" id="ctPublish" type="button">Save as the Current Agreement</button>
+        </details>
+        <p id="ctMsg" role="status" style="font-weight:700;margin-top:14px;"></p>
       </div>
 
       <!-- ============ CLEANERS ============ -->
@@ -127,6 +165,8 @@
 </main>
 
 <script src="../assets/api.js?v=20261205"></script>
+<script src="../assets/agreement-view.js?v=20261222a"></script>
+<script src="../assets/staff-contractors.js?v=20261222a"></script>
 <script>
 var STATUSES = ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"];
 var EMP_STATUSES = ["ACTIVE", "WARNED", "TERMINATED"];
@@ -380,6 +420,7 @@ apiFetch('/api/auth/me').then(function (user) {
   currentUser = user;
   document.getElementById('loggedIn').style.display = '';
   document.getElementById('welcomeHeading').textContent = 'Dashboard — ' + user.name;
+  if (user.role === 'ADMIN') LHContractors.start();
   // Cleaners loads first so the booking table's assignment dropdowns have data.
   return loadCleaners().then(loadBookings).then(loadApplicants).then(loadReports);
 }).catch(function () {

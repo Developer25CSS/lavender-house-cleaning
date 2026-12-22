@@ -75,8 +75,14 @@ var LH_PARTNERS = {
     }
   });
 
-  // submit -> pre-filled email (text fallback)
-  var f = $("subForm");
+  // submit -> online test when it is switched on, otherwise a pre-filled email (text fallback)
+  var f = $("subForm"), online = false;
+  if (window.apiFetch) apiFetch("/api/contractor/status").then(function (r) {
+    if (!r.enabled) return;
+    online = true;
+    f.querySelector("button[type=submit]").textContent = "Continue to the Test";
+    $("sNext").textContent = "Next is a 30-question cleaning test, about 10 minutes. Then a short interview.";
+  }).catch(function () {});
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = !$("sType").value ? "Choose what you're applying as." : !$("sName").value.trim() ? "Please add your name." :
@@ -85,6 +91,12 @@ var LH_PARTNERS = {
       !$("sAgree").checked ? "Please check the box confirming this is 1099 contract work." : "";
     $("sErr").textContent = err; if (err) return;
     var svc = [].map.call(f.querySelectorAll('input[name=svc]:checked'), function (c) { return c.value; }).join(", ") || "Not specified";
+    // When the online test is switched on, continue there. Until then, send by email.
+    if (online) {
+      var info = { kind: $("sType").value, name: $("sName").value.trim(), business: $("sBiz").value.trim(), phone: $("sPhone").value.trim(), email: $("sEmail").value.trim(),
+        details: { town: $("sTown").value, crew: $("sCrew").value, years: $("sYears").value, insurance: $("sIns").value, services: svc === "Not specified" ? "" : svc, plan: $("sPlan").value, message: $("sMsg").value.trim().slice(0, 1500) } };
+      try { sessionStorage.setItem("lhc_partner_v1", JSON.stringify({ info: info })); window.location.href = "contractor-test.html"; return; } catch (x) { /* no storage: use email */ }
+    }
     var body = [
       "Applying as: " + $("sType").value, "Name: " + $("sName").value.trim(), "Business: " + ($("sBiz").value.trim() || "—"),
       "Phone: " + $("sPhone").value.trim(), "Email: " + $("sEmail").value.trim(), "Town: " + $("sTown").value,

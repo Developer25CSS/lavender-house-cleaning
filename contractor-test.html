@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Partner Test | Lavender House Cleaning</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#995ec9">
+<link rel="stylesheet" href="style.css?v=20261213b">
+<script>document.documentElement.className+=" js";</script>
+<style>
+  .quiz-wrap { max-width:720px; }
+  .qz-q { padding:20px 0; border-bottom:1px solid var(--cream-line, #e5dcf0); }
+  .qz-q:last-child { border-bottom:none; }
+  .qz-q p.qz-text { font-weight:700; margin-bottom:12px; }
+  .qz-choice { display:block; padding:10px 14px; margin-bottom:8px; border:1px solid var(--cream-line, #cbb8e0); border-radius:10px; cursor:pointer; }
+  .qz-choice:hover { border-color:var(--lav-600); }
+  .qz-choice input { margin-right:10px; }
+  .qz-progress { font-size:.95rem; color:var(--body); margin-bottom:8px; font-weight:600; }
+  .qz-q { border:0; margin:0; min-width:0; }
+  .qz-q legend { font-weight:700; margin-bottom:12px; padding:0; line-height:1.45; }
+  .qz-choice { display:flex; align-items:flex-start; gap:10px; min-height:48px; line-height:1.4; }
+  .qz-choice input { margin:3px 0 0; width:20px; height:20px; flex:0 0 20px; accent-color:var(--lav-600); }
+  .qz-choice:has(input:checked) { border-color:var(--lav-600); background:var(--lav-50, #f7f2fc); }
+  .qz-choice:focus-within { outline:3px solid var(--lav-400, #b48fdb); outline-offset:2px; }
+  .qz-q.qz-missing { background:#fff4f2; border-radius:12px; padding:20px 14px; box-shadow:inset 4px 0 0 #b3261e; }
+  .qz-q.qz-missing legend::after { content:" \2014  please answer"; color:#b3261e; font-weight:600; }
+  .qz-alert { display:none; margin:0 0 16px; padding:14px 16px; border-radius:12px; background:#fff4f2; color:#8c1d18; border:1px solid #f1c4bf; font-weight:600; text-align:left; }
+  .qz-alert.on { display:block; }
+  .qz-alert a { color:#8c1d18; text-decoration:underline; }
+  .qz-sticky { position:sticky; top:72px; z-index:5; background:#fff; padding:10px 0; }
+  button[disabled] { opacity:.6; cursor:wait; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="nav-backdrop" hidden></div>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html">
+      <img class="mark" src="brand/mark-92.png" alt="" width="46" height="46">
+      <span>Lavender<small>House Cleaning</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <button class="drawer-close" aria-label="Close menu">✕</button>
+      <a href="index.html">Home</a>
+      <a href="subcontract.html">Subcontract With Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-btn call" href="tel:14425880028">Call Now</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section style="padding:48px 0;">
+  <div class="wrap quiz-wrap">
+
+    <div id="noInfo" style="display:none;text-align:center;">
+      <h1>Start With Your Application</h1>
+      <p class="lede">Fill in the partner form first, then the test opens here.</p>
+      <a class="btn btn-primary btn-lg" href="subcontract.html#apply" style="margin-top:20px;">Go to the Partner Form</a>
+    </div>
+
+    <div id="quizStep" style="display:none;">
+      <span class="eyebrow">Partner Application &middot; Step 2 of 2</span>
+      <h1 id="quizHeading" tabindex="-1">Cleaning Knowledge Test</h1>
+      <p class="lede">30 questions, about 10 minutes. A score of 80% or higher moves you to the interview.</p>
+      <div class="qz-sticky"><p class="qz-progress" id="qzProgress" aria-live="polite"></p></div>
+      <form class="form-card" id="quizForm" style="text-align:left;" novalidate></form>
+      <div class="qz-alert" id="quizError" role="alert" tabindex="-1" style="margin-top:16px;"></div>
+      <div class="center" style="margin-top:16px;">
+        <button class="btn btn-primary btn-lg" id="submitQuizBtn" type="button">Send My Application</button>
+        <p class="note form-privacy" style="margin-top:14px;">We use your details and answers to consider you for contract work. The test is scored automatically. The owner personally makes every final decision, and you can ask for a person to look at your result. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
+      </div>
+    </div>
+
+    <div id="resultStep" style="display:none;text-align:center;">
+      <h1 id="resultHeading" tabindex="-1"></h1>
+      <p class="lede" id="resultText"></p>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<script src="site.js?v=20261221b"></script>
+<script src="assets/api.js?v=20261205"></script>
+<script src="assets/contractor-test.js?v=20261222a"></script>
+</body>
+</html>
