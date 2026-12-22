@@ -14,9 +14,10 @@
 <meta name="theme-color" content="#995ec9">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222e">
+<link rel="stylesheet" href="look.css?v=20261222f">
 <script>document.documentElement.className+=" js";</script>
 <style>
+  #bookingsWrap { overflow-x:auto; }
   .booking-table { width:100%; border-collapse:collapse; margin-top:24px; }
   .booking-table th, .booking-table td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border, #e5dcf0); font-size:.92rem; }
   .status-pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; }
@@ -68,13 +69,13 @@
     <div id="loggedIn" style="display:none;">
       <span class="eyebrow">My Account</span>
       <h1 id="welcomeHeading">Welcome</h1>
-      <p class="lede">Here's your booking history.</p>
+      <p class="lede">Here's your booking history. Open a packet to see what's booked, what's been done and ideas for next time.</p>
 
       <div id="bookingsWrap">
         <p class="note" id="emptyState" style="display:none;">You haven't made any bookings yet. <a href="booking.html" style="color:var(--lav-700);font-weight:700;">Book your first cleaning</a>.</p>
         <table class="booking-table" id="bookingsTable" style="display:none;">
           <thead>
-            <tr><th>Date Requested</th><th>Service</th><th>Home Size</th><th>Area</th><th>Total</th><th>Status</th><th>Review</th></tr>
+            <tr><th>Date Requested</th><th>Packet</th><th>Service</th><th>Home Size</th><th>Area</th><th>Total</th><th>Status</th><th>Review</th></tr>
           </thead>
           <tbody id="bookingsBody"></tbody>
         </table>
@@ -96,7 +97,7 @@
 </footer>
 
 <script src="site.js?v=20261222c"></script>
-<script src="assets/chat-widget.js?v=20261222d"></script>
+<script src="assets/chat-widget.js?v=20261222e"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script>
 apiFetch('/api/auth/me').then(function (user) {
@@ -124,6 +125,7 @@ apiFetch('/api/auth/me').then(function (user) {
     var h = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); };
     tr.innerHTML =
       '<td>' + new Date(b.createdAt).toLocaleDateString() + '</td>' +
+      '<td>' + (b.status === 'CANCELLED' ? '—' : '<a class="btn btn-ghost" href="packet.html?booking=' + encodeURIComponent(b.id) + '" aria-label="Open the packet for ' + h(b.service) + ', ' + new Date(b.createdAt).toLocaleDateString() + '">Open Packet</a>') + '</td>' +
       '<td>' + h(b.service) + '</td>' +
       '<td>' + h(b.homeSize) + '</td>' +
       '<td>' + h(b.area) + '</td>' +

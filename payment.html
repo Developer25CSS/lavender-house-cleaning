@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://lavenderhousecleaning.company/payment">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222e">
+<link rel="stylesheet" href="look.css?v=20261222f">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -188,6 +188,7 @@
       <div class="more">
         <button type="button" class="more-btn" aria-expanded="false" aria-controls="moreList">More</button>
         <div class="more-list" id="moreList">
+          <a href="packet.html">Your Cleaning Packet</a>
           <a href="organizing.html">Home Organizing</a>
           <a href="about.html">About Us</a>
           <a href="faq.html">Questions</a>
@@ -411,6 +412,7 @@
           <li><a href="services.html">Move In / Move Out</a></li>
           <li><a href="services.html">AirBnB &amp; Vacation Rentals</a></li>
           <li><a href="organizing.html">Home Organizing</a></li>
+          <li><a href="packet.html">Your Cleaning Packet</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -463,8 +465,10 @@
 </div>
 
 <script src="site.js?v=20261222c"></script>
-<script src="assets/chat-widget.js?v=20261222d"></script>
+<script src="assets/chat-widget.js?v=20261222e"></script>
 <script src="assets/api.js?v=20261205"></script>
+<script src="assets/features-config.js?v=20261222b"></script>
+<script src="assets/packet.js?v=20261222a"></script>
 <script>
 /* ============================================================
    PAYMENT ENGINE
@@ -562,6 +566,16 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
     var link = kind === 'other' ? STRIPE.invoice : STRIPE.full;
 
     if (link && kind === 'other') { window.location.href = link; return; }
+    // Keep the choices in this browser tab for the customer's packet (packet.html)
+    if (window.LH_PACKET) {
+      var P = window.LH_PACKET, old = P.load() || {}, same = old.key === s.svc && old.tier === s.size && old.total === s.total, pk = same ? old : { name: old.name || '', date: old.date || '', time: old.time || '', area: old.area || '' };
+      if (!same) {
+        pk.key = s.svc; pk.tier = s.size; pk.size = window.LH_CONFIG.sizeTiers[s.size]; pk.addons = s.addons.join(', '); pk.addonTotal = s.extra;
+        pk.total = s.total; pk.priceText = s.total === null ? 'Custom quote' : '$' + s.total;
+        pk.lines = s.total === null ? [] : [{ t: SVC_LABEL[s.svc] + ' (' + SIZE_LABEL[s.size] + ')', v: '$' + s.base }].concat(s.extra ? [{ t: 'Extras', v: '+$' + s.extra }] : [], [{ t: 'Total', v: '$' + s.total }]);
+      }
+      P.save(pk);
+    }
     if (link && s.total !== null) {
       sheet.innerHTML = '<h3>Secure Checkout</h3>' +
         '<div class="big-total">$' + amount + '</div>' +
@@ -570,6 +584,7 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
         '<p>On the next page, enter <strong>$' + amount + '</strong> as the amount, then pay with card, Apple Pay or Link. Payments are processed securely by Stripe.</p>' +
         '<div class="modal-actions">' +
           '<a class="btn btn-primary btn-lg" href="' + link + '">Continue to Secure Checkout &rarr;</a>' +
+          '<a class="btn btn-ghost" href="packet.html">See My Cleaning Packet</a>' +
           '<button class="btn btn-ghost" data-close>Back</button>' +
         '</div>';
       sheet.querySelector('[data-close]').addEventListener('click', closeModal);
@@ -610,7 +625,7 @@ var SVC_LABEL  = { basic:"Basic Cleaning", standard:"Detailed Standard", deep:"D
     sheet.innerHTML = '<div style="font-size:2.4rem;line-height:1;">&#10024;</div><h3>Payment received &mdash; thank you!</h3>' +
       '<p>Your receipt is on its way to your email. We\'ll call or text you to confirm your cleaning date and time.</p>' +
       '<p class="note">Questions? Call or text 442.588.0028.</p>' +
-      '<div class="modal-actions"><a class="btn btn-primary btn-lg" href="index.html">Back to Home</a><button class="btn btn-ghost" data-close>Close</button></div>';
+      '<div class="modal-actions"><a class="btn btn-primary btn-lg" href="packet.html">Get My Cleaning Packet</a><button class="btn btn-ghost" data-close>Close</button></div>';
     sheet.querySelector('[data-close]').addEventListener('click', closeModal);
     modal.classList.add('on'); document.body.style.overflow = 'hidden';
     if (history.replaceState) history.replaceState(null, '', location.pathname);

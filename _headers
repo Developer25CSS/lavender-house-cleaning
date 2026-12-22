@@ -17,6 +17,8 @@
 /account*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+/packet*
+  Cache-Control: no-store
 /login*
   X-Robots-Tag: noindex, nofollow
 /signup*

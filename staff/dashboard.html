@@ -207,7 +207,7 @@ function renderBookingRow(b) {
 
   tr.innerHTML =
     '<td>' + new Date(b.createdAt).toLocaleDateString() + '</td>' +
-    '<td>' + h(b.name) + '</td>' +
+    '<td>' + h(b.name) + '<br><a href="../packet.html?booking=' + encodeURIComponent(b.id) + '" style="color:var(--lav-700);font-weight:600;">Open packet</a></td>' +
     '<td>' + h(b.phone) + '<br>' + h(b.email) + '</td>' +
     '<td>' + h(b.service) + '</td>' +
     '<td>' + h(b.homeSize) + '</td>' +

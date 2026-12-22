@@ -150,6 +150,7 @@
     if (plan) { try { sessionStorage.removeItem("lh_plan"); } catch (e) {} window.LH_fillEstimate(plan); }
     window.addEventListener("pagehide", function () {
       if (lastCalc && lastCalc.ready) try { sessionStorage.setItem("lh_est", JSON.stringify({ service: C.serviceNames[S.service], size: homeSizeOption(), mid: lastCalc.mid, text: summaryText() })); } catch (e) {}
+      if (lastCalc && (lastCalc.ready || lastCalc.custom) && window.LH_PACKET) window.LH_PACKET.save(packData());
     });
   } else {
     saved = stored("lh_est");
@@ -327,103 +328,39 @@
     box.innerHTML = sent
       ? '<div class="big">&#10024;</div><h3 style="margin:10px 0 6px;">Estimate sent, ' + first + '!</h3>' +
         '<p>We\'ll call or text <strong>' + esc($("estPhone").value) + '</strong> shortly to confirm your flat rate. Your estimate number is <strong>' + estId + '</strong>.</p>' + photoNote +
-        '<div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="openings.html">Pick an Open Slot</a><a class="btn btn-ghost" href="payment.html">See Pay Options</a></div>'
+        '<div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="openings.html">Pick an Open Slot</a><a class="btn btn-ghost" href="payment.html">See Pay Options</a><a class="btn btn-ghost" href="packet.html">Get My Cleaning Packet</a></div>'
       : '<div class="big">&#128172;</div><h3 style="margin:10px 0 6px;">Almost there, ' + first + '</h3>' +
         '<p>We couldn\'t send your estimate online just now. Tap below to text it to us &mdash; it\'s already filled in.</p>' +
         '<div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="' + smsLink("Hi! Here's my instant estimate.\n" + notes) + '">Text My Estimate</a><a class="btn btn-ghost" href="tel:14425880028">Call 442.588.0028</a></div>';
     [].forEach.call(form.children, function (c) { if (!c.matches("h3,.sub")) c.style.display = "none"; });
     form.appendChild(box); box.focus({ preventScroll: true });
+    if (window.LH_PACKET) window.LH_PACKET.save(packData());
     if (window.LH_prefill) window.LH_prefill();
   }
 
-  /* ---------- PDF ---------- */
-  function loadJsPdf() {
-    if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
-    return new Promise(function (res, rej) {
-      var s = document.createElement("script");
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
-      // Integrity hash: the browser refuses the file if it was ever tampered with.
-      s.integrity = "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==";
-      s.crossOrigin = "anonymous"; s.referrerPolicy = "no-referrer";
-      s.onload = function () { window.jspdf ? res(window.jspdf.jsPDF) : rej(); };
-      s.onerror = rej; document.head.appendChild(s);
-    });
-  }
-  function loadImg(src) {
-    return new Promise(function (res) {
-      var i = new Image(); i.onload = function () {
-        var c = document.createElement("canvas"); c.width = i.width; c.height = i.height;
-        c.getContext("2d").drawImage(i, 0, 0); try { res(c.toDataURL("image/png")); } catch (e) { res(null); }
-      }; i.onerror = function () { res(null); }; i.src = src;
-    });
+  /* ---------- Cleaning packet: the estimate download and packet.html (assets/packet.js) ---------- */
+  function packData() {
+    var o = lastCalc || {}, whole = o.ready && !o.partial, name = $("estLabel").value.trim() || ($("estName") && $("estName").value.trim()) || "";
+    return {
+      name: name, key: S.service, size: S.beds == null || S.service === "office" ? "" : homeSizeOption(), tier: S.beds == null || S.service === "office" ? null : Math.min(sizeIndex(), 6), rooms: sizeLabel(),
+      total: whole ? o.mid : null, priceText: o.custom ? "Custom quote" : whole ? money(o.low) + " \u2013 " + money(o.high) : o.ready ? "From " + money(o.low) : "",
+      lines: (o.lines || []).map(function (l) { return { t: l.t, v: l.v }; }).concat(whole ? [{ t: "Expected price", v: money(o.mid) }] : []),
+      addons: C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); }).join(", "),
+      addonTotal: C.addons.reduce(function (t, a) { return t + (S.addons[a.id] ? a.price * qty(a.id) : 0); }, 0),
+      freq: { once: "One time", weekly: "Weekly", biweekly: "Every 2 weeks", monthly: "Every 4 weeks" }[S.freq] || "", recurring: (C.recurring[S.freq] || 0) > 0,
+      pets: S.pets === "yes" ? "Yes" : S.pets === "no" ? "No" : "", date: $("estDate") ? $("estDate").value : "", notes: $("estNotes") ? $("estNotes").value.trim() : "", id: estId,
+      photos: S.photos.filter(function (p) { return p.data; })
+    };
   }
   function downloadPdf() {
     var o = lastCalc || {}, msg = $("estDlMsg");
-    if (!o.ready && !o.custom) { msg.style.color = "#8c1d18"; msg.textContent = "Answer a few questions first so your estimate has a price."; return; }
-    var btn = $("estPdf"); btn.disabled = true; msg.style.color = ""; msg.textContent = "Preparing your PDF…";
-    Promise.all([loadJsPdf(), loadImg("brand/mark-256.png")]).then(function (r) {
-      var JsPDF = r[0], logo = r[1];
-      var doc = new JsPDF({ unit: "pt", format: "letter" }), W = 612, M = 48, y = 48;
-      var ink = [74, 66, 96], body = [111, 104, 133], lav = [132, 80, 176];
-      doc.setFillColor(251, 248, 253); doc.rect(0, 0, W, 120, "F");
-      if (logo) doc.addImage(logo, "PNG", M, 28, 64, 64);
-      doc.setFont("times", "bold"); doc.setFontSize(22); doc.setTextColor.apply(doc, ink);
-      doc.text("Lavender House Cleaning", M + 78, 56);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor.apply(doc, body);
-      doc.text("442.588.0028  ·  info@lavenderhousecleaning.company  ·  lavenderhousecleaning.company", M + 78, 74);
-      doc.setFontSize(9); doc.text("Estimate " + estId + "  ·  " + new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), M + 78, 90);
-      y = 150;
-      var who = $("estLabel").value.trim() || ($("estName") && $("estName").value.trim());
-      doc.setFont("times", "bold"); doc.setFontSize(18); doc.setTextColor.apply(doc, ink);
-      doc.text("Your Cleaning Estimate" + (who ? " for " + who : ""), M, y); y += 26;
-      // price block
-      doc.setFillColor.apply(doc, lav); doc.roundedRect(M, y, W - 2 * M, 78, 10, 10, "F");
-      doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(9);
-      doc.text("ESTIMATED PRICE PER VISIT", M + 20, y + 24);
-      doc.setFont("times", "bold"); doc.setFontSize(28);
-      doc.text(o.custom ? "Custom quote" : (o.partial ? "From " + money(o.low) : money(o.low) + " – " + money(o.high)), M + 20, y + 58);
-      y += 104;
-      // details
-      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, ink); doc.text("YOUR ANSWERS", M, y); y += 8;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor.apply(doc, body);
-      summaryText().split("\n").slice(1, -2).forEach(function (l) {
-        var p = l.split(": "); y += 17;
-        doc.setTextColor.apply(doc, body); doc.text(p[0], M, y);
-        doc.setTextColor.apply(doc, ink); doc.text(doc.splitTextToSize(p.slice(1).join(": "), 330)[0], M + 140, y);
-      });
-      y += 30;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.text("PRICE BREAKDOWN", M, y); y += 6;
-      doc.setFontSize(10.5);
-      o.lines.forEach(function (l) {
-        y += 20; doc.setDrawColor(238, 231, 246); doc.line(M, y + 6, W - M, y + 6);
-        doc.setFont("helvetica", "normal"); doc.setTextColor.apply(doc, body); doc.text(l.t, M, y);
-        doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, l.minus ? [47, 122, 79] : ink);
-        doc.text(l.v.replace("−", "-"), W - M, y, { align: "right" });
-      });
-      if (o.ready && !o.partial) {
-        y += 24; doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, ink); doc.setFontSize(12);
-        doc.text("Expected price", M, y); doc.text(money(o.mid), W - M, y, { align: "right" });
-      }
-      // photos
-      var ph = S.photos.filter(function (p) { return p.data; });
-      if (ph.length) {
-        y += 34; if (y > 600) { doc.addPage(); y = 60; }
-        doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, ink); doc.text("YOUR PHOTOS", M, y); y += 10;
-        var cw = (W - 2 * M - 20) / 3, ch = cw * 0.72;
-        ph.forEach(function (p, i) {
-          var cx = M + (i % 3) * (cw + 10), cy = y + Math.floor(i / 3) * (ch + 10);
-          if (cy + ch > 740) return;
-          var k = Math.min(cw / p.w, ch / p.h), iw = p.w * k, ih = p.h * k;
-          doc.addImage(p.data, "JPEG", cx + (cw - iw) / 2, cy + (ch - ih) / 2, iw, ih);
-        });
-        y += Math.ceil(ph.length / 3) * (ch + 10);
-      }
-      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, body);
-      doc.text(doc.splitTextToSize("This is a preliminary range based on your answers. Your final flat rate is confirmed with you before we start. Bring this estimate number to your call or text: " + estId + ".", W - 2 * M), M, 752);
-      doc.save("lavender-house-cleaning-estimate-" + estId + ".pdf");
-      msg.textContent = "Downloaded estimate " + estId + ". Bring it to your consultation.";
+    if (!o.ready && !o.custom) { msg.style.color = "#8c1d18"; msg.textContent = "Answer a few questions first so your packet has a price."; return; }
+    var btn = $("estPdf"); btn.disabled = true; msg.style.color = ""; msg.textContent = "Preparing your packet\u2026";
+    var d = packData(); window.LH_PACKET.save(d);
+    window.LH_PACKET.pdf(d).then(function () {
+      msg.innerHTML = 'Your packet is downloaded. <a href="packet.html">See it on screen or print it</a>.';
     }).catch(function () {
-      msg.style.color = "#8c1d18"; msg.textContent = "Couldn't build the PDF on this device. Text us and we'll send it: 442.588.0028.";
+      msg.style.color = "#8c1d18"; msg.innerHTML = 'The download didn\'t work on this device. <a href="packet.html">Open your packet and print it instead</a>.';
     }).then(function () { btn.disabled = false; });
   }
 
@@ -588,11 +525,19 @@
     }).then(function () { finish(true); }).catch(function () { finish(false); });
     function finish(ok) {
       btn.disabled = false;
+      if (window.LH_PACKET) {
+        var P = window.LH_PACKET, k = P.serviceKey($("slService").value), old = P.load(), d = old && old.key === k && !organizing && old.size === $("slSize").value ? old : { key: k, service: $("slService").value, size: $("slSize").value, tier: P.tierOf($("slSize").value) };
+        d.name = $("slName").value.trim();
+        if (s) { d.date = s.key; d.time = w.time; d.area = s.area; }
+        if (!d.total && !d.priceText && d.tier != null && C.rates[k]) { d.total = d.tier < 6 ? C.rates[k][d.tier] : null; if (d.tier === 6) d.priceText = "From " + money(C.rates[k][6]); }
+        if (s && s.discount && d.total) { var was = d.total; d.total = Math.round(was * (1 - s.discount)); d.priceText = money(d.total); d.lines = (d.lines || []).filter(function (l) { return l.t !== "Expected price"; }).concat([{ t: "Crew nearby savings (" + Math.round(s.discount * 100) + "%)", v: "\u2212" + money(was - d.total) }, { t: "Expected price", v: money(d.total) }]); }
+        P.save(d);
+      }
       var box = document.createElement("div"); box.className = "est-done"; box.tabIndex = -1;
       box.innerHTML = ok
         ? '<div class="big">&#10024;</div><h3 style="margin:10px 0 6px;">' + (s ? "Slot requested!" : "You're on the list!") + "</h3><p>" +
           (s ? "We're holding " + esc(dayName(s.date)) + " " + esc(w.time) + " for you and will text <strong>" + esc($("slPhone").value) + "</strong> to confirm." : "We'll text <strong>" + esc($("slPhone").value) + "</strong> the moment a slot opens near you.") +
-          '</p><button type="button" class="btn btn-primary" style="margin-top:16px;" data-close>Done</button>'
+          '</p><div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="packet.html">Get My Cleaning Packet</a><button type="button" class="btn btn-ghost" data-close>Done</button></div>'
         : '<div class="big">&#128172;</div><h3 style="margin:10px 0 6px;">Text us to lock it in</h3><p>We couldn\'t send this online just now. Your request is filled in &mdash; just hit send.</p>' +
           '<a class="btn btn-primary" style="margin-top:16px;" href="' + smsLink("Hi! " + notes + "\nName: " + $("slName").value + "\nService: " + $("slService").value + "\nSize: " + $("slSize").value) + '">Text My Request</a>';
       sf.style.display = "none"; sf.parentNode.appendChild(box); box.focus();
