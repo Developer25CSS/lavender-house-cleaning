@@ -122,6 +122,24 @@
     show(1); calc();
   }
 
+  // Extras are true (one) or a count, when the floor plan asked room by room.
+  function qty(id) { return S.addons[id] === true ? 1 : +S.addons[id] || 0; }
+
+  // Called by the floor plan: copies its answers in, then starts at the first open question.
+  window.LH_fillEstimate = function (d) {
+    if (!form) return;
+    S.service = d.service; S.beds = d.beds; S.baths = d.baths; S.sqft = d.sqft; S.addons = d.addons || {}; if (d.pets) S.pets = d.pets; S.plan = d.notes || "";
+    [].forEach.call(form.querySelectorAll("[data-group]"), function (g) {
+      var key = g.getAttribute("data-group");
+      [].forEach.call(g.querySelectorAll("button[data-val]"), function (b) { var v = b.getAttribute("data-val"); b.setAttribute("aria-pressed", (key === "addons" ? !!S.addons[v] : String(S[key]) === v) ? "true" : "false"); });
+    });
+    var bar = $("estFrom");
+    bar.hidden = false; bar.firstChild.textContent = "From your floor plan: " + C.serviceNames[S.service] + ", " + sizeLabel() + ". ";
+    calc(); show(S.zip.length === 5 ? 4 : 1);
+    document.getElementById("estimate").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    $(S.zip.length === 5 ? "estNext" : "estZip").focus({ preventScroll: true });
+  };
+
   function skipsSize() { return S.service === "office"; }
   function show(n) {
     step = n;
@@ -150,12 +168,13 @@
     if (err) { $("estErr").textContent = err; return; }
     if (step === TOTAL) return submitEstimate();
     var n = step + 1;
+    if (step === 1 && S.plan) n = 4;
     if (step === 2 && skipsSize()) n = 7;
     show(n);
     if (n === 7) $("estNext").innerHTML = S.photos.length ? "Next &rarr;" : "Skip &amp; continue &rarr;";
     scrollToForm();
   }
-  function back() { var n = step - 1; if (step === 7 && skipsSize()) n = 2; show(Math.max(1, n)); scrollToForm(); }
+  function back() { var n = step - 1; if (step === 7 && skipsSize()) n = 2; if (step === 4 && S.plan) n = 1; show(Math.max(1, n)); scrollToForm(); }
   function scrollToForm() {
     var r = form.getBoundingClientRect();
     if (r.top < 70 || r.top > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + r.top - 100, behavior: "smooth" });
@@ -199,7 +218,7 @@
       lo *= 1 - disc; hi *= 1 - disc;
     }
     C.addons.forEach(function (a) {
-      if (S.addons[a.id]) { out.lines.push({ t: a.name, v: "+" + money(a.price) }); lo += a.price; hi += a.price; }
+      if (S.addons[a.id]) { var q = qty(a.id); out.lines.push({ t: a.name + (q > 1 ? " × " + q : ""), v: "+" + money(a.price * q) }); lo += a.price * q; hi += a.price * q; }
     });
     if (S.pets === "yes") out.lines.push({ t: "Pets in the home", v: "Noted" });
     out.low = r5(lo); out.high = r5(hi); if (out.high <= out.low) out.high = out.low + 10;
@@ -259,7 +278,8 @@
       out.push("Pets: " + (S.pets === "yes" ? "Yes" : S.pets === "no" ? "No" : "—"));
       out.push("Frequency: " + ({ once: "One time", weekly: "Weekly", biweekly: "Every 2 weeks", monthly: "Every 4 weeks" }[S.freq] || "—"));
     }
-    var ad = C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name; });
+    if (S.plan) out.push(S.plan);
+    var ad = C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); });
     out.push("Add-ons: " + (ad.join(", ") || "None"));
     out.push("Estimate: " + (o.custom ? "Custom quote" : o.ready ? money(o.low) + "–" + money(o.high) + " (expected " + money(o.mid) + ")" : "—"));
     out.push("Photos uploaded: " + S.photos.length);
@@ -277,7 +297,7 @@
     post({
       name: $("estName").value.trim(), phone: $("estPhone").value.trim(), email: $("estEmail").value.trim(),
       homeSize: homeSizeOption(), service: C.serviceNames[S.service], area: "ZIP " + S.zip + zipTag(),
-      addons: C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name; }).join(", "),
+      addons: C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); }).join(", "),
       notes: notes, totalPrice: o.ready ? o.mid : null
     }).then(function () { done(true); }).catch(function () { done(false, notes); });
   }

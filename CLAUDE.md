@@ -41,7 +41,8 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 ## Stack
 - Static HTML/CSS/JS, no build step. Hosted on Cloudflare Pages from this repo's `main` branch. `.html` URLs redirect (308) to clean URLs.
 - Backend: separate repo `lavender-house-cleaning-api` (Cloudflare Worker + D1 database) at `https://api.lavenderhousecleaning.company`. Front-end helper: `assets/api.js` (`apiFetch`).
-- Design system and tokens: `style.css` (lavender `#995ec9`, mauve, cream). Keep the existing colors and layout.
+- Design: "The Floor Plan" look (owner's choice, Dec 2026) in `look.css`, loaded last on every house page over the tokens in `style.css` (lavender `#995ec9`, mauve, cream). Square corners, 1.5px ink lines, Jost lettering (self-hosted), diamond markers, no shadows, gradients or emoji icons. Text and buttons use `--lav-700`, never `#995ec9`. Keep the colors.
+- `assets/floorplan.js` — homepage floor plan builder: rooms, questions, price (from `features-config.js`), then hands the answers to the Instant Estimate through `LH_fillEstimate`.
 - Feature files:
   - `assets/features.js` + `assets/features-config.js` — Instant Estimate (8 steps, PDF via jsPDF) and Open Cleaning Slots. Owner-editable settings live in the config file.
   - `assets/subcontract.js` — partner page settings (split, plans, examples).

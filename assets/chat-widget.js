@@ -56,7 +56,7 @@
     bubble.setAttribute('aria-label', 'Open chat');
     bubble.setAttribute('aria-expanded', 'false');
     bubble.className = 'cw-bubble';
-    bubble.style.cssText = 'position:fixed;right:20px;width:56px;height:56px;border-radius:50%;' +
+    bubble.style.cssText = 'position:fixed;right:20px;width:56px;height:56px;border-radius:0;' +
       'background:var(--lav-700,#6f57b4);color:#fff;border:none;font-size:24px;cursor:pointer;' +
       'box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:9999;';
 
@@ -65,7 +65,7 @@
     panel.setAttribute('role', 'region');
     panel.setAttribute('aria-label', 'Chat assistant');
     panel.style.cssText = 'position:fixed;right:20px;width:320px;max-width:calc(100vw - 40px);' +
-      'max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.28);' +
+      'max-height:70vh;background:#fff;border-radius:0;border:4px solid #4a4260;box-shadow:none;' +
       'display:none;flex-direction:column;overflow:hidden;z-index:9999;font-family:inherit;';
 
     panel.innerHTML =
@@ -87,7 +87,7 @@
 
     function addMessage(html, fromUser) {
       var msg = document.createElement('div');
-      msg.style.cssText = 'margin-bottom:10px;padding:8px 12px;border-radius:10px;max-width:85%;' +
+      msg.style.cssText = 'margin-bottom:10px;padding:8px 12px;border-radius:0;max-width:85%;' +
         (fromUser ? 'background:var(--cream,#f4eef8);margin-left:auto;' : 'background:#f1f1f1;');
       // What the visitor types is shown as plain text, never as HTML (stops XSS).
       if (fromUser) msg.textContent = html; else msg.innerHTML = html;
@@ -104,7 +104,7 @@
     TOPICS.forEach(function (t) {
       var btn = document.createElement('button');
       btn.textContent = t.label;
-      btn.style.cssText = 'font-size:.78rem;padding:5px 10px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;';
+      btn.style.cssText = 'font-size:.78rem;padding:5px 10px;border-radius:0;border:1.5px solid #4a4260;background:#fff;cursor:pointer;';
       btn.addEventListener('click', function () { respond(t.label); });
       quick.appendChild(btn);
     });

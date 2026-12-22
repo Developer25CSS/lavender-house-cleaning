@@ -27,6 +27,8 @@
 <link rel="canonical" href="https://lavenderhousecleaning.company/">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="stylesheet" href="assets/features.css?v=20261221a">
+<link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="look.css?v=20261222a">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -200,49 +202,43 @@
 </header>
 
 <main id="main">
-<!-- ================= HERO ================= -->
-<section class="hero" data-petals="14" data-petal-style="lavender">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow" data-reveal>Pueblo &middot; Colorado Springs Area &middot; Woodland Park &middot; Limon &middot; Durango</span>
-      <h1>A Spotless Home,<br>Without Lifting a Finger</h1>
-      <p class="lede">Professional maids for homes &mdash; deep cleaning, move-outs, AirBnB turnovers and weekly housekeeping. Flat, affordable pricing with no hidden fees.</p>
-      <div class="hero-badges">
-        <span class="pill">✓ Bonded &amp; Insured</span>
-        <span class="pill">✓ Same-Day Available</span>
-        <span class="pill">✓ Open 7 Days</span>
-        <span class="pill">✓ Flat-Rate Pricing</span>
-        <span class="pill">✓ Supplies Included</span>
+<!-- ================= FLOOR PLAN HERO ================= -->
+<section class="fp" id="floorPlan" aria-label="Build your floor plan">
+  <div class="wrap fp-grid">
+    <div class="fp-left">
+      <div class="fp-head">
+        <h1>A Spotless Home, <span>Without Lifting a Finger</span></h1>
+        <p class="lede">Deep cleaning, move-outs, AirBnB turnovers and weekly housekeeping. Build your floor plan, tap each room, and watch your price come together.</p>
       </div>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="#estimate">Get My Instant Estimate</a>
-        <a class="btn btn-ghost btn-lg" href="payment.html">Book &amp; Pay Online</a>
-        <a class="btn btn-ghost btn-lg" href="tel:14425880028"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg> Call 442.588.0028</a>
+      <div class="fp-controls">
+        <div id="fpCounts"></div>
+        <div class="fp-extra" id="fpExtra" role="group" aria-label="Add a room"></div>
+        <div class="fp-row"><label for="fpService">Cleaning</label><select id="fpService"></select></div>
+        <div class="fp-size">
+          <div class="fp-size-top"><label for="fpTier">Home size</label><output id="fpTierOut" for="fpTier"></output></div>
+          <input id="fpTier" type="range" min="0" max="6" step="1" value="2" aria-describedby="fpSizeNote">
+          <p id="fpSizeNote" style="font-size:1rem;margin:-4px 0 14px;"></p>
+        </div>
       </div>
-      <div class="hero-proof">
-        <span class="stars">★★★★★</span>
-        <span class="txt"><strong>Loved by local families</strong> &mdash; in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, Colorado.</span>
+      <div class="fp-price">
+        <div class="fp-price-top"><span style="color:var(--ink);font-size:1.12rem;">Starting at</span><output id="fpPrice" aria-live="polite"></output></div>
+        <p id="fpPriceNote" style="margin-top:8px;"></p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" id="fpGo" href="#estimate">Continue My Estimate</a>
+          <a class="btn btn-ghost btn-lg" href="tel:14425880028">Call 442.588.0028</a>
+        </div>
       </div>
     </div>
-
-    <div class="hero-media" data-reveal="scale" data-delay="120">
-      <div class="photo">
-        <img src="photos/hero.jpg" alt="Beautifully cleaned high-end living room with panoramic views" loading="eager">
+    <div class="fp-right">
+      <div class="fp-draw">
+        <div class="fp-levels" id="fpLevels" role="group" aria-label="Choose a level" hidden></div>
+        <div class="fp-plan" id="fpPlan" role="group" aria-label="Your floor plan. Choose a room to answer its questions."></div>
+        <p class="note" style="text-align:left;margin-top:12px;">A sketch to help us price your home, not a survey. Some room photos are illustrations.</p>
       </div>
-      <div class="float-card tl">
-        <div>
-          <div class="big">$195</div>
-          <div class="lbl">Cleanings from</div>
-        </div>
-      </div>
-      <div class="float-card br">
-        <div>
-          <div class="big">7 Days</div>
-          <div class="lbl">A week, incl. same-day</div>
-        </div>
-      </div>
+      <div class="fp-ask" id="fpAsk"></div>
     </div>
   </div>
+  <noscript><div class="wrap"><p>Call or text 442.588.0028 for your price, or see our <a href="services.html">Services &amp; Pricing</a> page.</p></div></noscript>
 </section>
 
 <!-- ================= TRUST STRIP ================= -->
@@ -314,10 +310,9 @@
 <section>
   <div class="wrap split">
     <div class="media" data-reveal="left" data-parallax="0.05">
-      <img class="brandshot" src="assets/logo-mark.png" alt="Lavender House Cleaning logo" loading="lazy">
+      <img src="photos/primary-bath-after.jpg" alt="Illustration of a bright, freshly cleaned bathroom with a freestanding tub" width="1200" height="675" loading="lazy">
     </div>
     <div>
-      <img class="brand-badge" src="brand/mark-256.png" alt="Lavender House Cleaning — Est. 2017" width="256" height="256" loading="lazy" data-reveal>
       <span class="eyebrow" data-reveal>Why Choose Lavender</span>
       <h2>Cleaning You Can Actually Count On</h2>
       <p class="lede" style="margin-bottom:8px;">We're a local Colorado team, not a faceless franchise. We show up when we say we will, we bring everything we need, and we don't cut corners.</p>
@@ -348,7 +343,7 @@
 </section>
 
 <!-- ================= SERVICES ================= -->
-<section>
+<section class="bg-gold" style="border-top:var(--rule);border-bottom:var(--rule);">
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow" data-reveal>Our Services</span>
@@ -356,54 +351,11 @@
       <p class="lede">Every service uses our full room-by-room checklist &mdash; nothing skipped.</p>
     </div>
 
-    <div class="grid g4" data-stagger>
-      <a class="svc-card" href="services.html">
-        <div class="thumb">
-          <img class="brandshot" src="assets/logo-mark.png" alt="Lavender House Cleaning" loading="lazy">
-        </div>
-        <div class="body">
-          <span class="price-tag">From $195</span>
-          <h3>House Cleaning</h3>
-          <p>Basic and detailed standard cleans that keep your whole home fresh, week after week.</p>
-          <span class="more">View pricing →</span>
-        </div>
-      </a>
-
-      <a class="svc-card" href="services.html">
-        <div class="thumb">
-          <img class="brandshot" src="assets/logo-mark.png" alt="Lavender House Cleaning" loading="lazy">
-        </div>
-        <div class="body">
-          <span class="price-tag">From $350</span>
-          <h3>Deep Cleaning</h3>
-          <p>Top-to-bottom detail work: baseboards, buildup, grout, behind and under everything.</p>
-          <span class="more">View pricing →</span>
-        </div>
-      </a>
-
-      <a class="svc-card" href="services.html">
-        <div class="thumb">
-          <img class="brandshot" src="assets/logo-mark.png" alt="Lavender House Cleaning" loading="lazy">
-        </div>
-        <div class="body">
-          <span class="price-tag">From $425</span>
-          <h3>Move In / Move Out</h3>
-          <p>Get your deposit back or start fresh in a truly empty, truly spotless space.</p>
-          <span class="more">View pricing →</span>
-        </div>
-      </a>
-
-      <a class="svc-card" href="services.html">
-        <div class="thumb">
-          <img class="brandshot" src="assets/logo-mark.png" alt="Lavender House Cleaning" loading="lazy">
-        </div>
-        <div class="body">
-          <span class="price-tag">From $165</span>
-          <h3>AirBnB Turnover</h3>
-          <p>Fast, reliable guest-ready turnovers with linens changed and everything reset.</p>
-          <span class="more">View pricing →</span>
-        </div>
-      </a>
+    <div class="schedule">
+      <a href="services.html"><b>House Cleaning</b><p>Basic and detailed standard cleans that keep your whole home fresh, week after week.</p><span class="amt">from $195</span></a>
+      <a href="services.html"><b>Deep Cleaning</b><p>Top-to-bottom detail work: baseboards, buildup, grout, behind and under everything.</p><span class="amt">from $350</span></a>
+      <a href="services.html"><b>Move In / Move Out</b><p>Get your deposit back or start fresh in a truly empty, truly spotless space.</p><span class="amt">from $425</span></a>
+      <a href="services.html"><b>AirBnB Turnover</b><p>Fast, reliable guest-ready turnovers with linens changed and everything reset.</p><span class="amt">from $165</span></a>
     </div>
 
     <div class="center" style="margin-top:40px;">
@@ -425,6 +377,7 @@
       <form class="est-card" id="estForm" novalidate>
         <h3>Get Your Instant Estimate</h3>
         <p class="sub">Answer a few quick questions and see your price in about 2 minutes.</p>
+        <p class="est-from" id="estFrom" hidden><span></span><a href="#floorPlan">Change it</a></p>
         <div class="est-progress" aria-hidden="true"><span id="estBar"></span></div>
         <p class="est-stepnum" id="estStepNum" aria-live="polite">Step 1 of 8</p>
 
@@ -530,7 +483,7 @@
           <label class="drop" id="estDrop">
             <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
             <b>Tap to add photos</b>
-            <small>Or drag them here. Kitchens, bathrooms and problem spots help most. Up to 6 photos.</small>
+            <small>Or drag them here. Kitchens, bathrooms, problem spots, or your real floor plan. Up to 6 photos.</small>
             <input type="file" id="estFiles" accept="image/*" multiple>
           </label>
           <div class="thumbs" id="estThumbs"></div>
@@ -838,9 +791,10 @@
 </div>
 
 <script src="site.js?v=20261221b"></script>
-<script src="assets/chat-widget.js?v=20261221a"></script>
+<script src="assets/chat-widget.js?v=20261222a"></script>
 <script src="assets/api.js?v=20261205"></script>
 <script src="assets/features-config.js?v=20261221c"></script>
-<script src="assets/features.js?v=20261221c"></script>
+<script src="assets/features.js?v=20261222a"></script>
+<script src="assets/floorplan.js?v=20261222a"></script>
 </body>
 </html>
