@@ -17,6 +17,9 @@
   var BATHS = ["1", "1.5", "2", "2.5", "3", "4"];
   var st = { beds: 3, baths: 2, levels: 1, level: 1, tier: null, service: "standard", extra: { dining: false, office: false, laundry: false, closet: true }, room: "kitchen", ans: {} };
 
+  // Kept in this browser tab only, so "Change it" brings the plan back.
+  try { var old = JSON.parse(sessionStorage.getItem("lh_fp") || "null"); if (old) Object.keys(st).forEach(function (k) { if (k in old) st[k] = old[k]; }); if (old && old.pets) st.pets = old.pets; } catch (e) {}
+
   /* art: furniture lines in a small viewBox. floor: tint. ask: questions.
      A question with "add" uses the price of that add-on; the rest are notes for the crew. */
   var FLOOR = { t: "What kind of floor?", o: ["Carpet", "Hard floor", "Both"] };
@@ -234,9 +237,9 @@
   $("fpService").addEventListener("change", function () { st.service = this.value; price(); });
   $("fpTier").addEventListener("input", function () { st.tier = +this.value; price(); });
   $("fpGo").addEventListener("click", function (e) {
-    if (!window.LH_fillEstimate) return;
-    e.preventDefault();
-    window.LH_fillEstimate({ service: st.service, beds: String(st.beds), baths: String(st.baths), sqft: st.tier == null ? "0" : String(st.tier + 1), addons: addons(), pets: st.pets || "", notes: notes() });
+    var d = { service: st.service, beds: String(st.beds), baths: String(st.baths), sqft: st.tier == null ? "0" : String(st.tier + 1), addons: addons(), pets: st.pets || "", notes: notes() };
+    if (window.LH_fillEstimate) { e.preventDefault(); return window.LH_fillEstimate(d); }
+    try { sessionStorage.setItem("lh_plan", JSON.stringify(d)); sessionStorage.setItem("lh_fp", JSON.stringify(st)); } catch (x) {}
   });
   draw(); ask(); fixEnds(); root.classList.add("ready");
 })();

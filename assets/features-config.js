@@ -7,9 +7,9 @@ window.LH_CONFIG = {
 
   /* ---------- Service area ----------
      Core ZIPs (shown "Great news, we serve ..."). Ranges are inclusive.
-     Pueblo 81001–81008 · Briargate 80920 · Broadmoor 80906 · Black Forest 80908 · Peyton 80831
+     Pueblo 81001–81008 · Briargate 80920, 80924, 80908 · Broadmoor 80906 · Black Forest 80908 · Peyton 80831
      Woodland Park 80863, 80866 · Limon 80828 · Durango 81301–81303 */
-  zipRanges: [[81001, 81008], [80920, 80920], [80906, 80906], [80908, 80908], [80831, 80831], [80863, 80863], [80866, 80866], [80828, 80828], [81301, 81303]],
+  zipRanges: [[81001, 81008], [80920, 80920], [80924, 80924], [80906, 80906], [80908, 80908], [80831, 80831], [80863, 80863], [80866, 80866], [80828, 80828], [81301, 81303]],
   /* Nearby ZIPs we'll happily try to serve (all of Colorado) */
   nearbyRanges: [[80001, 81658]],
   nearbyMessage: "Good news, we're growing near you! Finish your estimate and we'll reach out to get you on the schedule.",

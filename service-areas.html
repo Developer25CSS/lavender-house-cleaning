@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://lavenderhousecleaning.company/service-areas">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222a">
+<link rel="stylesheet" href="look.css?v=20261222b">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -180,12 +180,22 @@
       <button class="drawer-close" aria-label="Close menu">✕</button>
       <a href="index.html">Home</a>
       <a href="services.html">Services &amp; Pricing</a>
-      <a href="index.html#estimate">Instant Estimate</a>
-      <a href="service-areas.html" class="active">Service Areas</a>
+      <a href="estimate.html">Instant Estimate</a>
+      <a href="openings.html">Open Times</a>
+      <a href="gallery.html">Before &amp; After</a>
+      <a href="service-areas.html" class="active" aria-current="page">Service Areas</a>
       <a href="booking.html">Book Now</a>
-      <a href="payment.html">Pay Online</a>
-      <a href="login.html" id="navAccountLink">Login</a>
-      <a href="hiring.html" class="hire">We're Hiring</a>
+      <div class="more">
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="moreList">More</button>
+        <div class="more-list" id="moreList">
+          <a href="about.html">About Us</a>
+          <a href="faq.html">Questions</a>
+          <a href="payment.html">Pay Online</a>
+          <a href="hiring.html">We're Hiring</a>
+          <a href="subcontract.html">Subcontract With Us</a>
+          <a href="login.html" id="navAccountLink">Login</a>
+        </div>
+      </div>
           <div class="drawer-cta">
         <a class="d-call" href="tel:14425880028"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg> Call 442.588.0028</a>
         <a class="d-text" href="sms:14425880028"><svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg> Text Us</a>
@@ -207,7 +217,7 @@
     <h1 data-reveal data-delay="80">Pueblo, the Springs Area<br>&amp; Beyond</h1>
     <p class="lede" data-reveal data-delay="160">We clean homes and vacation rentals in <strong>Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango</strong> &mdash; and we're happy to come to nearby communities too, including Colorado Springs and Castle Rock.</p>
     <div class="btn-row" data-reveal data-delay="240" style="margin-top:26px;justify-content:center;">
-      <a class="btn btn-primary btn-lg" href="index.html#estimate">Check My ZIP &amp; Price</a>
+      <a class="btn btn-primary btn-lg" href="estimate.html">Check My ZIP &amp; Price</a>
       <a class="btn btn-ghost btn-lg" href="tel:14425880028"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg> Call 442.588.0028</a>
     </div>
   </div>
@@ -227,7 +237,7 @@
     <div class="sec-head center">
       <span class="eyebrow" data-reveal>Our Towns</span>
       <h2 data-reveal data-delay="80">Find Your Town</h2>
-      <p class="lede" data-reveal data-delay="140">Here's where we clean. Live nearby? We'd love to hear from you.</p>
+      <p class="lede" data-reveal data-delay="140">Tap your ZIP code to see your price.</p>
     </div>
     <div class="region-grid" data-stagger>
       <details class="region" open data-reveal="scale" data-delay="0">
@@ -235,63 +245,76 @@
           <span class="rico">🏡</span>
           <span><b>Pueblo, CO</b><small>Pueblo County &middot; incl. Pueblo West</small></span>
         </summary>
-        <div class="cities"><span>ZIP 81001</span><span>ZIP 81003</span><span>ZIP 81004</span><span>ZIP 81005</span><span>ZIP 81006</span><span>ZIP 81007</span><span>ZIP 81008</span></div>
+        <div class="cities"><a href="estimate.html#81001">81001</a><a href="estimate.html#81002">81002</a><a href="estimate.html#81003">81003</a><a href="estimate.html#81004">81004</a><a href="estimate.html#81005">81005</a><a href="estimate.html#81006">81006</a><a href="estimate.html#81007">81007</a><a href="estimate.html#81008">81008</a></div>
       </details>
       <details class="region" open data-reveal="scale" data-delay="90">
         <summary>
           <span class="rico">🏙️</span>
           <span><b>Briargate, CO</b><small>Colorado Springs &middot; El Paso County</small></span>
         </summary>
-        <div class="cities"><span>ZIP 80920</span></div>
+        <div class="cities"><a href="estimate.html#80908">80908</a><a href="estimate.html#80920">80920</a><a href="estimate.html#80924">80924</a></div>
       </details>
       <details class="region" open data-reveal="scale" data-delay="0">
         <summary>
           <span class="rico">✨</span>
           <span><b>The Broadmoor, CO</b><small>Colorado Springs &middot; El Paso County</small></span>
         </summary>
-        <div class="cities"><span>ZIP 80906</span></div>
+        <div class="cities"><a href="estimate.html#80906">80906</a></div>
       </details>
       <details class="region" open data-reveal="scale" data-delay="0">
         <summary>
           <span class="rico">🌲</span>
           <span><b>Black Forest, CO</b><small>El Paso County</small></span>
         </summary>
-        <div class="cities"><span>ZIP 80908</span></div>
+        <div class="cities"><a href="estimate.html#80908">80908</a></div>
       </details>
       <details class="region" open data-reveal="scale" data-delay="90">
         <summary>
           <span class="rico">🌾</span>
-          <span><b>Peyton, CO</b><small>El Paso County</small></span>
+          <span><b>Peyton, CO</b><small>El Paso County &middot; incl. Falcon</small></span>
         </summary>
-        <div class="cities"><span>ZIP 80831</span></div>
+        <div class="cities"><a href="estimate.html#80831">80831</a></div>
       </details>
       <details class="region" open data-reveal="scale" data-delay="0">
         <summary>
           <span class="rico">⛰️</span>
           <span><b>Woodland Park, CO</b><small>Pikes Peak Region &middot; Teller County</small></span>
         </summary>
-        <div class="cities"><span>ZIP 80863</span><span>ZIP 80866</span></div>
+        <div class="cities"><a href="estimate.html#80863">80863</a><a href="estimate.html#80866">80866</a></div>
       </details>
       <details class="region" open data-reveal="scale" data-delay="90">
         <summary>
           <span class="rico">🚜</span>
           <span><b>Limon, CO</b><small>Eastern Plains &middot; Lincoln County</small></span>
         </summary>
-        <div class="cities"><span>ZIP 80828</span></div>
+        <div class="cities"><a href="estimate.html#80828">80828</a></div>
       </details>
       <details class="region" open data-reveal="scale" data-delay="0">
         <summary>
           <span class="rico">🏞️</span>
           <span><b>Durango, CO</b><small>La Plata County</small></span>
         </summary>
-        <div class="cities"><span>ZIP 81301</span><span>ZIP 81302</span><span>ZIP 81303</span></div>
+        <div class="cities"><a href="estimate.html#81301">81301</a><a href="estimate.html#81302">81302</a><a href="estimate.html#81303">81303</a></div>
       </details>
-      <details class="region" open data-reveal="scale" data-delay="90">
-        <summary>
-          <span class="rico">💜</span>
-          <span><b>Nearby? We'll come to you</b><small>Surrounding communities welcome</small></span>
-        </summary>
-        <div class="cities"><span>Colorado Springs</span><span>Falcon</span><span>Monument</span><span>Fountain</span><span>Castle Rock</span><span>Cañon City</span><span>and more</span></div>
+      <details class="region" open data-reveal="scale">
+        <summary><span><b>Colorado Springs, CO</b><small>Nearby &middot; we&rsquo;ll come to you</small></span></summary>
+        <div class="cities"><a href="estimate.html#80902">80902</a><a href="estimate.html#80903">80903</a><a href="estimate.html#80904">80904</a><a href="estimate.html#80905">80905</a><a href="estimate.html#80906">80906</a><a href="estimate.html#80907">80907</a><a href="estimate.html#80908">80908</a><a href="estimate.html#80909">80909</a><a href="estimate.html#80910">80910</a><a href="estimate.html#80911">80911</a><a href="estimate.html#80915">80915</a><a href="estimate.html#80916">80916</a><a href="estimate.html#80917">80917</a><a href="estimate.html#80918">80918</a><a href="estimate.html#80919">80919</a><a href="estimate.html#80920">80920</a><a href="estimate.html#80921">80921</a><a href="estimate.html#80922">80922</a><a href="estimate.html#80923">80923</a><a href="estimate.html#80924">80924</a><a href="estimate.html#80925">80925</a><a href="estimate.html#80926">80926</a><a href="estimate.html#80927">80927</a><a href="estimate.html#80928">80928</a><a href="estimate.html#80929">80929</a><a href="estimate.html#80930">80930</a><a href="estimate.html#80938">80938</a><a href="estimate.html#80939">80939</a><a href="estimate.html#80951">80951</a></div>
+      </details>
+      <details class="region" open data-reveal="scale">
+        <summary><span><b>Monument, CO</b><small>Nearby &middot; El Paso County</small></span></summary>
+        <div class="cities"><a href="estimate.html#80132">80132</a></div>
+      </details>
+      <details class="region" open data-reveal="scale">
+        <summary><span><b>Fountain, CO</b><small>Nearby &middot; El Paso County</small></span></summary>
+        <div class="cities"><a href="estimate.html#80817">80817</a></div>
+      </details>
+      <details class="region" open data-reveal="scale">
+        <summary><span><b>Castle Rock, CO</b><small>Nearby &middot; Douglas County</small></span></summary>
+        <div class="cities"><a href="estimate.html#80104">80104</a><a href="estimate.html#80108">80108</a><a href="estimate.html#80109">80109</a></div>
+      </details>
+      <details class="region" open data-reveal="scale">
+        <summary><span><b>Ca&ntilde;on City, CO</b><small>Nearby &middot; Fremont County</small></span></summary>
+        <div class="cities"><a href="estimate.html#81212">81212</a></div>
       </details>
     </div>
     <p class="note" style="margin-top:30px;">Don't see your town? Request a cleaning or call or text <a href="tel:14425880028" style="color:var(--lav-700);font-weight:700;">442.588.0028</a>. If we're not in your neighborhood yet, we'll save your details and you'll be the first to know when we are &mdash; it's coming soon.</p>
@@ -305,8 +328,8 @@
     </div>
     <div data-reveal="right">
       <span class="eyebrow" data-reveal>How It Works</span>
-      <h2>Local Crews, One Standard</h2>
-      <p class="lede" style="margin-bottom:8px;">Every town has its own local crew, so your cleaner knows your neighborhood and the drive time doesn't land on your bill.</p>
+      <h2>One Standard, Every Town</h2>
+      <p class="lede" style="margin-bottom:8px;">Wherever you live in our area, you get the same checklist and the same flat price, and the drive time doesn't land on your bill.</p>
       <ul class="check-list">
         <li>Same flat pricing in every community we serve</li>
         <li>Vacation-rental turnovers timed between check-out and check-in</li>
@@ -330,11 +353,11 @@
       <details open><summary>Which areas do you clean in?</summary>
         <div class="ans">Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango &mdash; plus nearby communities like Colorado Springs, Falcon, Monument and Castle Rock. If you're close by, just ask.</div></details>
       <details><summary>How do I check if my address is covered?</summary>
-        <div class="ans">Enter your ZIP code in the <a href="index.html#estimate" style="color:var(--lav-700);font-weight:700;">Instant Estimate</a>, or call or text 442.588.0028. Either way, we'll get back to you about scheduling.</div></details>
+        <div class="ans">Enter your ZIP code in the <a href="estimate.html" style="color:var(--lav-700);font-weight:700;">Instant Estimate</a>, or call or text 442.588.0028. Either way, we'll get back to you about scheduling.</div></details>
       <details><summary>I live outside your area. Can I still request a cleaning?</summary>
         <div class="ans">Yes, please do! We're expanding, and service is coming soon to more of Colorado. Send your request and we'll reach out as soon as we can schedule you.</div></details>
       <details><summary>Is the price the same everywhere?</summary>
-        <div class="ans">Yes. Same flat rates by square footage in every community we serve. What can differ is availability, so check the open slots on our homepage.</div></details>
+        <div class="ans">Yes. Same flat rates by square footage in every community we serve. What can differ is availability, so check our <a href="openings.html" style="color:var(--lav-700);font-weight:700;">Open Times</a>.</div></details>
       <details><summary>Can you handle vacation-rental turnovers?</summary>
         <div class="ans">Yes. Give us your check-out and check-in times and we'll fit the clean between them, including linens, restock and a guest-ready staging pass.</div></details>
     </div>
@@ -377,6 +400,11 @@
         <h4>Company</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="estimate.html">Instant Estimate</a></li>
+          <li><a href="openings.html">Open Times</a></li>
+          <li><a href="gallery.html">Before &amp; After</a></li>
+          <li><a href="faq.html">Questions</a></li>
           <li><a href="services.html">Pricing</a></li>
           <li><a href="service-areas.html">Service Areas</a></li>
           <li><a href="booking.html">Book Now</a></li>
@@ -417,8 +445,8 @@
   <a class="mb-pay" href="payment.html"><svg class="i" aria-hidden="true"><use href="#i-card"></use></svg> Book &amp; Pay</a>
 </div>
 
-<script src="site.js?v=20261221b"></script>
-<script src="assets/chat-widget.js?v=20261222a"></script>
+<script src="site.js?v=20261222b"></script>
+<script src="assets/chat-widget.js?v=20261222b"></script>
 <script src="assets/api.js?v=20261205"></script>
 </body>
 </html>

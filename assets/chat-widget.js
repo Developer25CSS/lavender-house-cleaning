@@ -18,7 +18,7 @@
     {
       label: "Service areas",
       keywords: ["area", "location", "city", "town", "pueblo", "briargate", "broadmoor", "black forest", "peyton", "woodland park", "limon", "durango", "colorado springs", "castle rock", "do you serve", "cover", "zip"],
-      reply: "We clean in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, plus nearby communities like Colorado Springs and Castle Rock. Not sure about your address? Just ask! See our <a href=\"service-areas.html\">Service Areas</a> page for details.",
+      reply: "We clean in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, plus nearby communities like Colorado Springs and Castle Rock. See every ZIP code on our <a href=\"service-areas.html\">Service Areas</a> page.",
     },
     {
       label: "Minimum / hours",

@@ -50,7 +50,7 @@
     if (!drawerOpen()) return;
     if (e.key === 'Escape') { closeDrawer(); return; }
     if (e.key !== 'Tab') return;
-    var f = nav.querySelectorAll('a[href], button:not([disabled])');
+    var f = [].filter.call(nav.querySelectorAll('a[href], button:not([disabled])'), function (x) { return x.offsetParent !== null; });
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -61,6 +61,15 @@
   window.addEventListener('resize', function () {
     if (window.innerWidth > 900 && drawerOpen()) closeDrawer();
   });
+
+  /* ---------- "More" menu (desktop; phones show every page in the drawer) ---------- */
+  var moreBtn = document.querySelector('.more-btn');
+  if (moreBtn) {
+    var setMore = function (on) { moreBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); moreBtn.parentNode.classList.toggle('open', on); };
+    moreBtn.addEventListener('click', function () { setMore(moreBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!moreBtn.parentNode.contains(e.target)) setMore(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && moreBtn.parentNode.classList.contains('open')) { setMore(false); moreBtn.focus(); } });
+  }
 
   /* ---------- Footer accordion (phones only) ---------- */
   document.addEventListener('click', function (e) {

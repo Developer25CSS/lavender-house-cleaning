@@ -140,6 +140,22 @@
     $(S.zip.length === 5 ? "estNext" : "estZip").focus({ preventScroll: true });
   };
 
+  // Answers that arrive from another page: the floor plan, a ZIP tapped on Service Areas, or the estimate itself.
+  // They stay in this browser tab (sessionStorage) and go nowhere until the customer sends a request.
+  function stored(k) { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  var saved = null;
+  if (form) {
+    if (/^#\d{5}$/.test(location.hash)) { $("estZip").value = location.hash.slice(1); $("estZip").dispatchEvent(new Event("input")); }
+    var plan = stored("lh_plan");
+    if (plan) { try { sessionStorage.removeItem("lh_plan"); } catch (e) {} window.LH_fillEstimate(plan); }
+    window.addEventListener("pagehide", function () {
+      if (lastCalc && lastCalc.ready) try { sessionStorage.setItem("lh_est", JSON.stringify({ service: C.serviceNames[S.service], size: homeSizeOption(), mid: lastCalc.mid, text: summaryText() })); } catch (e) {}
+    });
+  } else {
+    saved = stored("lh_est");
+    if (saved) lastCalc = { ready: true, mid: saved.mid };
+  }
+
   function skipsSize() { return S.service === "office"; }
   function show(n) {
     step = n;
@@ -311,7 +327,7 @@
     box.innerHTML = sent
       ? '<div class="big">&#10024;</div><h3 style="margin:10px 0 6px;">Estimate sent, ' + first + '!</h3>' +
         '<p>We\'ll call or text <strong>' + esc($("estPhone").value) + '</strong> shortly to confirm your flat rate. Your estimate number is <strong>' + estId + '</strong>.</p>' + photoNote +
-        '<div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="#openings">Pick an Open Slot</a><a class="btn btn-ghost" href="payment.html">See Pay Options</a></div>'
+        '<div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="openings.html">Pick an Open Slot</a><a class="btn btn-ghost" href="payment.html">See Pay Options</a></div>'
       : '<div class="big">&#128172;</div><h3 style="margin:10px 0 6px;">Almost there, ' + first + '</h3>' +
         '<p>We couldn\'t send your estimate online just now. Tap below to text it to us &mdash; it\'s already filled in.</p>' +
         '<div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="' + smsLink("Hi! Here's my instant estimate.\n" + notes) + '">Text My Estimate</a><a class="btn btn-ghost" href="tel:14425880028">Call 442.588.0028</a></div>';
@@ -519,6 +535,7 @@
   /* ---------- Modal ---------- */
   var modal = $("slotModal"), sf = $("slotForm"), lastFocus = null;
   window.LH_prefill = function () {
+    if (saved) { $("slService").value = saved.service; $("slSize").value = saved.size; }
     if (S.service) $("slService").value = C.serviceNames[S.service] === "Office / Commercial" ? "Office / Commercial" : C.serviceNames[S.service];
     if (S.service) $("slSize").value = homeSizeOption();
     [["estName", "slName"], ["estPhone", "slPhone"], ["estEmail", "slEmail"]].forEach(function (p) { var v = $(p[0]) && $(p[0]).value; if (v && !$(p[1]).value) $(p[1]).value = v; });
@@ -560,7 +577,7 @@
     var s = picked, w = s && C.windows[s.window], btn = $("slSubmit");
     var what = s ? "Requested open slot: " + DAYS[s.date.getDay()] + " " + s.key + " · " + w.label + " (" + w.time + ") · " + s.area + (s.discount ? " · Crew nearby, " + Math.round(s.discount * 100) + "% off" : "") : "WAITLIST — text when a slot opens";
     var notes = what + "\nAddress: " + ($("slAddr").value.trim() || "—") + "\nSMS opt-in: " + ($("slConsent").checked ? "Yes" : "No") +
-      (lastCalc && (lastCalc.ready || lastCalc.custom) ? "\n\n" + summaryText() : "") + "\nSource: Open Slots";
+      (lastCalc && (lastCalc.ready || lastCalc.custom) ? "\n\n" + (saved ? saved.text : summaryText()) : "") + "\nSource: Open Slots";
     btn.disabled = true; btn.textContent = "Sending…";
     post({
       name: $("slName").value.trim(), phone: $("slPhone").value.trim(), email: $("slEmail").value.trim(),

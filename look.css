@@ -313,3 +313,39 @@ h1 + p { margin-top: 16px; }
 .sec-head .eyebrow { display: none !important; }
 @media (max-width: 620px) { .fp-room > span { padding: 4px; } .fp-room { font-size: 12.5px; } }
 [style*="text-align:center"] > .lede, [style*="text-align: center"] > .lede { margin-left: auto !important; margin-right: auto !important; }
+
+/* ---------- Welcome: logo and room picture ---------- */
+.welcome { padding: 56px 0 64px; border-bottom: var(--rule); }
+.welcome-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 60px; align-items: center; }
+.welcome-text, .welcome-pic { min-width: 0; }
+.welcome-logo { width: 148px; height: 148px; margin-bottom: 24px; border-radius: 50%; }
+.welcome h1 span { color: var(--lav-700); }
+.welcome .lede { margin: 20px 0 28px; }
+.welcome .note { text-align: left; margin-top: 12px; }
+.welcome .note a { color: var(--lav-700); font-weight: 500; text-decoration: underline; }
+
+/* ---------- Menu ---------- */
+.more { position: relative; }
+.more-btn { border: 0; background: none; color: inherit; font: inherit; padding: 6px 0; cursor: pointer; }
+.more-btn::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+@media (min-width: 901px) {
+  .more-list { display: none; position: absolute; top: calc(100% + 14px); right: 0; min-width: 230px; background: #fff; border: var(--rule); z-index: 60; }
+  .more.open .more-list { display: block; }
+  .more-list a { display: block; padding: 12px 18px; border-bottom: 1.5px solid var(--line); font-size: 1.04rem; }
+  .more-list a:last-child { border-bottom: 0; }
+  .more-list a:hover, .more-list a.active { background: var(--lav-100); }
+}
+@media (max-width: 900px) { .more-btn { display: none; } .main-nav a { min-height: 50px; padding: 10px 4px; } .main-nav .more-list a:last-of-type { border-bottom: 1px solid var(--line); } .drawer-cta a { min-height: 54px; } }
+
+/* ---------- ZIP codes you can tap ---------- */
+.region .cities a { border: var(--rule); color: var(--ink); background: #fff; padding: 9px 14px; font-size: 1.04rem; font-variant-numeric: tabular-nums; }
+.region .cities a:hover { background: var(--ink); color: #fff; }
+@media (max-width: 1000px) { .welcome { padding: 32px 0 44px; } .welcome-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .welcome-logo { width: 112px; height: 112px; margin-bottom: 18px; } }
+.schedule a { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 150px; } .schedule .amt { text-align: right; }
+@media (max-width: 1000px) {
+  .welcome-grid { display: flex; flex-direction: column; gap: 0; align-items: stretch; } .welcome-text { display: contents; }
+  .welcome-pic { order: 1; margin-top: 22px; } .welcome .lede { order: 2; margin: 20px 0 22px; } .welcome .btn-row { order: 3; }
+}
+@media (max-width: 820px) { .schedule a { grid-template-columns: minmax(0, 1fr) auto; } }
+@media (max-width: 900px) { .main-nav { gap: 0; } .main-nav > a:last-of-type { border-bottom: 1px solid var(--line); } }

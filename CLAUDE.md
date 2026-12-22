@@ -42,6 +42,9 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Static HTML/CSS/JS, no build step. Hosted on Cloudflare Pages from this repo's `main` branch. `.html` URLs redirect (308) to clean URLs.
 - Backend: separate repo `lavender-house-cleaning-api` (Cloudflare Worker + D1 database) at `https://api.lavenderhousecleaning.company`. Front-end helper: `assets/api.js` (`apiFetch`).
 - Design: "The Floor Plan" look (owner's choice, Dec 2026) in `look.css`, loaded last on every house page over the tokens in `style.css` (lavender `#995ec9`, mauve, cream). Square corners, 1.5px ink lines, Jost lettering (self-hosted), diamond markers, no shadows, gradients or emoji icons. Text and buttons use `--lav-700`, never `#995ec9`. Keep the colors.
+- Separate pages, not one long scroll (owner, Dec 21, 2026): Home, Services, Estimate, Open Times (`openings.html`), Before & After (`gallery.html`), Service Areas, Booking, About, Questions (`faq.html`), Pay, Careers, Subcontract, Login. Every page appears in the three-bar menu (desktop: main links plus "More"); a new page goes in that menu on every page, the footer and `sitemap.xml`.
+- The homepage always shows the logo and the penthouse skyline before/after picture at the top (owner, Dec 21, 2026).
+- Answers follow the customer between pages in `sessionStorage` (`lh_plan`, `lh_fp`, `lh_est`), described in the Cookie Notice.
 - `assets/floorplan.js` — homepage floor plan builder: rooms, questions, price (from `features-config.js`), then hands the answers to the Instant Estimate through `LH_fillEstimate`.
 - Feature files:
   - `assets/features.js` + `assets/features-config.js` — Instant Estimate (8 steps, PDF via jsPDF) and Open Cleaning Slots. Owner-editable settings live in the config file.
@@ -56,7 +59,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 
 ## Business facts
 - Service area: Pueblo (incl. Pueblo West), Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango, Colorado — plus nearby communities (Colorado Springs, Castle Rock, etc.).
-- Never turn a customer away. Core ZIPs: "Great news, we serve…". Elsewhere in Colorado: "growing near you". Outside Colorado: a kind "coming soon to your area". Always collect their details. ZIP lists are in `features-config.js`.
+- Never turn a customer away. Core ZIPs: "Great news, we serve…". Elsewhere in Colorado: "growing near you". Outside Colorado: a kind "coming soon to your area". Always collect their details. Core ZIPs are in `features-config.js`; the full list customers tap is on `service-areas.html`. List every ZIP for a town, not a sample (owner, Dec 21, 2026). Briargate is 80920, 80924 and 80908.
 - Bonded and insured.
 - Deposit is 50% of the estimate; the rest is due after the cleaning. Customers pay through a Stripe Payment Link where they enter the amount.
 - Home prices are set by square footage (7 tiers, 4,000+ is estate "from" pricing). The `services.html` table, `payment.html` table and `PRICES`, and `features-config.js` rates must all match.
