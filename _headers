@@ -27,6 +27,8 @@
   X-Robots-Tag: noindex, nofollow
 /signup*
   X-Robots-Tag: noindex, nofollow
+/forgot-password*
+  X-Robots-Tag: noindex, nofollow
 /set-password*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store

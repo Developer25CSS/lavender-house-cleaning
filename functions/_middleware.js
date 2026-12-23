@@ -4,7 +4,7 @@
 // To share access: https://lavenderhousecleaning.company/?access=THE-CODE
 const COOKIE = "lh_access", DAYS = 30;
 // Always open: legal pages, sign-in, and private links that already carry their own key.
-const OPEN = /^\/(privacy|terms|refund-policy|login|set-password|verify|contractor-agreement|contractor-test|staff|robots\.txt)(\.html|\/|$)/;
+const OPEN = /^\/(privacy|terms|refund-policy|login|forgot-password|set-password|verify|contractor-agreement|contractor-test|staff|robots\.txt)(\.html|\/|$)/;
 
 async function sign(code) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
