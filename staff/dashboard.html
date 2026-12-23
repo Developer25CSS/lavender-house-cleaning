@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="stylesheet" href="../style.css?v=20261213b">
 <link rel="preload" href="../assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../look.css?v=20261222q">
+<link rel="stylesheet" href="../look.css?v=20261223a">
 <script>document.documentElement.className+=" js";</script>
 <style>
   .dash-wrap { max-width:1200px; }
@@ -65,9 +65,11 @@
 
       <div class="dash-tabs">
         <button class="dash-tab active" data-tab="bookings">Bookings</button>
+        <button class="dash-tab" data-tab="leads" id="tabLeads" style="display:none;">Leads</button>
         <button class="dash-tab" data-tab="applicants">Applicants</button>
         <button class="dash-tab" data-tab="contractors" id="tabContractors" style="display:none;">Contractors</button>
         <button class="dash-tab" data-tab="cleaners">Cleaners</button>
+        <button class="dash-tab" data-tab="reviews" id="tabReviews" style="display:none;">Reviews</button>
         <button class="dash-tab" data-tab="reports">Reports</button>
         <button class="dash-tab" data-tab="emails" id="tabEmails" style="display:none;">Emails</button>
       </div>
@@ -97,6 +99,18 @@
             <tbody id="bookingsBody"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- ============ LEADS and REVIEWS (owner only): assets/staff-leads.js ============ -->
+      <div class="dash-panel" id="panel-leads">
+        <h2>New requests and questions</h2>
+        <p>Each one has a reply ready. Read it, change what you like, then send it. Nothing goes out until you press Send.</p>
+        <div id="ldList"></div>
+      </div>
+      <div class="dash-panel" id="panel-reviews">
+        <h2>Client reviews</h2>
+        <p>Publish every real review, good or bad. Leave one out only for a reason on the list, never for its stars.</p>
+        <div id="rvList"></div>
       </div>
 
       <!-- ============ APPLICANTS ============ -->
@@ -184,6 +198,7 @@
 <script src="../assets/api.js?v=20261222a"></script>
 <script src="../assets/agreement-view.js?v=20261222b"></script>
 <script src="../assets/staff-safety.js?v=20261222b"></script>
+<script src="../assets/staff-leads.js?v=20261223a"></script>
 <script src="../assets/staff-contractors.js?v=20261223a"></script>
 <script>
 var STATUSES = ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"];
@@ -279,7 +294,7 @@ function renderApplicantRow(a) {
     '<td>' + h(a.name) + '</td>' +
     '<td>' + h(a.phone) + '<br>' + h(a.email) + '</td>' +
     '<td>' + track + '</td>' +
-    '<td>' + quiz + ' (' + h(a.quizScore) + '/30)</td>' +
+    '<td>' + quiz + ' (' + h(a.quizScore) + '/30)' + LHLeads.match(a.profile) + '</td>' +
     '<td>' + h(a.status) + '</td>' +
     '<td>' + actions + '</td>';
 
@@ -470,7 +485,7 @@ apiFetch('/api/auth/me').then(function (user) {
   currentUser = user;
   document.getElementById('loggedIn').style.display = '';
   document.getElementById('welcomeHeading').textContent = 'Dashboard — ' + user.name;
-  if (user.role === 'ADMIN') { LHContractors.start(); document.getElementById('tabEmails').style.display = ''; loadMail(); }
+  if (user.role === 'ADMIN') { LHContractors.start(); LHLeads.start(); document.getElementById('tabEmails').style.display = ''; loadMail(); }
   if (user.role !== 'ADMIN') {
     // Cleaners see only their own approved visits.
     document.querySelectorAll('.dash-tab').forEach(function (t) { if (t.dataset.tab !== 'bookings') t.style.display = 'none'; else t.textContent = 'My Visits'; });

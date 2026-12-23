@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#995ec9">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222q">
+<link rel="stylesheet" href="look.css?v=20261223a">
 <script>document.documentElement.className+=" js";</script>
 <style>
   .quiz-wrap { max-width:720px; }
@@ -91,6 +91,82 @@
           <label class="qz-choice"><input type="radio" name="payTrack" value="OWN_SUPPLIES" required> <span><strong>$30/hr</strong> &mdash; I'll buy my own supplies from the approved list</span></label>
           <label class="qz-choice"><input type="radio" name="payTrack" value="COMPANY_SUPPLIES"> <span><strong>$25/hr</strong> &mdash; Provide my supplies for me</span></label>
         </fieldset>
+        <h2 class="qz-h">About Your Work</h2>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>Where would you like to work? Choose all that fit.</legend>
+          <div class="qz-grid">
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Pueblo"> <span>Pueblo and Pueblo West</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Briargate"> <span>Briargate</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="The Broadmoor"> <span>The Broadmoor</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Black Forest"> <span>Black Forest</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Peyton"> <span>Peyton</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Woodland Park"> <span>Woodland Park</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Limon"> <span>Limon</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Durango"> <span>Durango</span></label>
+            <label class="qz-choice"><input type="checkbox" name="areas" value="Another Colorado town"> <span>Another Colorado town</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>Which days could you work? You don't need to tell us why a day is out.</legend>
+          <div class="qz-grid">
+            <label class="qz-choice"><input type="checkbox" name="days" value="Mon"> <span>Mon</span></label>
+            <label class="qz-choice"><input type="checkbox" name="days" value="Tue"> <span>Tue</span></label>
+            <label class="qz-choice"><input type="checkbox" name="days" value="Wed"> <span>Wed</span></label>
+            <label class="qz-choice"><input type="checkbox" name="days" value="Thu"> <span>Thu</span></label>
+            <label class="qz-choice"><input type="checkbox" name="days" value="Fri"> <span>Fri</span></label>
+            <label class="qz-choice"><input type="checkbox" name="days" value="Sat"> <span>Sat</span></label>
+            <label class="qz-choice"><input type="checkbox" name="days" value="Sun"> <span>Sun</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>Which times suit you?</legend>
+          <div class="qz-grid">
+            <label class="qz-choice"><input type="checkbox" name="times" value="Mornings"> <span>Mornings</span></label>
+            <label class="qz-choice"><input type="checkbox" name="times" value="Afternoons"> <span>Afternoons</span></label>
+            <label class="qz-choice"><input type="checkbox" name="times" value="Evenings"> <span>Evenings</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>What hours would you like?</legend>
+          <div class="qz-grid">
+            <label class="qz-choice"><input type="radio" name="schedule" value="Full-time"> <span>Full-time</span></label>
+            <label class="qz-choice"><input type="radio" name="schedule" value="Part-time"> <span>Part-time</span></label>
+            <label class="qz-choice"><input type="radio" name="schedule" value="Either"> <span>Either</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>When could you start?</legend>
+          <div class="qz-grid">
+            <label class="qz-choice"><input type="radio" name="start" value="Right away"> <span>Right away</span></label>
+            <label class="qz-choice"><input type="radio" name="start" value="Within two weeks"> <span>Within two weeks</span></label>
+            <label class="qz-choice"><input type="radio" name="start" value="Later"> <span>Later</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>Do you have a reliable way to get to jobs?</legend>
+          <div class="qz-grid">
+            <label class="qz-choice"><input type="radio" name="transport" value="Yes"> <span>Yes</span></label>
+            <label class="qz-choice"><input type="radio" name="transport" value="By my start date"> <span>I will by my start date</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field qz-q" style="padding:0;">
+          <legend>How do you feel about homes with pets?</legend>
+          <div class="qz-grid">
+            <label class="qz-choice"><input type="radio" name="pets" value="Comfortable with pets"> <span>I'm comfortable with pets</span></label>
+            <label class="qz-choice"><input type="radio" name="pets" value="Some pets"> <span>Some pets are fine</span></label>
+            <label class="qz-choice"><input type="radio" name="pets" value="Homes without pets"> <span>I'd like homes without pets</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="experience">Cleaning experience (optional)</label>
+          <textarea id="experience" name="experience" rows="3" maxlength="500"></textarea>
+        </div>
+        <label class="qz-choice"><input type="checkbox" name="textOk"> <span>You may text me about my application (optional). Message and data rates may apply. Reply STOP to end.</span></label>
+        <div class="info-box" style="margin-top:22px;">
+          <h2 class="qz-h" style="margin-top:0;">How a computer helps us review</h2>
+          <p>A computer scores your quiz and gives a match score out of 100. It uses your quiz, how many days you can work, your start date and how you'd get to jobs. Your pets, hours and experience answers are not scored.</p>
+          <p>The match score is a guide and never turns anyone down. The owner personally makes every hiring decision. You can ask how your scores were used, correct a mistake, or have a person review the result: call or text 442.588.0028, or email <a href="mailto:newhire@lavenderhousecleaning.company" style="color:var(--lav-700);font-weight:700;">newhire@lavenderhousecleaning.company</a>.</p>
+        </div>
         <!-- honeypot, left blank by real applicants -->
         <div style="position:absolute;left:-9999px;" aria-hidden="true">
           <label for="lh_hp_x">Leave blank</label>
@@ -98,7 +174,7 @@
         </div>
         <div class="center" style="margin-top:24px;">
           <button class="btn btn-primary btn-lg" type="submit" id="startBtn">Start the Quiz</button>
-          <p class="note form-privacy" style="margin-top:14px;">We use your details and quiz answers only to consider you for work, and we may call, text or email you about your application. The quiz is scored automatically. An AI assistant may interview applicants and help us review them. The owner personally makes every final hiring decision. You can ask for a person to interview you by calling, texting or emailing us. Any background check needs your separate written permission. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
+          <p class="note form-privacy" style="margin-top:14px;">We use your details and quiz answers only to consider you for work, and we may call or email you about your application. An AI assistant may interview applicants and help us review them. The owner personally makes every final hiring decision. You can ask for a person to interview you by calling, texting or emailing us. Any background check needs your separate written permission. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
         </div>
       </form>
     </div>
@@ -124,7 +200,7 @@
       <div id="failResult" style="display:none;">
         <span class="eyebrow">Thanks for Applying</span>
         <h1 tabindex="-1">Not This Time</h1>
-        <p class="lede">Your answers didn't clear our bar for this round. If you'd like to talk it over, call or text 442.588.0028.</p>
+        <p class="lede">Your quiz score was below what we need this time. The quiz is scored by computer. If you'd like a person to look at your result, call or text 442.588.0028.</p>
       </div>
     </div>
 
@@ -133,7 +209,7 @@
 </main>
 
 <script src="site.js?v=20261222c"></script>
-<script src="assets/chat-widget.js?v=20261222h"></script>
+<script src="assets/chat-widget.js?v=20261223a"></script>
 <script src="assets/api.js?v=20261222a"></script>
 <script>
 (function () {
@@ -168,6 +244,26 @@
     if (/too many/i.test(m)) return 'Too many attempts from this connection in the last 15 minutes. Please wait 15 minutes and press Submit again &mdash; your answers are saved.' + CONTACT;
     if (/failed to fetch|network|load failed/i.test(m) || err instanceof TypeError) return 'We couldn\'t reach our server. Check your internet connection and try again &mdash; your answers are saved.' + CONTACT;
     return fallback + (m ? ' (' + esc(m) + ')' : '') + CONTACT;
+  }
+
+  function vals(n) { return [].map.call(form.querySelectorAll('input[name="' + n + '"]:checked'), function (x) { return x.value; }); }
+  var ONE = { schedule: "the hours you'd like", start: 'when you could start', transport: "how you'll get to jobs", pets: 'homes with pets' };
+  function readProfile() {
+    var src = ''; try { src = new URLSearchParams(location.search).get('src') || ''; } catch (e) {}
+    var p = { areas: vals('areas'), days: vals('days'), times: vals('times'), experience: form.experience.value.trim(), textOk: form.textOk.checked, source: src };
+    Object.keys(ONE).forEach(function (k) { p[k] = vals(k)[0] || ''; });
+    return p;
+  }
+  function profileGap(p) {
+    if (!p.areas.length) return 'Please choose at least one area.';
+    if (!p.days.length) return 'Please choose at least one day.';
+    if (!p.times.length) return 'Please choose at least one time of day.';
+    for (var k in ONE) if (!p[k]) return 'Please answer the question about ' + ONE[k] + '.';
+    return '';
+  }
+  function fillProfile(p) {
+    ['areas', 'days', 'times'].concat(Object.keys(ONE)).forEach(function (n) { form.querySelectorAll('input[name="' + n + '"]').forEach(function (x) { x.checked = [].concat(p[n] || []).indexOf(x.value) >= 0; }); });
+    form.experience.value = p.experience || ''; form.textOk.checked = !!p.textOk;
   }
 
   function updateProgress() {
@@ -226,7 +322,9 @@
     if (!pt) problems.push('a pay track');
     if (problems.length) { showErr(formErr, 'Please enter ' + problems.join(', ') + '.'); return; }
 
-    applicantInfo = { name: name, email: email, phone: phone, payTrack: pt.value, website: form.lh_hp_x.value };
+    var profile = readProfile(), gap = profileGap(profile);
+    if (gap) { showErr(formErr, gap); return; }
+    applicantInfo = { profile: profile, name: name, email: email, phone: phone, payTrack: pt.value, website: form.lh_hp_x.value };
     setBusy(startBtn, true, 'Loading quiz…');
     fetchQuiz().then(function (qs) {
       var prev = load();
@@ -258,7 +356,7 @@
       method: 'POST',
       body: JSON.stringify({
         name: applicantInfo.name, email: applicantInfo.email, phone: applicantInfo.phone,
-        payTrack: applicantInfo.payTrack, website: applicantInfo.website, answers: answers
+        payTrack: applicantInfo.payTrack, profile: applicantInfo.profile, website: applicantInfo.website, answers: answers
       })
     }).then(function (result) {
       forget();
@@ -279,6 +377,7 @@
   if (prev && prev.info) {
     form.name.value = prev.info.name || ''; form.email.value = prev.info.email || ''; form.phone.value = prev.info.phone || '';
     var r = form.querySelector('input[name="payTrack"][value="' + prev.info.payTrack + '"]'); if (r) r.checked = true;
+    if (prev.info.profile) fillProfile(prev.info.profile);
   }
 })();
 </script>
