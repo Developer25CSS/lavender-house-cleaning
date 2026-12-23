@@ -57,11 +57,11 @@ window.LHContractors = (function () {
   function loginLink(a, r) {
     var box = $("ctLink"), url = location.origin + "/set-password#" + r.inviteToken; box.textContent = ""; box.style.display = "";
     el(box, "h3", "Login for " + a.name).style.marginTop = "0";
-    el(box, "p", (r.emailSent ? "Emailed to " + r.email + ". Here is a copy in case it never arrives." : "The email could not be sent, so give them this link yourself.") + " It works for 7 days.");
+    el(box, "p", (r.emailSent ? "Emailed to " + r.email + ". Here is a copy in case it never arrives." : "The email could not be sent, so give them this link yourself.") + " It works for 2 hours.");
     el(box, "p", url).style.overflowWrap = "anywhere";
     button(box, "Copy Link", "btn-primary", function () { return navigator.clipboard.writeText(url).then(function () { say("Link copied."); }); });
     var t = el(box, "a", "Text It", "btn btn-ghost"); t.style.marginTop = "6px";
-    t.href = "sms:" + a.phone.replace(/[^\d+]/g, "") + "?&body=" + encodeURIComponent("Lavender House Cleaning: your contractor login is ready. Set your password here (private, works for 7 days): " + url);
+    t.href = "sms:" + a.phone.replace(/[^\d+]/g, "") + "?&body=" + encodeURIComponent("Lavender House Cleaning: your contractor login is ready. Set your password here (private, works for 2 hours): " + url);
     el(box, "p", "Before you give them a visit, record their background check on the Cleaners tab.").style.fontWeight = "700";
     box.focus();
   }
