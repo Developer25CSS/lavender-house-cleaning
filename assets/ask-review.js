@@ -21,6 +21,7 @@
   if ($("askForm")) wire($("askForm"), "akErr", "/api/questions", function () {
     if (!v("akName")) return "Please enter your name.";
     if (!mail(v("akEmail"))) return "Please enter a valid email.";
+    if (v("akPhone") && !LH_phoneOk(v("akPhone"))) return "Please check your phone number, or leave it blank.";
     if (v("akZip") && !/^\d{5}$/.test(v("akZip"))) return "Please enter a 5-digit ZIP code, or leave it blank.";
     if (!v("akMsg")) return "Please type your question.";
     return { name: v("akName"), email: v("akEmail"), phone: v("akPhone"), zip: v("akZip"), message: v("akMsg"), website: v("akWeb") };

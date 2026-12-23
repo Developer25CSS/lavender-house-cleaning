@@ -86,10 +86,15 @@ var LH_PARTNERS = {
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = !$("sType").value ? "Choose what you're applying as." : !$("sName").value.trim() ? "Please add your name." :
-      $("sPhone").value.replace(/\D/g, "").length < 10 ? "Please add a phone number." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("sEmail").value.trim()) ? "Please add a valid email." :
+      !LH_phoneOk($("sPhone").value) ? "Please add a working phone number with its area code." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("sEmail").value.trim()) ? "Please add a valid email." :
       !$("sTown").value || !$("sCrew").value || !$("sYears").value || !$("sIns").value ? "Please answer the town, crew size, years and insurance questions." :
       !$("sAgree").checked ? "Please check the box confirming this is 1099 contract work." : "";
-    $("sErr").textContent = err; if (err) return;
+    $("sErr").textContent = err; if (err || busy) return;
+    busy = true;
+    LH_checkContact($("sPhone").value, $("sEmail").value.trim()).then(function (bad) { busy = false; $("sErr").textContent = bad; if (!bad) send(); });
+  });
+  var busy = false;
+  function send() {
     var svc = [].map.call(f.querySelectorAll('input[name=svc]:checked'), function (c) { return c.value; }).join(", ") || "Not specified";
     // When the online test is switched on, continue there. Until then, send by email.
     if (online) {
@@ -113,5 +118,5 @@ var LH_PARTNERS = {
       '<a class="btn btn-ghost" href="sms:14425880028?&body=' + encodeURIComponent("Hi! Partner application\n" + body) + '">Text It Instead</a></div>';
     f.parentNode.replaceChild(box, f); box.focus();
     window.location.href = mail;
-  });
+  }
 })();

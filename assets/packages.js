@@ -71,13 +71,17 @@
   $("pgForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = this, s = state(), err = $("pgErr"), btn = $("pgSend"), v = function (i) { return $(i).value.trim(); };
-    var bad = s.n < 2 ? "Add at least two cleanings to your package." : !v("pgWho") ? "Please add your name." : v("pgPhone").replace(/\D/g, "").length < 10 ? "Please add a phone number we can call or text." : !/^\S+@\S+\.\S+$/.test(v("pgEmail")) ? "Please add a valid email." : !$("pgArea").value ? "Please choose your town." : "";
+    var bad = s.n < 2 ? "Add at least two cleanings to your package." : !v("pgWho") ? "Please add your name." : !LH_phoneOk(v("pgPhone")) ? "Please add a working phone number with its area code." : !/^\S+@\S+\.\S+$/.test(v("pgEmail")) ? "Please add a valid email." : !$("pgArea").value ? "Please choose your town." : "";
     err.textContent = bad; if (bad) return;
     var notes = "PACKAGE: " + s.name + "\nIncludes: " + listOf(S.items).join(", ") + "\nHome size: " + C.sizeTiers[S.size] + "\nFree upgrades earned: " + money(s.credit) + "\nUpgrades chosen: " + (s.ups.join(", ") || "To choose later") + (s.over ? "\nUpgrades above the free amount: " + money(s.over) : "") +
       "\nPackage total: " + (s.est ? "from " : "") + money(s.total) + (v("pgRef") ? "\nReferred by: " + v("pgRef") : "") + ($("pgDate").value ? "\nPreferred date: " + $("pgDate").value : "") + (v("pgNotes") ? "\nNotes: " + v("pgNotes") : "") + "\nSource: Packages";
+    var label = btn.textContent;
     btn.disabled = true; btn.textContent = "Sending\u2026"; P.save(packet(s));
     apiFetch("/api/bookings", { method: "POST", body: JSON.stringify({ name: v("pgWho"), phone: v("pgPhone"), email: v("pgEmail"), homeSize: C.sizeTiers[S.size], service: "Package: " + s.name, area: $("pgArea").value, addons: s.ups.join(", "), notes: notes, totalPrice: s.est ? null : s.total }) })
-      .then(function () { done(true); }, function () { done(false); });
+      .then(function () { done(true); }, function (x) {
+        if (!x || !x.field) return done(false);
+        btn.disabled = false; btn.textContent = label; err.textContent = x.message; $(x.field === "phone" ? "pgPhone" : "pgEmail").focus();
+      });
     function done(ok) {
       var b = document.createElement("div"); b.className = "est-done"; b.tabIndex = -1; b.setAttribute("role", "status");
       var pay = !s.est && s.total <= 10000, call = '<a class="btn btn-ghost" href="tel:14425880028">Call 442.588.0028</a>';

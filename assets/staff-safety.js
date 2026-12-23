@@ -79,6 +79,7 @@ var LHSafety = (function () {
     var state = document.getElementById("idState"), b = document.getElementById("idTest"), msg = document.getElementById("idMsg"), sid;
     apiFetch("/api/staff/safety").then(function (r) {
       state.textContent = r.state === "on" ? "Connected. Stripe accepts your key." + (r.fullAccess ? " This key has full access to your Stripe account. Please replace it with one that can only do ID checks." : "") : WHY[r.reason || r.state] || WHY.refused;
+      document.getElementById("phState").textContent = { on: "Internet and app numbers, like Google Voice and TextNow, are blocked too.", off: "Internet and app numbers, like Google Voice and TextNow, are not blocked yet. Save your two Twilio keys in Cloudflare to turn this on.", problem: "Twilio did not accept your keys, so internet and app numbers are not blocked right now. Check both keys in Cloudflare." }[r.phoneLookup] || "";
       b.disabled = r.state === "off";
     }).catch(function () { state.textContent = "The connection could not be checked. Reload the page."; });
     b.onclick = function () {

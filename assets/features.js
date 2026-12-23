@@ -19,7 +19,7 @@
     return apiFetch("/api/bookings", { method: "POST", body: JSON.stringify(payload) });
   }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-  function validPhone(v) { return (v.replace(/\D/g, "").length >= 10); }
+  function validPhone(v) { return typeof LH_phoneOk === "function" ? LH_phoneOk(v) : v.replace(/\D/g, "").length >= 10; }
 
   /* ==========================================================
      INSTANT ESTIMATE
@@ -175,7 +175,7 @@
     if (n === 5 && !S.freq) return "Choose how often you'd like us.";
     if (n === 8) {
       if (!$("estName").value.trim()) return "Please add your name.";
-      if (!validPhone($("estPhone").value)) return "Please add a phone number we can text or call.";
+      if (!validPhone($("estPhone").value)) return "Please add a working phone number with its area code.";
       if (!validEmail($("estEmail").value.trim())) return "Please add a valid email.";
     }
     return "";
@@ -305,6 +305,7 @@
 
   function submitEstimate() {
     var btn = $("estNext"); if (btn.disabled) return;
+    var label = btn.textContent;
     btn.disabled = true; btn.textContent = "Sending…";
     var notes = summaryText() +
       ($("estDate").value ? "\nPreferred date: " + $("estDate").value : "") +
@@ -317,7 +318,10 @@
       homeSize: homeSizeOption(), service: C.serviceNames[S.service], area: "ZIP " + S.zip + zipTag(),
       addons: C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); }).join(", "),
       notes: notes, totalPrice: o.ready ? o.mid : null
-    }).then(function () { done(true); }).catch(function () { done(false, notes); });
+    }).then(function () { done(true); }).catch(function (e) {
+      if (!e || !e.field) return done(false, notes);
+      btn.disabled = false; btn.textContent = label; $("estErr").textContent = e.message; $(e.field === "phone" ? "estPhone" : "estEmail").focus();
+    });
   }
   function done(sent, notes) {
     var first = esc(($("estName").value.trim().split(/\s+/)[0]) || "there");
@@ -509,7 +513,7 @@
   });
   sf.addEventListener("submit", function (e) {
     e.preventDefault();
-    var err = !$("slName").value.trim() ? "Please add your name." : !validPhone($("slPhone").value) ? "Please add a phone number we can text." :
+    var err = !$("slName").value.trim() ? "Please add your name." : !validPhone($("slPhone").value) ? "Please add a working phone number with its area code." :
       !validEmail($("slEmail").value.trim()) ? "Please add a valid email." : (picked && !$("slAddr").value.trim()) ? "Please add the street address." :
       !$("slService").value ? "Choose a service." : !$("slSize").value ? "Choose your home size." : "";
     if (err) { $("slErr").textContent = err; return; }
@@ -518,12 +522,16 @@
     var what = s ? "Requested open slot: " + DAYS[s.date.getDay()] + " " + s.key + " · " + w.label + " (" + w.time + ") · " + s.area + (s.discount ? " · Crew nearby, " + Math.round(s.discount * 100) + "% off" : "") : "WAITLIST — text when a slot opens";
     var notes = what + "\nAddress: " + ($("slAddr").value.trim() || "—") + ($("slRef").value.trim() ? "\nReferred by: " + $("slRef").value.trim() : "") + "\nSMS opt-in: " + ($("slConsent").checked ? "Yes" : "No") +
       (lastCalc && (lastCalc.ready || lastCalc.custom) && !organizing ? "\n\n" + (saved ? saved.text : summaryText()) : "") + "\nSource: Open Slots";
-    btn.disabled = true; btn.textContent = "Sending…";
+    var label = btn.textContent;
+    $("slErr").textContent = ""; btn.disabled = true; btn.textContent = "Sending…";
     post({
       name: $("slName").value.trim(), phone: $("slPhone").value.trim(), email: $("slEmail").value.trim(),
       homeSize: $("slSize").value, service: $("slService").value, area: s ? s.area : ($("slAddr").value.trim() || "Waitlist"),
       notes: notes, totalPrice: lastCalc && lastCalc.ready && !organizing ? Math.round(lastCalc.mid * (1 - (s && s.discount || 0))) : null
-    }).then(function () { finish(true); }).catch(function () { finish(false); });
+    }).then(function () { finish(true); }).catch(function (e) {
+      if (!e || !e.field) return finish(false);
+      btn.disabled = false; btn.textContent = label; $("slErr").textContent = e.message; $(e.field === "phone" ? "slPhone" : "slEmail").focus();
+    });
     function finish(ok) {
       btn.disabled = false;
       if (window.LH_PACKET) {

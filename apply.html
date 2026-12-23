@@ -210,7 +210,7 @@
 
 <script src="site.js?v=20261222c"></script>
 <script src="assets/chat-widget.js?v=20261223a"></script>
-<script src="assets/api.js?v=20261222a"></script>
+<script src="assets/api.js?v=20261223a"></script>
 <script>
 (function () {
   var STORE = 'lhc_apply_v1';
@@ -318,7 +318,7 @@
     var problems = [];
     if (!name) problems.push('your full name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid email address');
-    if (phone.replace(/\D/g, '').length < 10) problems.push('a 10-digit phone number');
+    if (!LH_phoneOk(phone)) problems.push('a working phone number with its area code');
     if (!pt) problems.push('a pay track');
     if (problems.length) { showErr(formErr, 'Please enter ' + problems.join(', ') + '.'); return; }
 
@@ -326,14 +326,14 @@
     if (gap) { showErr(formErr, gap); return; }
     applicantInfo = { profile: profile, name: name, email: email, phone: phone, payTrack: pt.value, website: form.lh_hp_x.value };
     setBusy(startBtn, true, 'Loading quiz…');
-    fetchQuiz().then(function (qs) {
+    LH_checkContact(phone, email).then(function (bad) { if (bad) throw { contact: bad }; return fetchQuiz(); }).then(function (qs) {
       var prev = load();
       var keep = prev && prev.answers && prev.answers.length === qs.length && prev.info && prev.info.email === email;
       questions = qs;
       answers = keep ? prev.answers : qs.map(function () { return null; });
       save(); renderQuiz(); showQuiz();
     }).catch(function (err) {
-      showErr(formErr, friendly(err, 'We couldn\'t load the quiz.'));
+      showErr(formErr, err && err.contact ? esc(err.contact) : friendly(err, 'We couldn\'t load the quiz.'));
     }).then(function () { setBusy(startBtn, false); });
   });
 
