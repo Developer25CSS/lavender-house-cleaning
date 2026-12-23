@@ -41,8 +41,30 @@ window.LHContractors = (function () {
     if (a.coSignedAt) button(d, "Send Them Their Copy", "btn-ghost", function () {
       return post("/" + a.id + "/approve").then(function (r) { link(a, r); });
     });
+    if (a.coSignedAt) {
+      el(d, "p", a.login ? "Login: " + (a.login.ended ? "access ended" : a.login.ready ? "ready" : "sent, waiting for them to set a password") + " (" + a.login.email + ")" : "Login: not made yet");
+      if (!a.login || !a.login.ended) button(d, a.login ? (a.login.ready ? "Send a Password Reset" : "Send Login Again") : "Send Login", a.login ? "btn-ghost" : "btn-primary", function () { return sendLogin(a); });
+    }
   }
 
+  function sendLogin(a, email) {
+    return post("/" + a.id + "/login", email ? { email: email } : {}).then(function (r) { loginLink(a, r); return load(); }).catch(function (e) {
+      if (!/already has an account/i.test(e.message)) throw e;
+      var other = prompt(e.message + " Type the other email here:");
+      if (other) return sendLogin(a, other.trim());
+    });
+  }
+  function loginLink(a, r) {
+    var box = $("ctLink"), url = location.origin + "/set-password#" + r.inviteToken; box.textContent = ""; box.style.display = "";
+    el(box, "h3", "Login for " + a.name).style.marginTop = "0";
+    el(box, "p", (r.emailSent ? "Emailed to " + r.email + ". Here is a copy in case it never arrives." : "The email could not be sent, so give them this link yourself.") + " It works for 7 days.");
+    el(box, "p", url).style.overflowWrap = "anywhere";
+    button(box, "Copy Link", "btn-primary", function () { return navigator.clipboard.writeText(url).then(function () { say("Link copied."); }); });
+    var t = el(box, "a", "Text It", "btn btn-ghost"); t.style.marginTop = "6px";
+    t.href = "sms:" + a.phone.replace(/[^\d+]/g, "") + "?&body=" + encodeURIComponent("Lavender House Cleaning: your contractor login is ready. Set your password here (private, works for 7 days): " + url);
+    el(box, "p", "Before you give them a visit, record their background check on the Cleaners tab.").style.fontWeight = "700";
+    box.focus();
+  }
   function link(a, r) {
     var box = $("ctLink"), url = location.origin + "/contractor-agreement#" + r.token; box.textContent = ""; box.style.display = "";
     el(box, "h3", "Private link for " + a.name).style.marginTop = "0";
@@ -93,7 +115,9 @@ window.LHContractors = (function () {
     $("ctSign").addEventListener("submit", function (e) {
       e.preventDefault(); say("");
       post("/" + current.id + "/countersign", { name: $("ctName").value, title: $("ctTitle").value, agree: $("ctAgree").checked })
-        .then(function (s) { view(current, s); say("Signed by both sides."); return load(); }).catch(function (x) { say(x.message); });
+        .then(function (s) { view(current, s);
+          var l = s.login || {}; if (l.inviteToken) loginLink(current, l);
+          say("Signed by both sides. " + (l.inviteToken ? "Their login is ready." : l.error || "")); if (window.loadCleaners) window.loadCleaners(); return load(); }).catch(function (x) { say(x.message); });
     });
     $("ctPrint").addEventListener("click", function () { document.body.classList.add("print-doc"); window.print(); document.body.classList.remove("print-doc"); });
     setup().catch(function (e) { say(e.message); }); load().catch(function (e) { say(e.message); });

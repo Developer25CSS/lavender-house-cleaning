@@ -61,6 +61,7 @@
         </div>
         <button class="btn btn-ghost" id="logoutBtn">Log Out</button>
       </div>
+      <p id="loadMsg" role="alert" style="color:#8c1d18;font-weight:700;margin:8px 0 0;"></p>
 
       <div class="dash-tabs">
         <button class="dash-tab active" data-tab="bookings">Bookings</button>
@@ -182,8 +183,8 @@
 
 <script src="../assets/api.js?v=20261222a"></script>
 <script src="../assets/agreement-view.js?v=20261222b"></script>
-<script src="../assets/staff-safety.js?v=20261222a"></script>
-<script src="../assets/staff-contractors.js?v=20261222c"></script>
+<script src="../assets/staff-safety.js?v=20261222b"></script>
+<script src="../assets/staff-contractors.js?v=20261222h"></script>
 <script>
 var STATUSES = ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"];
 var EMP_STATUSES = ["ACTIVE", "WARNED", "TERMINATED"];
@@ -344,17 +345,17 @@ function renderCleanerRow(c) {
   var isAdmin = currentUser.role === 'ADMIN';
   var actionsHtml = '<span class="note">View only</span>';
   if (isAdmin) {
-    var statusOpts = EMP_STATUSES.map(function (s) {
-      return '<option value="' + s + '"' + (s === c.employmentStatus ? ' selected' : '') + '>' + s + '</option>';
+    var statusOpts = EMP_STATUSES.filter(function (s) { return !c.contractor || s !== 'WARNED'; }).map(function (s) {
+      return '<option value="' + s + '"' + (s === c.employmentStatus ? ' selected' : '') + '>' + (c.contractor && s === 'TERMINATED' ? 'ACCESS ENDED' : s) + '</option>';
     }).join('');
     actionsHtml =
       '<select data-id="' + c.id + '" class="emp-status-select" aria-label="Employment status">' + statusOpts + '</select><br>' +
-      '<input type="text" class="discipline-note" placeholder="Add a discipline note" style="margin-top:6px;width:100%;">' +
-      '<button class="btn btn-ghost add-note-btn" data-id="' + c.id + '" style="margin-top:4px;">Add Note</button>';
+      (c.contractor ? '' : '<input type="text" class="discipline-note" aria-label="Discipline note" placeholder="Add a discipline note" style="margin-top:6px;width:100%;">' +
+      '<button class="btn btn-ghost add-note-btn" data-id="' + c.id + '" style="margin-top:4px;">Add Note</button>');
   }
 
   tr.innerHTML =
-    '<td>' + h(c.name) + '<br><span class="note">' + h(c.role) + '</span>' + LHSafety.crewCell(c) + '</td>' +
+    '<td>' + h(c.name) + '<br><span class="note">' + (c.contractor ? '1099 contractor' : h(c.role)) + '</span>' + LHSafety.crewCell(c) + '</td>' +
     '<td>' + track + '</td>' +
     '<td>' + rating + '</td>' +
     '<td><span class="status-pill status-' + h(c.employmentStatus) + '">' + h(c.employmentStatus) + '</span></td>' +
@@ -367,7 +368,7 @@ function renderCleanerRow(c) {
         method: 'PATCH', body: JSON.stringify({ employmentStatus: e.target.value })
       }).then(loadCleaners).catch(function (err) { alert('Could not update status: ' + err.message); });
     });
-    tr.querySelector('.add-note-btn').addEventListener('click', function (e) {
+    if (!c.contractor) tr.querySelector('.add-note-btn').addEventListener('click', function (e) {
       var input = tr.querySelector('.discipline-note');
       if (!input.value.trim()) return;
       apiFetch('/api/staff/cleaners/' + e.target.dataset.id + '/discipline', {
@@ -459,6 +460,11 @@ document.getElementById('mailTest').addEventListener('click', function () {
 });
 
 /* ---- boot ---- */
+/* A slow connection must never look like a lost login. */
+function loadProblem(what) {
+  var p = document.getElementById('loadMsg');
+  p.textContent += what + ' could not load. Check your connection and reload the page. ';
+}
 apiFetch('/api/auth/me').then(function (user) {
   if (user.role !== 'STAFF' && user.role !== 'ADMIN') throw new Error('not staff');
   currentUser = user;
@@ -468,11 +474,13 @@ apiFetch('/api/auth/me').then(function (user) {
   if (user.role !== 'ADMIN') {
     // Cleaners see only their own approved visits.
     document.querySelectorAll('.dash-tab').forEach(function (t) { if (t.dataset.tab !== 'bookings') t.style.display = 'none'; else t.textContent = 'My Visits'; });
-    return loadBookings();
+    return loadBookings().catch(function () { loadProblem('Your visits'); });
   }
   setInterval(function () { if (!document.hidden && !document.querySelector('#bookingsBody :focus') && !document.querySelector('#bookingsBody details[open]')) loadBookings(); }, 60000);
   // Cleaners loads first so the booking table's assignment dropdowns have data.
-  return loadCleaners().then(loadBookings).then(loadApplicants).then(loadReports);
+  return [[loadCleaners, 'Cleaners'], [loadBookings, 'Bookings'], [loadApplicants, 'Applicants'], [loadReports, 'Reports']].reduce(function (p, x) {
+    return p.then(x[0]).catch(function () { loadProblem(x[1]); });
+  }, Promise.resolve());
 }).catch(function () {
   document.getElementById('loggedOut').style.display = '';
 });

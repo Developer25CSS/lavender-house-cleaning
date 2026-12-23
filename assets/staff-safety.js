@@ -26,7 +26,7 @@ var LHSafety = (function () {
   }
   function crewCell(c) {
     if (c.role !== "STAFF") return "";
-    return c.checkedAt ? '<br><strong class="sf-ok">Cleared ' + e(new Date(c.checkedAt).toLocaleDateString()) + "</strong>" : '<br><strong class="sf-wait">Not cleared for visits</strong><br>' + btn("crew-ok", c.id, "Record ID and Background Check");
+    return c.checkedAt ? '<br><strong class="sf-ok">Cleared ' + e(new Date(c.checkedAt).toLocaleDateString()) + "</strong>" : '<br><strong class="sf-wait">Not cleared for visits</strong><br>' + (c.contractor ? btn("crew-ok", c.id, "Record Background Check").replace("data-sf", 'data-ct="1" data-sf') : btn("crew-ok", c.id, "Record ID and Background Check"));
   }
   function alerts(list) {
     var box = document.getElementById("sfAlerts"), html = list.filter(function (b) { return b.safety && (b.safety.helpAt || (b.safety.lateAlertAt && !b.safety.checkOutAt) || (b.safety.locked && !b.safety.checkInAt)); }).map(function (b) {
@@ -62,7 +62,7 @@ var LHSafety = (function () {
       p = post(own + "checked", { idName: n, seen: true });
     } else if (act === "accept") { if (!confirm("Are you sure this is the same person who booked?")) return; p = post(own + "accept"); }
     else if (act === "crew-ok") {
-      if (!confirm("Did you see this cleaner\u2019s government photo ID, and does it match them?")) return;
+      if (b.dataset.ct !== "1" && !confirm("Did you see this cleaner\u2019s government photo ID, and does it match them?")) return;
       if (!confirm("Did you receive and review their background check?")) return;
       p = post("/api/staff/safety/crew/" + encodeURIComponent(id), { idSeen: true, background: true }).then(loadCleaners);
     } else if (act === "link") p = post(own + "link").then(function (r) { if (r.emailed) alert("The private ID link was emailed to the client."); else prompt("The email could not be sent. Copy this private link and text it to the client:", r.link); });
