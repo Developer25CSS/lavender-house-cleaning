@@ -73,5 +73,30 @@ var LHSafety = (function () {
     b.disabled = true;
     p.then(function (r) { if (r !== "stay") return loadBookings(); }).catch(function (er) { tell(er.message === "Request failed" || /fetch|load/i.test(er.message) ? "No connection. Call the office, or 911 if you are in danger." : er.message); }).then(function () { b.disabled = false; });
   });
-  return { cell: cell, crewCell: crewCell, alerts: alerts, jobs: jobs };
+  // Online ID check: connection and the owner's own test
+  var WHY = { key: "Stripe did not accept the key. Copy it again, or make a new one, and save it in Cloudflare.", permission: "The key is missing a permission. In Stripe, set Identity Verification Results to Write.", identity_off: "The key works, but Stripe Identity is not turned on yet. Finish the application in Stripe.", test_key: "This is a test key. Make a live key, which starts with rk_live_.", off: "No key is saved yet. Clients can ask for an in-person or video check.", network: "Stripe could not be reached. Try again in a few minutes.", refused: "Stripe refused the request. Check for a message in your Stripe dashboard." };
+  function idCheck() {
+    var state = document.getElementById("idState"), b = document.getElementById("idTest"), msg = document.getElementById("idMsg"), sid;
+    apiFetch("/api/staff/safety").then(function (r) {
+      state.textContent = r.state === "on" ? "Connected. Stripe accepts your key." + (r.fullAccess ? " This key has full access to your Stripe account. Please replace it with one that can only do ID checks." : "") : WHY[r.reason || r.state] || WHY.refused;
+      b.disabled = r.state === "off";
+    }).catch(function () { state.textContent = "The connection could not be checked. Reload the page."; });
+    b.onclick = function () {
+      b.disabled = true; msg.textContent = "Opening Stripe\u2026";
+      apiFetch("/api/staff/safety/test", { method: "POST" }).then(function (r) { try { sessionStorage.setItem("lh_idtest", r.id); } catch (e) {} location.href = r.url; })
+        .catch(function (e) { b.disabled = false; msg.textContent = WHY[e.message] || WHY.refused; });
+    };
+    try { sid = sessionStorage.getItem("lh_idtest"); } catch (e) {}
+    if (!sid) return;
+    document.getElementById("tabEmails").click(); msg.textContent = "Getting your test result\u2026";
+    var tries = 0;
+    (function look() {
+      apiFetch("/api/staff/safety/test/" + sid).then(function (r) {
+        if (r.state === "processing" && tries++ < 10) return setTimeout(look, 4000);
+        msg.textContent = { verified: "It works. Stripe confirmed: " + r.name + ".", retry: "The check works, but Stripe could not confirm the ID this time. Try again in good light.", unfinished: "The check was not finished. You can start it again.", processing: "Stripe is still checking. Reload this page in a few minutes." }[r.state];
+        if (r.state !== "processing") try { sessionStorage.removeItem("lh_idtest"); } catch (e) {}
+      }).catch(function () { msg.textContent = "The test result could not load. Start a new test."; try { sessionStorage.removeItem("lh_idtest"); } catch (e) {} });
+    })();
+  }
+  return { idCheck: idCheck, cell: cell, crewCell: crewCell, alerts: alerts, jobs: jobs };
 })();

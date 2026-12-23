@@ -71,7 +71,7 @@
         <button class="dash-tab" data-tab="cleaners">Cleaners</button>
         <button class="dash-tab" data-tab="reviews" id="tabReviews" style="display:none;">Reviews</button>
         <button class="dash-tab" data-tab="reports">Reports</button>
-        <button class="dash-tab" data-tab="emails" id="tabEmails" style="display:none;">Emails</button>
+        <button class="dash-tab" data-tab="emails" id="tabEmails" style="display:none;">Emails &amp; ID</button>
       </div>
 
       <!-- ============ EMAILS (owner only) ============ -->
@@ -81,6 +81,11 @@
         <p>The test sends one email from each mailbox to itself. Clients never see it.</p>
         <button type="button" class="btn btn-primary" id="mailTest">Send a Test</button>
         <p class="note" id="mailMsg" role="status" style="text-align:left;margin-top:14px;"></p>
+        <h2 style="margin-top:34px;">Online ID checks</h2>
+        <p id="idState">Checking the connection to Stripe&hellip;</p>
+        <p>Try it with your own ID to see what clients see. Stripe may charge its normal fee for a finished check. Your photos are erased after you see the result.</p>
+        <button type="button" class="btn btn-primary" id="idTest" disabled>Test an ID Check</button>
+        <p id="idMsg" role="status" style="font-weight:700;margin-top:14px;"></p>
       </div>
 
       <!-- ============ BOOKINGS ============ -->
@@ -197,7 +202,7 @@
 
 <script src="../assets/api.js?v=20261222a"></script>
 <script src="../assets/agreement-view.js?v=20261222b"></script>
-<script src="../assets/staff-safety.js?v=20261222b"></script>
+<script src="../assets/staff-safety.js?v=20261223a"></script>
 <script src="../assets/staff-leads.js?v=20261223a"></script>
 <script src="../assets/staff-contractors.js?v=20261223a"></script>
 <script>
@@ -485,7 +490,7 @@ apiFetch('/api/auth/me').then(function (user) {
   currentUser = user;
   document.getElementById('loggedIn').style.display = '';
   document.getElementById('welcomeHeading').textContent = 'Dashboard — ' + user.name;
-  if (user.role === 'ADMIN') { LHContractors.start(); LHLeads.start(); document.getElementById('tabEmails').style.display = ''; loadMail(); }
+  if (user.role === 'ADMIN') { LHContractors.start(); LHLeads.start(); document.getElementById('tabEmails').style.display = ''; loadMail(); LHSafety.idCheck(); }
   if (user.role !== 'ADMIN') {
     // Cleaners see only their own approved visits.
     document.querySelectorAll('.dash-tab').forEach(function (t) { if (t.dataset.tab !== 'bookings') t.style.display = 'none'; else t.textContent = 'My Visits'; });
