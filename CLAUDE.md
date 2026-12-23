@@ -32,7 +32,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 
 ## Safety and access (owner's rule, Dec 22, 2026)
 - "Nothing blind. Everything must be verified." Every client's ID is checked before a visit is approved; every cleaner's ID and background check is recorded before a visit is given to them; door codes must match before entry. Rules live in the API (`src/safety.js`).
-- Pages: `safety.html` (public, "Verified clients. Verified crew."), `verify.html` + `assets/verify.js` (private link after `#`, noindex, never in the menu), `assets/staff-safety.js` (dashboard). `apiFetch` remembers `lh_verify` after a booking.
+- Pages: `safety.html` (public, "Verified clients. Verified crew."; `#rules` holds the Safety Rules, which `terms.html#safety` makes part of the terms; `privacy.html#protect` opens the privacy page), `verify.html` + `assets/verify.js` (private link after `#`, noindex, never in the menu), `assets/staff-safety.js` (dashboard). `apiFetch` remembers `lh_verify` after a booking.
 - Never say "100% safe" or "guaranteed safe". Never ask for ID photos or numbers by form, text or email. Keep the in-person or video choice next to every online ID check. Say "every client", never single anyone out.
 - Private-site switch: `functions/_middleware.js`, off unless the owner saves the secret `SITE_ACCESS_CODE` in the Pages project (then redeploy). Share link: `/?access=CODE`. It records nothing about visitors. Do not add visitor tracking.
 
