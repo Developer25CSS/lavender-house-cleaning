@@ -131,6 +131,7 @@
       { p: "A plain summary of our Terms of Service and Refund Policy. The full versions are at " + SITE + "/terms and /refund-policy, and they apply if anything here differs." },
       { rows: [
         ["Payment", pack ? "Packages are paid upfront by card through our secure Stripe checkout, or cash in person." : "50% deposit to book and 50% when we finish. Pay by card through our secure Stripe checkout, or cash in person."],
+        ["ID check and door codes", "We check every client's ID before a visit is approved. Once approved, you get two door codes: your cleaner says one, you answer with the other."],
         ["Changing your date", pack ? "Move a visit at least 24 hours ahead and nothing is charged. Inside 24 hours, or if we can't get in, we may keep 50% of that visit's price. Unused cleanings do not expire." : "Cancel or move your visit at least 24 hours ahead and your deposit is refunded or moved to the new date. Inside 24 hours, or if we can't get in, we may keep the deposit to cover the crew's reserved time."],
         ["Price changes", "If your home needs more time than planned, we agree on the new price with you before we start."],
         ["Your sign-off", "We take finish photos and walk through with you. If you're out, you approve by text or email."],

@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://lavenderhousecleaning.company/booking">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261222n">
+<link rel="stylesheet" href="look.css?v=20261222p">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -192,6 +192,7 @@
           <a href="packages.html">Packages</a>
           <a href="refer.html">Refer a Friend</a>
           <a href="packet.html">Your Cleaning Packet</a>
+          <a href="safety.html">Safety</a>
           <a href="organizing.html">Home Organizing</a>
           <a href="about.html">About Us</a>
           <a href="faq.html">Questions</a>
@@ -346,6 +347,7 @@
         <input type="text" id="ref" name="ref" maxlength="80" placeholder="Their name, so we can thank them">
       </div>
 
+      <p class="note id-note">Safety first: before we approve a visit, we check every client's ID, and every cleaner is checked too. <a href="safety.html" style="color:var(--lav-700);font-weight:700;">How it works</a>.</p>
       <div class="center" style="margin-top:24px;">
         <button class="btn btn-primary btn-lg" type="submit">Send My Request</button>
         <p class="note">Prefer to skip the form? Call or text <a href="tel:14425880028" style="color:var(--lav-700);font-weight:700;">442.588.0028</a> for an instant answer.</p><p class="note consent-note" style="margin-top:14px;">By submitting you agree we may contact you by phone, text or email about this request. Message and data rates may apply. Reply STOP to opt out. We use these details only to quote and schedule your cleaning. See our <a href="privacy.html" style="color:var(--lav-700);font-weight:700;">Privacy Policy</a>.</p>
@@ -439,6 +441,7 @@
           <li><a href="packages.html">Packages</a></li>
           <li><a href="refer.html">Refer a Friend</a></li>
           <li><a href="packet.html">Your Cleaning Packet</a></li>
+          <li><a href="safety.html">Safety</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -492,10 +495,10 @@
 
 <script src="site.js?v=20261222c"></script>
 <script src="assets/sparkle.js?v=20261222b" defer></script>
-<script src="assets/chat-widget.js?v=20261222g"></script>
-<script src="assets/api.js?v=20261205"></script>
+<script src="assets/chat-widget.js?v=20261222h"></script>
+<script src="assets/api.js?v=20261222a"></script>
 <script src="assets/features-config.js?v=20261222c"></script>
-<script src="assets/packet.js?v=20261222b"></script>
+<script src="assets/packet.js?v=20261222c"></script>
 <script>
 (function () {
   var f = document.getElementById('quoteForm');
@@ -537,9 +540,10 @@
     box.innerHTML = '<div style="font-size:2.4rem;line-height:1;">&#10024;</div>' +
       '<h2 style="margin:12px 0 8px;">Request received, ' + first + '!</h2>' +
       '<p>Thank you for choosing Lavender House Cleaning. We\'ll call or text you at <strong>' + esc(f.phone.value) + '</strong> shortly to confirm your date, time and flat-rate price.</p>' +
+      '<p><strong>Next step:</strong> a quick ID check. We confirm every client and every cleaner before a visit is approved.</p>' +
       '<p class="note">Need it sooner? Call or text <a href="tel:14425880028" style="color:var(--lav-700);font-weight:700;">442.588.0028</a>.</p>' +
       '<div class="btn-row" style="justify-content:center;gap:10px;margin-top:14px;">' +
-      (loggedIn ? '<a class="btn btn-primary" href="account.html">View My Bookings</a>' : '<a class="btn btn-primary" href="payment.html">See Pay Options</a>') +
+      '<a class="btn btn-primary" href="verify.html">Verify My ID</a>' + (loggedIn ? '<a class="btn btn-ghost" href="account.html">View My Bookings</a>' : '<a class="btn btn-ghost" href="payment.html">See Pay Options</a>') +
       '<a class="btn btn-ghost" href="packet.html">Get My Cleaning Packet</a></div>';
     f.parentNode.replaceChild(box, f);
     box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.focus({ preventScroll: true });

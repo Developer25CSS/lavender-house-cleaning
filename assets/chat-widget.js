@@ -16,6 +16,10 @@
       reply: "You can book online in under a minute at <a href=\"payment.html\">Book &amp; Pay</a>, or fill out a quote request on our <a href=\"booking.html\">Booking</a> page and we'll text you back.",
     },
     {
+      keywords: ["safe", "verify", "verified", "security", "license", "door code", "id check", "background"],
+      reply: "We check every client's ID before a visit is approved, and every cleaner is checked before their first job. On the day, you and your cleaner match door codes before entry. <a href=\"safety.html\">See how it works</a>.",
+    },
+    {
       label: "Packages",
       keywords: ["package", "bundle", "upgrade", "referral", "refer ", "refer a", "friend"],
       reply: "Buy 3 or more cleanings together and choose free upgrades: $25 for 3, $50 for 6 or $100 for 12 cleanings. Refer friends who book and pay, and your next cleaning gets $25 for one friend, $50 for two or $100 for three in free upgrades. <a href=\"packages.html\">Build your package</a> or <a href=\"refer.html\">refer a friend</a>.",

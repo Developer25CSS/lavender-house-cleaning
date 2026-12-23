@@ -538,7 +538,7 @@
       box.innerHTML = ok
         ? '<div class="big">&#10024;</div><h3 style="margin:10px 0 6px;">' + (s ? "Slot requested!" : "You're on the list!") + "</h3><p>" +
           (s ? "We're holding " + esc(dayName(s.date)) + " " + esc(w.time) + " for you and will text <strong>" + esc($("slPhone").value) + "</strong> to confirm." : "We'll text <strong>" + esc($("slPhone").value) + "</strong> the moment a slot opens near you.") +
-          '</p><div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="packet.html">Get My Cleaning Packet</a><button type="button" class="btn btn-ghost" data-close>Done</button></div>'
+          '</p><div class="btn-row" style="justify-content:center;margin-top:16px;"><a class="btn btn-primary" href="verify.html">Verify My ID</a><a class="btn btn-ghost" href="packet.html">Get My Cleaning Packet</a><button type="button" class="btn btn-ghost" data-close>Done</button></div>'
         : '<div class="big">&#128172;</div><h3 style="margin:10px 0 6px;">Text us to lock it in</h3><p>We couldn\'t send this online just now. Your request is filled in &mdash; just hit send.</p>' +
           '<a class="btn btn-primary" style="margin-top:16px;" href="' + smsLink("Hi! " + notes + "\nName: " + $("slName").value + "\nService: " + $("slService").value + "\nSize: " + $("slSize").value) + '">Text My Request</a>';
       sf.style.display = "none"; sf.parentNode.appendChild(box); box.focus();

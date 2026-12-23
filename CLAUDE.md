@@ -30,6 +30,12 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Text-message consent boxes always start unticked.
 - Colorado job posts must show pay, benefits, how to apply, and the deadline (or say applications are ongoing).
 
+## Safety and access (owner's rule, Dec 22, 2026)
+- "Nothing blind. Everything must be verified." Every client's ID is checked before a visit is approved; every cleaner's ID and background check is recorded before a visit is given to them; door codes must match before entry. Rules live in the API (`src/safety.js`).
+- Pages: `safety.html` (public, "Verified clients. Verified crew."), `verify.html` + `assets/verify.js` (private link after `#`, noindex, never in the menu), `assets/staff-safety.js` (dashboard). `apiFetch` remembers `lh_verify` after a booking.
+- Never say "100% safe" or "guaranteed safe". Never ask for ID photos or numbers by form, text or email. Keep the in-person or video choice next to every online ID check. Say "every client", never single anyone out.
+- Private-site switch: `functions/_middleware.js`, off unless the owner saves the secret `SITE_ACCESS_CODE` in the Pages project (then redeploy). Share link: `/?access=CODE`. It records nothing about visitors. Do not add visitor tracking.
+
 ## Commercial & government section (owner's rule, Dec 2026)
 - `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`) and Government Contracting (`government.html`).
 - The capability statement is NOT public (owner's rule). Visitors request it with the form at `government.html#request`; the owner emails the PDF herself. Never put the PDF or a statement page on the site; the old URL redirects to the form.

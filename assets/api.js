@@ -11,6 +11,8 @@ function apiFetch(path, options) {
   return fetch(API_BASE + path, options).then(function (res) {
     return res.json().catch(function () { return {}; }).then(function (data) {
       if (!res.ok) throw new Error(data.error || "Request failed");
+      // After a booking, remember its private ID check link in this browser tab only (verify.html).
+      if (data.verifyToken) { try { sessionStorage.setItem("lh_verify", data.verifyToken); } catch (e) {} }
       return data;
     });
   });
