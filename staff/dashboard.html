@@ -68,6 +68,16 @@
         <button class="dash-tab" data-tab="contractors" id="tabContractors" style="display:none;">Contractors</button>
         <button class="dash-tab" data-tab="cleaners">Cleaners</button>
         <button class="dash-tab" data-tab="reports">Reports</button>
+        <button class="dash-tab" data-tab="emails" id="tabEmails" style="display:none;">Emails</button>
+      </div>
+
+      <!-- ============ EMAILS (owner only) ============ -->
+      <div class="dash-panel" id="panel-emails" style="padding-top:22px;">
+        <h2 style="margin-top:0;">Automatic emails</h2>
+        <ul class="check-list" id="mailList" style="max-width:640px;margin-bottom:22px;overflow-wrap:anywhere;"></ul>
+        <p>The test sends one email from each mailbox to itself. Clients never see it.</p>
+        <button type="button" class="btn btn-primary" id="mailTest">Send a Test</button>
+        <p class="note" id="mailMsg" role="status" style="text-align:left;margin-top:14px;"></p>
       </div>
 
       <!-- ============ BOOKINGS ============ -->
@@ -418,13 +428,37 @@ function loadReports() {
   });
 }
 
+/* ---- emails (owner only) ---- */
+var MAIL_JOB = { bookings: 'booking confirmations and new booking alerts', hiring: 'hiring and contractor emails' };
+var MAIL_WHY = {
+  not_configured: 'the password is not saved in Cloudflare yet',
+  wrong_password: 'IONOS did not accept the password. Check it in Cloudflare, then test again',
+  timeout: 'IONOS took too long to answer. Try again in a few minutes'
+};
+function loadMail() {
+  apiFetch('/api/staff/email').then(function (r) {
+    document.getElementById('mailList').innerHTML = r.mailboxes.map(function (m) {
+      return '<li><strong>' + h(m.address) + '</strong>: ' + (m.ready ? 'password saved. Sends ' : 'waiting for its password. Will send ') + h(MAIL_JOB[m.id] || '') + '.</li>';
+    }).join('');
+  }).catch(function () { document.getElementById('mailMsg').textContent = 'Email status could not be loaded. Refresh to try again.'; });
+}
+document.getElementById('mailTest').addEventListener('click', function () {
+  var b = this, m = document.getElementById('mailMsg'); b.disabled = true; m.textContent = 'Sending\u2026';
+  apiFetch('/api/staff/email/test', { method: 'POST' }).then(function (r) {
+    m.innerHTML = r.results.map(function (x) {
+      return '<strong>' + h(x.address) + ':</strong> ' + (x.sent ? 'sent. Look in its inbox at IONOS.' : 'not sent, because ' + h(MAIL_WHY[x.reason] || 'the mail server said no (' + x.reason + ')') + '.');
+    }).join('<br>');
+    loadMail();
+  }).catch(function (e) { m.textContent = (e && e.message) || 'The test could not run. Try again.'; }).then(function () { b.disabled = false; });
+});
+
 /* ---- boot ---- */
 apiFetch('/api/auth/me').then(function (user) {
   if (user.role !== 'STAFF' && user.role !== 'ADMIN') throw new Error('not staff');
   currentUser = user;
   document.getElementById('loggedIn').style.display = '';
   document.getElementById('welcomeHeading').textContent = 'Dashboard — ' + user.name;
-  if (user.role === 'ADMIN') LHContractors.start();
+  if (user.role === 'ADMIN') { LHContractors.start(); document.getElementById('tabEmails').style.display = ''; loadMail(); }
   // Cleaners loads first so the booking table's assignment dropdowns have data.
   return loadCleaners().then(loadBookings).then(loadApplicants).then(loadReports);
 }).catch(function () {
