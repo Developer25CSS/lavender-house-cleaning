@@ -74,13 +74,13 @@
 
   function build() {
     var bubble = document.createElement('button');
-    bubble.textContent = '💬';
+    bubble.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M3 4h18v12H9l-5 4v-4H3z"/></svg>';
     bubble.setAttribute('aria-label', 'Open chat');
     bubble.setAttribute('aria-expanded', 'false');
     bubble.className = 'cw-bubble';
     bubble.style.cssText = 'position:fixed;right:20px;width:56px;height:56px;border-radius:0;' +
       'background:var(--lav-700,#6f57b4);color:#fff;border:none;font-size:24px;cursor:pointer;' +
-      'box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:9999;';
+      'display:flex;align-items:center;justify-content:center;z-index:9999;';
 
     var panel = document.createElement('div');
     panel.className = 'cw-panel';
