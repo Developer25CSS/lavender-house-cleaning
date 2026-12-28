@@ -26,9 +26,9 @@
   } catch (e) { S.items = copy(pkg(S.id).items); }
 
   function state() {
-    var n = count(S.items), base = price(S.items), cr = credit(n), up = C.addons.reduce(function (t, a) { return t + (S.up[a.id] || 0) * a.price; }, 0), over = Math.max(0, up - cr);
+    var n = count(S.items), base = price(S.items), cr = credit(n), up = C.addons.reduce(function (t, a) { return t + (S.up[a.id] || 0) * a.price; }, 0), over = Math.max(0, up - cr), kit = S.kit === "plant" ? C.kit.price * n : 0;
     var match = C.packages.filter(function (p) { return same(p.items, S.items); })[0];
-    return { n: n, base: base, credit: cr, up: up, over: over, total: base + over, name: match ? match.name : "My Custom Package", est: S.size === 6,
+    return { n: n, base: base, credit: cr, up: up, over: over, kit: kit, total: base + over + kit, name: match ? match.name : "My Custom Package", est: S.size === 6,
       ups: C.addons.filter(function (a) { return S.up[a.id]; }).map(function (a) { return a.name + (S.up[a.id] > 1 ? " x" + S.up[a.id] : ""); }) };
   }
   function stepper(id, label, val, sub, right) {
@@ -49,13 +49,15 @@
     $("pgUpMsg").textContent = !s.credit ? "Free upgrades start at " + C.packageUpgrades[0].cleanings + " cleanings." : s.over ? "You've used all " + money(s.credit) + ". The extra " + money(s.over) + " is added to your total." : s.up ? "You've picked " + money(s.up) + " of your " + money(s.credit) + ". " + (s.credit - s.up ? money(s.credit - s.up) + " left to choose." : "All set.") : "Choose up to " + money(s.credit) + ". Or decide later, before any cleaning.";
     $("pgName").textContent = s.name; $("pgTotal").textContent = s.n ? from + money(s.total) : "\u2014";
     $("pgSum").innerHTML = Object.keys(C.serviceNames).filter(function (k) { return S.items[k]; }).map(function (k) { return "<li><span>" + S.items[k] + " \u00d7 " + esc(C.serviceNames[k]) + "</span><b>" + from + money(S.items[k] * C.rates[k][S.size]) + "</b></li>"; }).join("") +
-      (s.credit ? "<li><span>Free upgrades" + (s.ups.length ? ": " + esc(s.ups.join(", ")) : " to choose") + "</span><b>" + money(s.credit) + " value</b></li>" : "") + (s.over ? "<li><span>Upgrades above " + money(s.credit) + "</span><b>+" + money(s.over) + "</b></li>" : "");
+      (s.credit ? "<li><span>Free upgrades" + (s.ups.length ? ": " + esc(s.ups.join(", ")) : " to choose") + "</span><b>" + money(s.credit) + " value</b></li>" : "") + (s.kit ? "<li><span>" + C.kit.plant + ", " + s.n + " \u00d7 " + money(C.kit.price) + "</span><b>+" + money(s.kit) + "</b></li>" : "") + (s.over ? "<li><span>Upgrades above " + money(s.credit) + "</span><b>+" + money(s.over) + "</b></li>" : "");
     $("pgMiniVal").textContent = s.n ? s.n + " cleaning" + (s.n > 1 ? "s" : "") + ", " + from + money(s.total) : "Add a cleaning";
     try { sessionStorage.setItem("lh_pkg", JSON.stringify(S)); } catch (e) {}
     if (back) { var q = back[0] + ' [data-' + (back[0] === "#pgItems" ? "item" : "up") + '="' + back[1] + '"]', b = document.querySelector(q + '[data-d="' + back[2] + '"]:not([disabled])') || document.querySelector(q + '[data-d="1"]'); if (b) b.focus({ preventScroll: true }); }
   }
   C.sizeTiers.forEach(function (t, i) { var o = document.createElement("option"); o.value = i; o.textContent = t; $("pgSize").appendChild(o); });
   $("pgSize").addEventListener("change", function () { S.size = +this.value; draw(); });
+  $("pgKit").addEventListener("change", function (e) { S.kit = e.target.value; draw(); });
+  if (S.kit === "plant") document.querySelector("input[name=pgkit][value=plant]").checked = true;
   $("pgCards").addEventListener("click", function (e) { var b = e.target.closest("[data-pkg]"); if (!b) return; S.id = b.dataset.pkg; S.items = copy(pkg(S.id).items); draw(); var n = document.querySelector('[data-pkg="' + S.id + '"]'); n.focus({ preventScroll: true }); });
   $("pgItems").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var k = b.dataset.item, v = (S.items[k] || 0) + +b.dataset.d; if (v < 0 || (+b.dataset.d > 0 && count(S.items) >= MAX)) return; if (v) S.items[k] = v; else delete S.items[k]; draw(); });
   $("pgUps").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var k = b.dataset.up, v = (S.up[k] || 0) + +b.dataset.d; if (v < 0 || v > 20) return; if (v) S.up[k] = v; else delete S.up[k]; draw(); });
@@ -63,8 +65,8 @@
   function packet(s) {
     var d = P.load() || {};
     return { name: $("pgWho").value.trim() || d.name || "", key: "package", service: s.name, visits: Object.keys(C.serviceNames).reduce(function (a, k) { for (var i = 0; i < (S.items[k] || 0); i++) a.push(C.serviceNames[k]); return a; }, []),
-      size: C.sizeTiers[S.size], tier: S.size, total: s.est ? null : s.total, priceText: (s.est ? "From " : "") + money(s.total), addons: s.ups.join(", "), credit: s.credit, date: $("pgDate").value, area: $("pgArea").value,
-      lines: listOf(S.items).map(function (t, i) { var k = Object.keys(C.serviceNames).filter(function (x) { return S.items[x]; })[i]; return { t: t, v: (s.est ? "from " : "") + money(S.items[k] * C.rates[k][S.size]) }; }).concat(s.over ? [{ t: "Upgrades above " + money(s.credit), v: "+" + money(s.over) }] : [], [{ t: "Total", v: (s.est ? "from " : "") + money(s.total) }]) };
+      size: C.sizeTiers[S.size], tier: S.size, total: s.est ? null : s.total, priceText: (s.est ? "From " : "") + money(s.total), addons: (s.kit ? [C.kit.plant] : []).concat(s.ups).join(", "), credit: s.credit, date: $("pgDate").value, area: $("pgArea").value,
+      lines: listOf(S.items).map(function (t, i) { var k = Object.keys(C.serviceNames).filter(function (x) { return S.items[x]; })[i]; return { t: t, v: (s.est ? "from " : "") + money(S.items[k] * C.rates[k][S.size]) }; }).concat(s.kit ? [{ t: C.kit.plant, v: "+" + money(s.kit) }] : [], s.over ? [{ t: "Upgrades above " + money(s.credit), v: "+" + money(s.over) }] : [], [{ t: "Total", v: (s.est ? "from " : "") + money(s.total) }]) };
   }
   $("pgPacket").addEventListener("click", function (e) { var s = state(); if (!s.n) { e.preventDefault(); return; } P.save(packet(s)); });
 
@@ -73,11 +75,11 @@
     var f = this, s = state(), err = $("pgErr"), btn = $("pgSend"), v = function (i) { return $(i).value.trim(); };
     var bad = s.n < 2 ? "Add at least two cleanings to your package." : !v("pgWho") ? "Please add your name." : !LH_phoneOk(v("pgPhone")) ? "Please add a working phone number with its area code." : !/^\S+@\S+\.\S+$/.test(v("pgEmail")) ? "Please add a valid email." : !$("pgArea").value ? "Please choose your town." : "";
     err.textContent = bad; if (bad) return;
-    var notes = "PACKAGE: " + s.name + "\nIncludes: " + listOf(S.items).join(", ") + "\nHome size: " + C.sizeTiers[S.size] + "\nFree upgrades earned: " + money(s.credit) + "\nUpgrades chosen: " + (s.ups.join(", ") || "To choose later") + (s.over ? "\nUpgrades above the free amount: " + money(s.over) : "") +
+    var notes = "PACKAGE: " + s.name + "\nIncludes: " + listOf(S.items).join(", ") + "\nHome size: " + C.sizeTiers[S.size] + "\nProducts: " + (s.kit ? C.kit.plant + " (+" + money(s.kit) + ")" : C.kit.regular) + "\nFree upgrades earned: " + money(s.credit) + "\nUpgrades chosen: " + (s.ups.join(", ") || "To choose later") + (s.over ? "\nUpgrades above the free amount: " + money(s.over) : "") +
       "\nPackage total: " + (s.est ? "from " : "") + money(s.total) + (v("pgRef") ? "\nReferred by: " + v("pgRef") : "") + ($("pgDate").value ? "\nPreferred date: " + $("pgDate").value : "") + (v("pgNotes") ? "\nNotes: " + v("pgNotes") : "") + "\nSource: Packages";
     var label = btn.textContent;
     btn.disabled = true; btn.textContent = "Sending\u2026"; P.save(packet(s));
-    apiFetch("/api/bookings", { method: "POST", body: JSON.stringify({ name: v("pgWho"), phone: v("pgPhone"), email: v("pgEmail"), homeSize: C.sizeTiers[S.size], service: "Package: " + s.name, area: $("pgArea").value, addons: s.ups.join(", "), notes: notes, totalPrice: s.est ? null : s.total }) })
+    apiFetch("/api/bookings", { method: "POST", body: JSON.stringify({ name: v("pgWho"), phone: v("pgPhone"), email: v("pgEmail"), homeSize: C.sizeTiers[S.size], service: "Package: " + s.name, area: $("pgArea").value, addons: (s.kit ? [C.kit.plant] : []).concat(s.ups).join(", "), notes: notes, totalPrice: s.est ? null : s.total }) })
       .then(function () { done(true); }, function (x) {
         if (!x || !x.field) return done(false);
         btn.disabled = false; btn.textContent = label; err.textContent = x.message; $(x.field === "phone" ? "pgPhone" : "pgEmail").focus();

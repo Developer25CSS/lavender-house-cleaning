@@ -25,7 +25,10 @@
      INSTANT ESTIMATE
      ========================================================== */
   var form = $("estForm");
-  var S = { zip: "", service: "", beds: null, baths: null, sqft: "0", condition: "", pets: "", freq: "", addons: {}, photos: [] };
+  var S = { zip: "", service: "", beds: null, baths: null, sqft: "0", condition: "", pets: "", freq: "", kit: "regular", addons: {}, photos: [] };
+  function plant() { return S.kit === "plant" && S.service !== "office"; }
+  // Every extra the client chose, with the plant-based kit first.
+  function names() { return (plant() ? [C.kit.plant] : []).concat(C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); })); }
   var estId = "LH-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + String(Math.floor(1000 + Math.random() * 9000));
   var step = 1, TOTAL = 8, lastCalc = null;
 
@@ -58,7 +61,7 @@
         $("estErr").textContent = "";
         calc();
       });
-      [].forEach.call(g.querySelectorAll("button[data-val]"), function (x) { x.setAttribute("aria-pressed", "false"); });
+      [].forEach.call(g.querySelectorAll("button[data-val]"), function (x) { x.setAttribute("aria-pressed", key === "kit" && x.getAttribute("data-val") === S.kit ? "true" : "false"); });
     });
 
     // ZIP
@@ -237,6 +240,7 @@
     C.addons.forEach(function (a) {
       if (S.addons[a.id]) { var q = qty(a.id); out.lines.push({ t: a.name + (q > 1 ? " × " + q : ""), v: "+" + money(a.price * q) }); lo += a.price * q; hi += a.price * q; }
     });
+    if (plant()) { out.lines.push({ t: C.kit.plant, v: "+" + money(C.kit.price) }); lo += C.kit.price; hi += C.kit.price; }
     if (S.pets === "yes") out.lines.push({ t: "Pets in the home", v: "Noted" });
     out.low = r5(lo); out.high = r5(hi); if (out.high <= out.low) out.high = out.low + 10;
     out.mid = r5((lo + hi) / 2); out.ready = true; out.partial = S.beds == null || sizeIndex() >= 6;
@@ -296,7 +300,8 @@
       out.push("Frequency: " + ({ once: "One time", weekly: "Weekly", biweekly: "Every 2 weeks", monthly: "Every 4 weeks" }[S.freq] || "—"));
     }
     if (S.plan) out.push(S.plan);
-    var ad = C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); });
+    var ad = names();
+    if (S.service !== "office") out.push("Products: " + (plant() ? C.kit.plant + " (+" + money(C.kit.price) + ")" : C.kit.regular));
     out.push("Add-ons: " + (ad.join(", ") || "None"));
     out.push("Estimate: " + (o.custom ? "Custom quote" : o.ready ? money(o.low) + "–" + money(o.high) + " (expected " + money(o.mid) + ")" : "—"));
     out.push("Photos uploaded: " + S.photos.length);
@@ -316,7 +321,7 @@
     post({
       name: $("estName").value.trim(), phone: $("estPhone").value.trim(), email: $("estEmail").value.trim(),
       homeSize: homeSizeOption(), service: C.serviceNames[S.service], area: "ZIP " + S.zip + zipTag(),
-      addons: C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); }).join(", "),
+      addons: names().join(", "),
       notes: notes, totalPrice: o.ready ? o.mid : null
     }).then(function () { done(true); }).catch(function (e) {
       if (!e || !e.field) return done(false, notes);
@@ -350,8 +355,8 @@
       name: name, key: S.service, size: S.beds == null || S.service === "office" ? "" : homeSizeOption(), tier: S.beds == null || S.service === "office" ? null : Math.min(sizeIndex(), 6), rooms: sizeLabel(),
       total: whole ? o.mid : null, priceText: o.custom ? "Custom quote" : whole ? money(o.low) + " \u2013 " + money(o.high) : o.ready ? "From " + money(o.low) : "",
       lines: (o.lines || []).map(function (l) { return { t: l.t, v: l.v }; }).concat(whole ? [{ t: "Expected price", v: money(o.mid) }] : []),
-      addons: C.addons.filter(function (a) { return S.addons[a.id]; }).map(function (a) { return a.name + (qty(a.id) > 1 ? " x" + qty(a.id) : ""); }).join(", "),
-      addonTotal: C.addons.reduce(function (t, a) { return t + (S.addons[a.id] ? a.price * qty(a.id) : 0); }, 0),
+      addons: names().join(", "),
+      addonTotal: C.addons.reduce(function (t, a) { return t + (S.addons[a.id] ? a.price * qty(a.id) : 0); }, plant() ? C.kit.price : 0),
       freq: { once: "One time", weekly: "Weekly", biweekly: "Every 2 weeks", monthly: "Every 4 weeks" }[S.freq] || "", recurring: (C.recurring[S.freq] || 0) > 0,
       pets: S.pets === "yes" ? "Yes" : S.pets === "no" ? "No" : "", date: $("estDate") ? $("estDate").value : "", notes: $("estNotes") ? $("estNotes").value.trim() : "", id: estId,
       photos: S.photos.filter(function (p) { return p.data; })
@@ -481,6 +486,7 @@
     if (location.hash === "#organizing") $("slService").value = "Home Organizing";
     if (S.service) $("slService").value = C.serviceNames[S.service] === "Office / Commercial" ? "Office / Commercial" : C.serviceNames[S.service];
     if (S.service) $("slSize").value = homeSizeOption();
+    if (S.service) $("slKit").value = S.kit; else if (saved && /Products: Plant-based/.test(saved.text || "")) $("slKit").value = "plant";
     [["estName", "slName"], ["estPhone", "slPhone"], ["estEmail", "slEmail"]].forEach(function (p) { var v = $(p[0]) && $(p[0]).value; if (v && !$(p[1]).value) $(p[1]).value = v; });
   };
   function openModal(s) {
@@ -520,14 +526,16 @@
     var s = picked, w = s && C.windows[s.window], btn = $("slSubmit");
     var organizing = $("slService").value === "Home Organizing"; // hourly, so no cleaning estimate goes with it
     var what = s ? "Requested open slot: " + DAYS[s.date.getDay()] + " " + s.key + " · " + w.label + " (" + w.time + ") · " + s.area + (s.discount ? " · Crew nearby, " + Math.round(s.discount * 100) + "% off" : "") : "WAITLIST — text when a slot opens";
-    var notes = what + "\nAddress: " + ($("slAddr").value.trim() || "—") + ($("slRef").value.trim() ? "\nReferred by: " + $("slRef").value.trim() : "") + "\nSMS opt-in: " + ($("slConsent").checked ? "Yes" : "No") +
+    var kit = !organizing && $("slKit").value === "plant", inEst = !!(lastCalc && lastCalc.ready && !organizing), hadKit = inEst && (saved ? /Products: Plant-based/.test(saved.text) : plant());
+    var notes = what + (organizing ? "" : "\nProducts: " + (kit ? C.kit.plant + " (+" + money(C.kit.price) + ")" : C.kit.regular)) + "\nAddress: " + ($("slAddr").value.trim() || "—") + ($("slRef").value.trim() ? "\nReferred by: " + $("slRef").value.trim() : "") + "\nSMS opt-in: " + ($("slConsent").checked ? "Yes" : "No") +
       (lastCalc && (lastCalc.ready || lastCalc.custom) && !organizing ? "\n\n" + (saved ? saved.text : summaryText()) : "") + "\nSource: Open Slots";
     var label = btn.textContent;
     $("slErr").textContent = ""; btn.disabled = true; btn.textContent = "Sending…";
     post({
       name: $("slName").value.trim(), phone: $("slPhone").value.trim(), email: $("slEmail").value.trim(),
       homeSize: $("slSize").value, service: $("slService").value, area: s ? s.area : ($("slAddr").value.trim() || "Waitlist"),
-      notes: notes, totalPrice: lastCalc && lastCalc.ready && !organizing ? Math.round(lastCalc.mid * (1 - (s && s.discount || 0))) : null
+      addons: kit ? C.kit.plant : "",
+      notes: notes, totalPrice: inEst ? Math.round((lastCalc.mid + (kit ? C.kit.price : 0) - (hadKit ? C.kit.price : 0)) * (1 - (s && s.discount || 0))) : null
     }).then(function () { finish(true); }).catch(function (e) {
       if (!e || !e.field) return finish(false);
       btn.disabled = false; btn.textContent = label; $("slErr").textContent = e.message; $(e.field === "phone" ? "slPhone" : "slEmail").focus();
@@ -538,7 +546,10 @@
         var P = window.LH_PACKET, k = P.serviceKey($("slService").value), old = P.load(), d = old && old.key === k && !organizing && old.size === $("slSize").value ? old : { key: k, service: $("slService").value, size: $("slSize").value, tier: P.tierOf($("slSize").value) };
         d.name = $("slName").value.trim();
         if (s) { d.date = s.key; d.time = w.time; d.area = s.area; }
-        if (!d.total && !d.priceText && d.tier != null && C.rates[k]) { d.total = d.tier < 6 ? C.rates[k][d.tier] : null; if (d.tier === 6) d.priceText = "From " + money(C.rates[k][6]); }
+        var up = kit ? C.kit.price : 0, had = String(d.addons || "").indexOf(C.kit.plant) >= 0;
+        if (!d.total && !d.priceText && d.tier != null && C.rates[k]) { d.total = d.tier < 6 ? C.rates[k][d.tier] + up : null; if (d.tier === 6) d.priceText = "From " + money(C.rates[k][6] + up); }
+        else if (d.total && had !== kit) { d.total += kit ? C.kit.price : -C.kit.price; d.priceText = money(d.total); d.lines = (d.lines || []).filter(function (l) { return l.t !== C.kit.plant && l.t !== "Expected price"; }).concat(kit ? [{ t: C.kit.plant, v: "+" + money(C.kit.price) }] : [], [{ t: "Expected price", v: money(d.total) }]); }
+        if (had !== kit) d.addons = kit ? [C.kit.plant].concat(d.addons || []).filter(Boolean).join(", ") : String(d.addons || "").split(/,\s*/).filter(function (x) { return x && x !== C.kit.plant; }).join(", ");
         if (s && s.discount && d.total) { var was = d.total; d.total = Math.round(was * (1 - s.discount)); d.priceText = money(d.total); d.lines = (d.lines || []).filter(function (l) { return l.t !== "Expected price"; }).concat([{ t: "Crew nearby savings (" + Math.round(s.discount * 100) + "%)", v: "\u2212" + money(was - d.total) }, { t: "Expected price", v: money(d.total) }]); }
         P.save(d);
       }

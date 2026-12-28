@@ -90,7 +90,7 @@
     out.push({ t: "About Us", pic: ILLUS.about, b: [
       { p: "We're a local team that treats your home with care. We show up when we say we will, bring everything we need and don't cut corners. We have been cleaning homes since 2017." },
       { h: "What you can count on" },
-      { list: ["Bonded and insured", "Every crew member is background-checked before their first job", "Flat prices by home size, agreed before we start", "Supplies, vacuums and eco-friendly products included", "Open 7 days a week, with same-day visits often available", "Before and after photos of each room, and your sign-off before we leave"] },
+      { list: ["Bonded and insured", "Every crew member is background-checked before their first job", "Flat prices by home size, agreed before we start", "Supplies, vacuums and products included. Plant-based products add " + money(C.kit.price) + " a cleaning", "Open 7 days a week, with same-day visits often available", "Before and after photos of each room, and your sign-off before we leave"] },
       { h: "Reach us any day" },
       { rows: [["Call or text", PHONE], ["Email", MAIL], ["Website", SITE]] }
     ] });
@@ -160,6 +160,7 @@
     out.push({ t: "Services and Extras", b: [
       { h: t == null ? "Cleaning, starting at" : "Cleaning for your home (" + C.sizeTiers[t] + ")" },
       { rows: Object.keys(C.serviceNames).map(function (k) { return [C.serviceNames[k], (t === 6 ? "from " : "") + money(C.rates[k][t == null ? 0 : t])]; }), right: true, tight: true },
+      { h: "Products" }, { rows: [["Regular products", "Included"], ["Plant-based products, each cleaning", "+" + money(C.kit.price)]], right: true, tight: true },
       { h: "Extras you can add" },
       { rows: C.addons.map(function (a) { return [a.name + (a.note ? " (" + a.note + ")" : ""), "+" + money(a.price)]; }), right: true, tight: true },
       { h: "Packages" }, { rows: C.packageUpgrades.map(function (l) { return [l.cleanings + " or more cleanings, paid upfront", money(l.value) + " in free upgrades"]; }), right: true, tight: true },

@@ -42,6 +42,9 @@ window.LH_CONFIG = {
   /* Recurring discount (fraction). Set to 0 to turn one off. */
   recurring: { once: 0, weekly: 0.15, biweekly: 0.10, monthly: 0.05 },
 
+  /* Products (products.html): the client picks one. "price" is added to each cleaning for the plant-based kit. */
+  kit: { price: 35, plant: "Plant-based products", regular: "Regular products" },
+
   /* Add-ons (services.html) */
   addons: [
     { id: "oven",    name: "Oven deep clean",         price: 65 },

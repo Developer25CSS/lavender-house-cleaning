@@ -27,7 +27,7 @@
 <link rel="canonical" href="https://lavenderhousecleaning.company/booking">
 <link rel="stylesheet" href="style.css?v=20261213b">
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css?v=20261228a">
+<link rel="stylesheet" href="look.css?v=20261228c">
 <script>document.documentElement.className+=" js";</script>
 <noscript><style>.js [data-reveal],.js [data-stagger]>*{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -194,6 +194,7 @@
           <a href="reviews.html">Reviews</a>
           <a href="packet.html">Your Cleaning Packet</a>
           <a href="safety.html">Safety &amp; Rules</a>
+          <a href="products.html">Products We Use</a>
           <a href="organizing.html">Home Organizing</a>
           <a href="about.html">About Us</a>
           <a href="faq.html">Questions</a>
@@ -332,6 +333,15 @@
         </div>
       </div>
 
+      <fieldset class="field kit-pick">
+        <legend>Which products should we use?</legend>
+        <div class="qb-opts c2">
+            <label class="qb-opt"><input type="radio" name="kit" value="regular" checked><span>Regular products<small>Simple Green, Lysol, Dawn and more. Included.</small></span></label>
+            <label class="qb-opt"><input type="radio" name="kit" value="plant"><span>Plant-based products, +$35<small>Mrs. Meyer's, Seventh Generation and more. No chlorine bleach or ammonia.</small></span></label>
+        </div>
+        <p class="note" style="text-align:left;margin:8px 0 0;">The plant-based kit adds $35 to each cleaning. <a href="products.html" style="color:var(--lav-700);font-weight:700;">See every product</a>.</p>
+      </fieldset>
+
       <div class="field">
         <label for="addons">Any Add-Ons?</label>
         <input type="text" id="addons" name="addons" placeholder="Oven, bathroom deep scrub, fridge, windows, laundry…">
@@ -443,6 +453,7 @@
           <li><a href="reviews.html">Reviews</a></li>
           <li><a href="packet.html">Your Cleaning Packet</a></li>
           <li><a href="safety.html">Safety &amp; Rules</a></li>
+          <li><a href="products.html">Products We Use</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -497,8 +508,8 @@
 <script src="assets/sparkle.js?v=20261222b" defer></script>
 <script src="assets/chat-widget.js?v=20261228b"></script>
 <script src="assets/api.js?v=20261223a"></script>
-<script src="assets/features-config.js?v=20261222c"></script>
-<script src="assets/packet.js?v=20261228a"></script>
+<script src="assets/features-config.js?v=20261228c"></script>
+<script src="assets/packet.js?v=20261228c"></script>
 <script>
 (function () {
   var f = document.getElementById('quoteForm');
@@ -508,6 +519,10 @@
   status.style.cssText = 'display:none;margin-top:16px;padding:14px 16px;border-radius:0;background:#fff4f2;color:#8c1d18;border:1px solid #f1c4bf;font-weight:600;text-align:left;';
   btn.parentNode.insertBefore(status, btn.nextSibling);
 
+  var KIT = window.LH_CONFIG.kit;
+  if (/[?&]products=plant/.test(location.search)) f.querySelector('input[name=kit][value=plant]').checked = true;
+  function plant() { return f.service.value !== 'Home Organizing' && f.querySelector('input[name=kit]:checked').value === 'plant'; }
+  function extras() { return (plant() ? [KIT.plant] : []).concat(f.addons.value.trim() || []).join(', '); }
   function details() {
     return 'Name: ' + f.name.value + '\n' +
       'Phone: ' + f.phone.value + '\n' +
@@ -516,6 +531,7 @@
       'Service: ' + f.service.value + '\n' +
       'Area: ' + f.area.value + '\n' +
       'Preferred Date: ' + (f.date.value || 'Flexible') + '\n' +
+      'Products: ' + (plant() ? KIT.plant + ' (+$' + KIT.price + ')' : KIT.regular) + '\n' +
       'Add-Ons: ' + (f.addons.value || 'None') + '\n' +
       'Notes: ' + (f.notes.value || 'None') + (f.ref.value.trim() ? '\nReferred by: ' + f.ref.value.trim() : '');
   }
@@ -564,14 +580,14 @@
         homeSize: f.size.value,
         service: f.service.value,
         area: f.area.value,
-        addons: f.addons.value,
-        notes: (f.notes.value || '') + (f.date.value ? '\nPreferred date: ' + f.date.value : '') + (f.ref.value.trim() ? '\nReferred by: ' + f.ref.value.trim() : '')
+        addons: extras(),
+        notes: (f.notes.value || '') + (f.service.value === 'Home Organizing' ? '' : '\nProducts: ' + (plant() ? KIT.plant + ' (+$' + KIT.price + ')' : KIT.regular)) + (f.date.value ? '\nPreferred date: ' + f.date.value : '') + (f.ref.value.trim() ? '\nReferred by: ' + f.ref.value.trim() : '')
       })
     }).then(function (booking) {
       if (window.LH_PACKET) {
         var P = window.LH_PACKET, C = window.LH_CONFIG, k = P.serviceKey(f.service.value), t = P.tierOf(f.size.value), r = C.rates[k];
-        P.save({ name: f.name.value.trim(), key: k, service: f.service.value, size: f.size.value, tier: t, area: f.area.value, date: f.date.value, addons: f.addons.value.trim(), notes: f.notes.value.trim(),
-          priceText: r ? "From " + P.money(r[t == null ? 0 : t]) : "" });
+        P.save({ name: f.name.value.trim(), key: k, service: f.service.value, size: f.size.value, tier: t, area: f.area.value, date: f.date.value, addons: extras(), notes: f.notes.value.trim(),
+          priceText: r ? "From " + P.money(r[t == null ? 0 : t] + (plant() ? KIT.price : 0)) : "" });
       }
       showSuccess(!!(booking && booking.userId));
     }).catch(function (e) {

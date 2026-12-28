@@ -495,3 +495,6 @@ h1 + p { margin-top: 16px; }
 .vp-new { border: var(--rule); padding: 16px; margin: 0 0 20px; } .vp-new legend { font-weight: 500; padding: 0 8px; } .vp-new div:not(.field) { display: flex; flex-wrap: wrap; gap: 8px; } .vp-new .btn { padding: 10px 14px; min-height: 44px; }
 .vp-now { border: 3px solid var(--lav-700); padding: 16px 18px; margin: 0 0 18px; background: #fff; }
 .vp-act { background: #fff; border: 3px solid var(--lav-700); padding: 16px 18px; margin: 0 0 20px; }
+
+/* Product choice on booking forms */
+.kit-pick { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; } .kit-pick legend { font-weight: 500; margin-bottom: 8px; padding: 0; color: var(--ink); } #pgKit { margin-bottom: 6px; }
