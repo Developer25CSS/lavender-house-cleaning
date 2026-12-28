@@ -25,7 +25,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Keep the "background-checked" crew wording (owner, Dec 21, 2026): every crew member is checked before their first job. "Top-rated", "most booked" and "homes we've cleaned" stay off until she has proof.
 - The before/after rooms are generated illustrations (12 homes, no people). The note under the homepage pictures was removed at the owner's request (Dec 22, 2026): do not add it back there. Keep the notes on the gallery, estimate, organizing and packet, the image alt text, and the line under the homepage floor plan, until real job photos replace them.
 - If a form, cookie or outside service changes, update `privacy.html` (and `commercial/privacy.html`) in the same change.
-- Refunds: 50/50 payment, finish photos and customer sign-off before the crew leaves, one correction per cleaning (48 hours if not home), no refund on signed-off work. No fee for hiring our cleaners.
+- Refunds: 50/50 payment, room photos and customer sign-off before the crew leaves, one correction per cleaning during the same visit only (owner, Dec 28, 2026), no refund on completed work. No fee for hiring our cleaners.
 - AI interviews: applicants are told first and can ask for a person. The owner makes every final decision.
 - Text-message consent boxes always start unticked.
 - Colorado job posts must show pay, benefits, how to apply, and the deadline (or say applications are ongoing).
@@ -40,6 +40,12 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Leads: `faq.html#ask` sends questions to `/api/questions`. The dashboard's Leads tab (`assets/staff-leads.js`) shows questions and pending bookings with a reply ready; nothing is sent until the owner presses Send. Never keep a second price list: replies use the price the site worked out.
 - Applications: `apply.html` asks about areas, days, times, hours, start, transport, pets. The match score is a guide and never turns anyone down; pets, hours and experience are not scored. Keep the "How a computer helps us review" notice (Colorado SB 26-189, Jan 1, 2027), `privacy.html#hiring-scores` and the score in `src/hiring.js` in step.
 - Reviews: `reviews.html` + `assets/ask-review.js`. Publish every real review; leave out only for the listed reasons, never for stars (FTC 16 CFR 465). No edits, no pay or upgrades for reviews.
+
+## Room photos and client sign-off (owner's rule, Dec 28, 2026)
+- Every visit: a Before section and an After section for each room (`assets/visit-photos.js` in the dashboard). The client gets an email with a private link to `signoff.html` (`assets/signoff.js`) and has 15 minutes to approve or ask for one fix, made while the cleaner is still there; then 5 minutes to look at the fix. No answer closes the visit and the photos are the record. Nobody returns after the visit. The cleaner can check out only then (or after asking for help, or when the owner releases them).
+- These numbers and rules must match in `terms.html#sign-off`, `refund-policy.html#sign-off`, `faq.html`, `about.html`, `assets/packet.js`, `privacy.html` and the API (`src/visit-photos.js`).
+- The photo checker compares after photos with the cleaning level bought. It is a hint for the cleaner: it never blocks a visit and is never used to rate, pay or discipline a cleaner. Its lists live in the API's `src/photo-check.js` and must match `services.html`.
+- `signoff.html` is private like `verify.html`: noindex, never in the menu or sitemap. Photos are erased after 180 days.
 
 ## Commercial & government section (owner's rule, Dec 2026)
 - `commercial/` is a separate section with its own design (`commercial/commercial.css`, `commercial/commercial.js`). Pages: Office & Commercial (`index.html`) and Government Contracting (`government.html`).

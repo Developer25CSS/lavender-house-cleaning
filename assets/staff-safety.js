@@ -16,6 +16,7 @@ var LHSafety = (function () {
     if (s.crewCode) out += "<br>Cleaner says " + e(s.crewCode) + ", client answers " + e(s.clientCode);
     if (s.checkInAt) out += "<br>In: " + time(s.checkInAt);
     if (s.checkOutAt) out += "<br>Out: " + time(s.checkOutAt);
+    out += LHPhotos.line(b);
     if (open) {
       if (ok && b.status === "PENDING") out += btn("approve", b.id, "Approve Visit", true);
       if (s.idStatus === "review") out += btn("accept", b.id, "Same Person", true);
@@ -45,10 +46,11 @@ var LHSafety = (function () {
       var s = b.safety || {}, id = e(b.id);
       return '<article class="sf-job"><h2>' + e(b.name) + "</h2><p>" + e(b.service) + ", " + e(b.homeSize) + ", " + e(b.area) + (b.addons ? "<br>Extras: " + e(b.addons) : "") + '</p><p><strong class="sf-ok">Client ID checked</strong></p>' +
         (b.notes ? '<details><summary>Address and job notes</summary><p style="white-space:pre-line;overflow-wrap:anywhere;">' + e(b.notes) + "</p></details>" : "") +
-        (s.checkOutAt ? "<p><strong>Checked out " + time(s.checkOutAt) + ".</strong></p>" : s.checkInAt ? "<p>Checked in " + time(s.checkInAt) + ".</p>" + btn("out", b.id, "Check Out", true) :
+        (s.checkOutAt ? "<p><strong>Checked out " + time(s.checkOutAt) + ".</strong></p>" : s.checkInAt ? "<p>Checked in " + time(s.checkInAt) + '.</p><div class="vp" data-vp-job="' + id + '"></div>' :
           '<ol class="sf-door"><li>At the door, say your code: <b>' + e(s.crewCode) + '</b></li><li>Ask the client for theirs and enter it here before you go in.</li></ol><div class="field"><label for="cc-' + id + '">Client\u2019s code</label><input id="cc-' + id + '" inputmode="numeric" autocomplete="off" maxlength="4"></div>' + btn("in", b.id, "Check In", true)) +
         '<p class="sf-msg" role="status" id="sm-' + id + '"></p><div class="sf-help"><a class="btn sf-911" href="tel:911">Call 911</a>' + btn("help", b.id, "Alert the Office") + '<a class="btn btn-ghost" href="tel:14425880028">Call the Office</a><p>In danger? Leave first and call 911. An alert is not a 911 call.</p></div></article>';
     }).join("");
+    box.querySelectorAll("[data-vp-job]").forEach(function (v) { LHPhotos.mount(v, v.dataset.vpJob); });
   }
 
   document.addEventListener("click", function (ev) {

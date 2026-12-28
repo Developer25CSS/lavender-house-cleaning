@@ -90,7 +90,7 @@
     out.push({ t: "About Us", pic: ILLUS.about, b: [
       { p: "We're a local team that treats your home with care. We show up when we say we will, bring everything we need and don't cut corners. We have been cleaning homes since 2017." },
       { h: "What you can count on" },
-      { list: ["Bonded and insured", "Every crew member is background-checked before their first job", "Flat prices by home size, agreed before we start", "Supplies, vacuums and eco-friendly products included", "Open 7 days a week, with same-day visits often available", "Finish photos and your sign-off before we leave"] },
+      { list: ["Bonded and insured", "Every crew member is background-checked before their first job", "Flat prices by home size, agreed before we start", "Supplies, vacuums and eco-friendly products included", "Open 7 days a week, with same-day visits often available", "Before and after photos of each room, and your sign-off before we leave"] },
       { h: "Reach us any day" },
       { rows: [["Call or text", PHONE], ["Email", MAIL], ["Website", SITE]] }
     ] });
@@ -108,6 +108,7 @@
         ["Put valuables away", "Secure cash, jewelry and anything you can't replace."],
         ["Point out the delicate things", "Let us know about fragile pieces, natural stone or special finishes."],
         ["Make a plan for pets", "Tell us who we'll meet and which rooms to keep closed."],
+        ["Keep your phone close", "Your photos arrive by email when we finish, and you have 15 minutes to answer."],
         ["Name your top three", "Tell us what matters most today and we'll start there."]
       ]), stack: true }
     ] });
@@ -134,9 +135,9 @@
         ["ID check and door codes", "We check every client's ID before a visit is approved. Once approved, you get two door codes: your cleaner says one, you answer with the other."],
         ["Changing your date", pack ? "Move a visit at least 24 hours ahead and nothing is charged. Inside 24 hours, or if we can't get in, we may keep 50% of that visit's price. Unused cleanings do not expire." : "Cancel or move your visit at least 24 hours ahead and your deposit is refunded or moved to the new date. Inside 24 hours, or if we can't get in, we may keep the deposit to cover the crew's reserved time."],
         ["Price changes", "If your home needs more time than planned, we agree on the new price with you before we start."],
-        ["Your sign-off", "We take finish photos and walk through with you. If you're out, you approve by text or email."],
-        ["If we missed something", "We correct it one time at no charge. If you weren't home or couldn't see it then, tell us within 48 hours. Signed-off cleanings are not refunded."],
-        ["Your photos", "Finish photos are the record of the job. We use them in advertising only with your separate written permission."],
+        ["Your sign-off", "When we finish, we email you before and after photos of each room. You have 15 minutes to approve the work or ask for a fix. If we don't hear from you, the visit closes and the photos are the record."],
+        ["If we missed something", "We correct it one time at no charge, during the same visit, while your cleaner is there. We don't return after the visit. Completed cleanings are not refunded."],
+        ["Your photos", "Room photos are the record of the job. We erase them after 180 days. We use them in advertising only with your separate written permission."],
         ["Damage", "Tell us within 24 hours of the visit so we can inspect it. We carry liability insurance."],
         ["What needs a specialist", "Biohazards, mold, infestations, ladder work above two stories, and moving items over about 35 pounds."]
       ], stack: true },
