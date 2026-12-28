@@ -50,7 +50,7 @@
     {
       label: "Careers / pay",
       keywords: ["job", "hire", "hiring", "apply", "career", "work for", "pay rate"],
-      reply: "We're hiring in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango at $25/hr as an employee, with all supplies provided. Check out <a href=\"hiring.html\">Careers</a> and take the quick application quiz.",
+      reply: "We're hiring in Pueblo, Briargate, the Broadmoor, Black Forest, Peyton, Woodland Park, Limon and Durango starting at $25/hr as an employee, reaching $30/hr in a year with good reviews. All supplies provided. Check out <a href=\"hiring.html\">Careers</a> and take the quick application quiz.",
     },
     {
       label: "Payment",
