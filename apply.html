@@ -86,11 +86,9 @@
           <label for="phone">Phone Number</label>
           <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
         </div>
-        <fieldset class="field qz-q" style="padding:0;">
-          <legend>Pay Track</legend>
-          <label class="qz-choice"><input type="radio" name="payTrack" value="OWN_SUPPLIES" required> <span><strong>$30/hr</strong> &mdash; I'll buy my own supplies from the approved list</span></label>
-          <label class="qz-choice"><input type="radio" name="payTrack" value="COMPANY_SUPPLIES"> <span><strong>$25/hr</strong> &mdash; Provide my supplies for me</span></label>
-        </fieldset>
+        <div class="info-box">
+          <p><strong>$25 an hour as an employee.</strong> We provide all supplies and equipment.</p>
+        </div>
         <h2 class="qz-h">About Your Work</h2>
         <fieldset class="field qz-q" style="padding:0;">
           <legend>Where would you like to work? Choose all that fit.</legend>
@@ -209,11 +207,12 @@
 </main>
 
 <script src="site.js?v=20261222c"></script>
-<script src="assets/chat-widget.js?v=20261227a"></script>
+<script src="assets/chat-widget.js?v=20261228a"></script>
 <script src="assets/api.js?v=20261223a"></script>
 <script>
 (function () {
   var STORE = 'lhc_apply_v1';
+  var PAY_TRACK = 'COMPANY_SUPPLIES'; // employees only: $25/hr, supplies provided
   var CONTACT = ' Call or text <a href="tel:14425880028">442.588.0028</a> and we\'ll help.';
   var applicantInfo = null, questions = [], answers = [], busy = false;
 
@@ -314,17 +313,15 @@
     if (busy) return;
     clearErr(formErr);
     var name = form.name.value.trim(), email = form.email.value.trim(), phone = form.phone.value.trim();
-    var pt = form.querySelector('input[name="payTrack"]:checked');
     var problems = [];
     if (!name) problems.push('your full name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid email address');
     if (!LH_phoneOk(phone)) problems.push('a working phone number with its area code');
-    if (!pt) problems.push('a pay track');
     if (problems.length) { showErr(formErr, 'Please enter ' + problems.join(', ') + '.'); return; }
 
     var profile = readProfile(), gap = profileGap(profile);
     if (gap) { showErr(formErr, gap); return; }
-    applicantInfo = { profile: profile, name: name, email: email, phone: phone, payTrack: pt.value, website: form.lh_hp_x.value };
+    applicantInfo = { profile: profile, name: name, email: email, phone: phone, payTrack: PAY_TRACK, website: form.lh_hp_x.value };
     setBusy(startBtn, true, 'Loading quiz…');
     LH_checkContact(phone, email).then(function (bad) { if (bad) throw { contact: bad }; return fetchQuiz(); }).then(function (qs) {
       var prev = load();
@@ -376,7 +373,6 @@
   var prev = load();
   if (prev && prev.info) {
     form.name.value = prev.info.name || ''; form.email.value = prev.info.email || ''; form.phone.value = prev.info.phone || '';
-    var r = form.querySelector('input[name="payTrack"][value="' + prev.info.payTrack + '"]'); if (r) r.checked = true;
     if (prev.info.profile) fillProfile(prev.info.profile);
   }
 })();

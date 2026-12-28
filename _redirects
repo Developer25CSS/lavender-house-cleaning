@@ -1,3 +1,9 @@
+# 1099 program paused (owner, Dec 28, 2026): send people to the one hiring page.
+/subcontract /hiring 302
+/subcontract.html /hiring 302
+/contractor-test /hiring 302
+/contractor-test.html /hiring 302
+
 /commercial/capability-statement /commercial/government#request 301
 /commercial/capability-statement.html /commercial/government#request 301
 
