@@ -29,8 +29,8 @@ window.LHAgreement = (function () {
     else add(d, "p", "Contractor: " + s.signerName + (s.business && s.business !== s.signerName ? ", doing business as " + s.business : ""));
     add(d, "p", "Initials on the Colorado notice: " + s.initials);
     add(d, "p", "Signed electronically on " + when(s.signedAt));
-    if (s.coSignedAt) { add(d, "p", "Lavender House Cleaning Inc: " + s.coName + ", " + s.coTitle); add(d, "p", "Signed electronically on " + when(s.coSignedAt)); }
-    else add(d, "p", "Lavender House Cleaning Inc: signature to follow");
+    if (s.coSignedAt) { add(d, "p", "Lavender House Cleaning LLC: " + s.coName + ", " + s.coTitle); add(d, "p", "Signed electronically on " + when(s.coSignedAt)); }
+    else add(d, "p", "Lavender House Cleaning LLC: signature to follow");
     add(d, "p", "Version " + s.version + " \u00b7 Document fingerprint: " + s.hash, "note");
   }
   return { draw: draw, signatures: signatures, caps: function (text) { return text.split(/\r?\n/).map(function (t) { return t.trim(); }).filter(isCaps); } };

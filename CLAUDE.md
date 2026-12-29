@@ -54,7 +54,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - The only link between the two sides is one footer link each way (owner's choice): house pages "Commercial & Government Services →" and commercial pages "← Home Cleaning". No other links or shared content. Office/commercial work is not offered on the house-cleaning pages.
 - Commercial prices live in `COMM` at the top of `commercial/commercial.js` and must match the table in `commercial/index.html`.
 - SAM.gov, UEI, CAGE and Colorado VSS show "In progress" until the owner sends real numbers. No certifications yet: never list any she has not confirmed.
-- Lavender House Cleaning Inc will get its own EIN; ORKD Corp is the holding company and never appears on the site.
+- Legal name is Lavender House Cleaning LLC (owner, Dec 29, 2026; not "Inc"), shown only on the commercial pages, email footer and signed papers. It has its own EIN (never write the number anywhere); ORKD Corp is the holding company and never appears on the site.
 
 ## Stack
 - Static HTML/CSS/JS, no build step. Hosted on Cloudflare Pages from this repo's `main` branch. `.html` URLs redirect (308) to clean URLs.
