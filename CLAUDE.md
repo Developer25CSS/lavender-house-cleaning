@@ -18,6 +18,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - The business must not appear on Google. Never create or link a Google Business Profile, Google Ads, Analytics, Tag Manager, Search Console, Maps, Fonts, reCAPTCHA or any other Google service.
 - Keep `<meta name="googlebot" content="noindex, nofollow">` on every page (add it to new pages) and the googlebot rules in `_headers` and `robots.txt`.
 - Do not mention Google Pay on the site.
+- The app is Apple App Store only (owner, Dec 29, 2026): no Google Play account or listing. Android customers add the website to their Home Screen (steps on `app.html`).
 
 ## Launch checklist (owner's permanent rule, Dec 2026)
 - Every page and form follows this: privacy policy, terms and cookie notice match what the site really collects; every form says what the data is for and links the privacy policy; alt text, contrast, labels, keyboard and screen reader access work; images and fonts are ones we have rights to; claims can be backed up; refund and contact details are easy to find.
@@ -64,7 +65,7 @@ Read this first every session. Add a rule here whenever the owner corrects the s
 - Homepage top: the first picture is always the CLEAN room; tapping a room below it opens that room's before/after. Rooms are the `data-room` buttons in `index.html` (files `photos/<room>-before.jpg` and `-after.jpg`).
 - Planned pictures (owner, Dec 21, 2026): white Colorado penthouse with Pikes Peak view, extra-large white linen modular sofa, wide-plank hardwood, dark green high-pile wool rug, sheepskins, stone tables, huge vivid forest tapestry floating off the wall; matching all-white bedroom and ultra-modern white kitchen; each clean and before.
 - Answers follow the customer between pages in `sessionStorage` (`lh_plan`, `lh_fp`, `lh_est`, `lh_pack`, `lh_pkg`), described in the Cookie Notice.
-- Printed QR codes (owner, Dec 28, 2026) point to `connect.html` (/connect: call, text, book) and `app.html` (/app). Never rename or remove these two addresses: they are on printed material. They stay out of the menu and sitemap. Both codes (`brand/qr-connect.webp`, `brand/qr-app.webp`) also show on Home (`#scan`) and on their own pages. When the phone number changes, update `connect.html`; when the app is in the stores, put the store links on `app.html`.
+- Printed QR codes (owner, Dec 28, 2026) point to `connect.html` (/connect: call, text, book) and `app.html` (/app). Never rename or remove these two addresses: they are on printed material. They stay out of the menu and sitemap. Both codes (`brand/qr-connect.webp`, `brand/qr-app.webp`) also show on Home (`#scan`) and on their own pages. When the phone number changes, update `connect.html`; when the app is in the Apple App Store, put its link on `app.html`.
 - `assets/floorplan.js` — homepage floor plan builder: rooms, questions, price (from `features-config.js`), then hands the answers to the Instant Estimate through `LH_fillEstimate`.
 - Feature files:
   - `assets/features.js` + `assets/features-config.js` — Instant Estimate (8 steps, PDF via jsPDF) and Open Cleaning Slots. Owner-editable settings live in the config file.
